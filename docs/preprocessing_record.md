@@ -88,7 +88,60 @@ Vectors are L2-normalised; cosine similarity is a dot product.
 
 ## 6. Results
 
-RESULTS_PLACEHOLDER
+### E1: corpus inventory (`results/e1_corpus_inventory.md`)
+
+| Provider | documents | pdf | pptx | rendered_from_html | pages_or_slides | MB | text_blocks | tables | figures | figures_raster | figures_vector | figures_icons |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| aws | 95 | 94 | 1 | 0 | 5986 | 160 | 69546 | 277 | 781 | 626 | 152 | 3 |
+| azure | 15 | 15 | 0 | 15 | 324 | 8 | 7260 | 120 | 29 | 9 | 20 | 0 |
+| gcp | 11 | 11 | 0 | 11 | 69 | 4 | 447 | 33 | 4 | 4 | 0 | 0 |
+| total | 121 | 120 | 1 | 26 | 6379 | 172 | 77253 | 430 | 814 | 639 | 172 | 3 |
+
+Documents by type: reference_architecture 49, whitepaper 45, guide 16, technical_guide 7, decision_guide 3, slide_deck 1
+
+Documents containing at least one: figure 102, text 121, table 61
+
+Chunks (fixed): 6816 chunks, avg 396 tokens, by modality {'text': 6816}
+Chunks (structured): 16706 chunks, avg 159 tokens, by modality {'text': 15419, 'figure': 814, 'table': 473}
+
+### E2: chunking × embedding comparison (`results/e2_retrieval_comparison.csv`)
+
+35 hand-checked dev questions (13 text, 11 table, 11 figure; `data/dev_queries.jsonl`), each with a gold document
+and page verified by `src/check_queries.py`. Dense cosine retrieval only, so the comparison isolates chunking and
+embedding. A hit = a retrieved chunk from the gold document whose pages include the gold page.
+
+| Chunking | Embedding | Recall@1 | Recall@5 | Recall@10 | MRR@10 | Tokens in top-5 context |
+|---|---|---|---|---|---|---|
+| fixed | bge-small | 0.429 | 0.657 | 0.800 | 0.540 | 1,983 |
+| fixed | MiniLM | 0.400 | 0.657 | 0.714 | 0.507 | 1,968 |
+| **structured** | **bge-small** | 0.600 | **0.886** | **0.943** | **0.720** | 837 |
+| structured | MiniLM | 0.629 | 0.857 | 0.857 | 0.703 | 651 |
+
+Recall@5 by modality:
+
+| Chunking | Embedding | Text | Table | Figure |
+|---|---|---|---|---|
+| fixed | bge-small | 0.692 | 0.455 | 0.818 |
+| fixed | MiniLM | 0.615 | 0.545 | 0.818 |
+| structured | bge-small | 0.846 | 0.909 | 0.909 |
+| structured | MiniLM | 0.846 | 0.818 | 0.909 |
+
+**Decision: structured chunks + bge-small.** Structure-aware chunking is the larger effect: Recall@5 rises from 0.657
+to 0.886, and table questions double (0.455 → 0.909), because a table kept whole with its header and section is one
+precise chunk instead of being cut across 400-token windows. It also sends **58% fewer tokens** to the LLM for the
+top-5 context (837 vs 1,983), which supports NFR2. bge-small beats MiniLM on Recall@10 (0.943 vs 0.857) and MRR;
+MiniLM is slightly better at rank 1 and cheaper to embed (275 s vs 809 s for 16,706 chunks on 4 CPU cores).
+With 35 questions one question moves a score by 2.9 points, so the chunking result is clear but the two
+embedding models are close; M3's larger golden set should confirm the choice.
+
+Failure analysis of the remaining misses (structured + bge-small):
+
+| Question | What was retrieved | Cause | Proposed fix |
+|---|---|---|---|
+| t03 Security OU contents (aws_050 p9) | Control Tower passages from the Security Pillar and the ML platform guide; gold chunk scores 0.814, just outside the top 10 | Many documents discuss Control Tower; the exact phrase "security OU" carries little weight in a dense vector | Hybrid search (BM25 + dense) or a cross-encoder re-ranker (M2) |
+| t10 Cost optimization practice areas (aws_143 p7) | Right document, pages 6 and 149 (abstract, conclusion), plus the SaaS Lens cost section | Same list appears in several places; the page-level metric counts neighbouring pages as misses | Metadata filter on `framework_pillar`; document-level metric alongside page-level |
+| b08 First publication date (aws_083) | Fixed by this round: the table had been filed under the previous section ("Contributors") | Ingest emitted tables before the page's text | Elements re-ordered top-to-bottom and sections reassigned (now rank 1–10) |
+
 
 ## 7. Known limitations
 
