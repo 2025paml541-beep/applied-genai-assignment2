@@ -1,0 +1,8 @@
+corpus/raw/
+corpus/figures/
+index/*
+!index/structured__bge-small/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/parts/

@@ -1,0 +1,452 @@
+[
+ {
+  "doc_id": "aws_100",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Access Data in Amazon Timestream with AWS AppSync",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/access-data-in-amazon-timestream-with-appsync-ra.pdf",
+  "publication_date": "2023-04-07",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_101",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "SQL Based Data Processing in Amazon ECS",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/sql_based_data_processing_amazon_ecs.pdf",
+  "publication_date": "2021-03-09",
+  "category": "Analytics"
+ },
+ {
+  "doc_id": "aws_102",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Temperature-Controlled Supply Chain End-to-End Management",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/temperature-controlled-supply-chain-ra.pdf",
+  "publication_date": "2020-07-16",
+  "category": "Internet of Things | Machine Learning & AI | Transport & Logistics"
+ },
+ {
+  "doc_id": "aws_103",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Computer Vision Based Product Quality for Manufacturing",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/using-computer-vision-for-product-quality-analysis-in-plants-ra.pdf",
+  "publication_date": "2022-11-07",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_104",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Connected Medical Devices with AWS IoT",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/iot-medical-devices-ra.pdf",
+  "publication_date": "2020-11-10",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_105",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Video stream from cloud to satellite and internet",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/headend-in-the-cloud-ra.pdf",
+  "publication_date": "2023-04-13",
+  "category": "Aerospace"
+ },
+ {
+  "doc_id": "aws_106",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "OSIsoft PI System on AWS Outposts",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/osisoft-pi-system-on-aws-outposts-ra.pdf",
+  "publication_date": "2020-11-06",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_107",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Parallel API Composition in AWS",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/parallel-api-composition-in-aws-ra.pdf",
+  "publication_date": "2022-05-25",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_108",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "DT4o Faktory Vision: A Reference Architecture for Quality Insights",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/DT4o-faktory-vision-ra.pdf",
+  "publication_date": "2022-12-12",
+  "category": "Internet of Things | Manufacturing"
+ },
+ {
+  "doc_id": "aws_109",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "iOS CI/CD Build and Test Pipeline",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/ios-cicd-build-test-pipeline-ra.pdf",
+  "publication_date": "2021-11-17",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_110",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Search-backed applications",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/search-backed-applications-ra.pdf",
+  "publication_date": "2022-11-17",
+  "category": "Analytics"
+ },
+ {
+  "doc_id": "aws_111",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Revenue Management Architecture for Lodging",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/revenue-management-lodging-ra.pdf",
+  "publication_date": "2020-05-21",
+  "category": "Machine Learning & AI | Serverless | Hospitality | Travel"
+ },
+ {
+  "doc_id": "aws_112",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Multi-Model Inference Workflow Orchestration",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/multi-model-inference-workflow-orchestration-ra.pdf",
+  "publication_date": "2022-04-04",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_113",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Oracle Data Workload Migration to AWS Cloud",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/oracle-data-workload-migration-to-aws-ra.pdf",
+  "publication_date": "2020-12-17",
+  "category": "Analytics | Databases | Migration"
+ },
+ {
+  "doc_id": "aws_114",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Improve Demand Forecasting to Boost Sales on Amazon.com",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/amazon-retail-data-demand-forecasting-ra.pdf",
+  "publication_date": "2022-04-06",
+  "category": "Analytics | Machine Learning & AI | Consumer Packaged Goods (CPG)"
+ },
+ {
+  "doc_id": "aws_115",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Hosting Magento eCommerce Software on AWS",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/magento-on-aws-ra.pdf",
+  "publication_date": "2022-06-10",
+  "category": "Retail"
+ },
+ {
+  "doc_id": "aws_116",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Emerson Plantweb Optics Data Lake (PWODL) for Health Care and Life Sciences (HCLS)",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/emerson-plantweb-optics-data-lake-ra.pdf",
+  "publication_date": "2022-03-09",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_117",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Lodging Data Platform",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/svoc_data_platform_lodging_ra.pdf",
+  "publication_date": "2020-05-21",
+  "category": "Machine Learning & AI | Serverless | Hospitality | Travel"
+ },
+ {
+  "doc_id": "aws_118",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "TR-069 and AWS",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/TR-069-and-aws-ra.pdf",
+  "publication_date": "2021-11-16",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_119",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Advanced Distribution Management System (ADMS) on AWS",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/advanced-distribution-management-system-on-aws-outposts-ra.pdf",
+  "publication_date": "2022-07-20",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_120",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "AMOS implementation on AWS",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/aws-reference-architecture-migration-airlines-amos-ra.pdf",
+  "publication_date": "2022-04-25",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_121",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Product Recommendations Powered by Neo4j",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/product-recommendations-powered-by-Neo4j-ra.pdf",
+  "publication_date": "2022-10-11",
+  "category": "Retail"
+ },
+ {
+  "doc_id": "aws_122",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Edge Inference for Agriculture",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/edge-inference-for-agriculture-ra.pdf",
+  "publication_date": "2020-08-31",
+  "category": "Internet of Things | Machine Learning & AI | Agriculture"
+ },
+ {
+  "doc_id": "aws_123",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Decoupled Serverless Scheduler",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/decoupled_serverless_scheduler_ra.pdf",
+  "publication_date": "2021-02-18",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_124",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Architecture for Centralized Internet Egress with NAT Gateway \u2013 Inter-VPC Communication Disabled",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/NAT-gateway-centralized-egress-ra.pdf",
+  "publication_date": "2021-10-20",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_125",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Cold Chain Logistics powered by Mendix and AWS",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/cold-chain-logistics-powered-by-mendix-ra.pdf",
+  "publication_date": "2022-04-29",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_126",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Lab Instrument Log Acquisition and Analytics",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/lab-instruments-log-analytics-ra.pdf",
+  "publication_date": "2020-10-28",
+  "category": "Internet of Things | Security, Identity, & Compliance | Healthcare | Life Sciences"
+ },
+ {
+  "doc_id": "aws_127",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "AWS Industrial Predictive Maintenance Machine Learning Model with Modbus Communication",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/aws-industrial-PdM-ML-modbus-RA.pdf",
+  "publication_date": "2021-03-24",
+  "category": "Internet of Things | Machine Learning & AI | Manufacturing"
+ },
+ {
+  "doc_id": "aws_128",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Guest 360 Data Platform for Lodging",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/hospitality-data-ra.pdf",
+  "publication_date": "2020-11-16",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_129",
+  "cloud_provider": "aws",
+  "doc_type": "reference_architecture",
+  "title": "Modern Data Platform using AWS and Teradata",
+  "source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/modern-data-platform-using-aws-and-teradata-ra.pdf",
+  "publication_date": "2022-11-18",
+  "category": "Analytics"
+ },
+ {
+  "doc_id": "aws_130",
+  "cloud_provider": "aws",
+  "doc_type": "technical_guide",
+  "title": "Enabling High Availability with Data Guard on Amazon RDS Custom for Oracle",
+  "source_url": "https://d1.awsstatic.com/whitepapers/enabling-high-availability-with-data-guard-on-amazon-rds-custom-for-oracle.pdf",
+  "publication_date": "2021-10-26",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_131",
+  "cloud_provider": "aws",
+  "doc_type": "technical_guide",
+  "title": "Running Adobe Creative Cloud on Amazon AppStream 2.0",
+  "source_url": "https://d1.awsstatic.com/whitepapers/running-adobe-creative-cloud-on-amazon-appstream.pdf",
+  "publication_date": "2021-10-17",
+  "category": "End-User Computing (EUC) | Education | Media & Entertainment"
+ },
+ {
+  "doc_id": "aws_132",
+  "cloud_provider": "aws",
+  "doc_type": "technical_guide",
+  "title": "Monitoring River Levels Using LoRaWAN",
+  "source_url": "https://docs.aws.amazon.com/whitepapers/latest/monitoring-river-levels-using-lorawan/monitoring-river-levels-using-lorawan.pdf",
+  "publication_date": "2021-08-10",
+  "category": "Internet of Things | Environmental Protection"
+ },
+ {
+  "doc_id": "aws_133",
+  "cloud_provider": "aws",
+  "doc_type": "technical_guide",
+  "title": "Modernize.NET Applications with Linux Containers",
+  "source_url": "https://d1.awsstatic.com/whitepapers/modernize-dotnet-apps-with-linux-containers.pdf",
+  "publication_date": "2021-08-05",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_134",
+  "cloud_provider": "aws",
+  "doc_type": "technical_guide",
+  "title": "AWS Hybrid DNS with Active Directory",
+  "source_url": "https://d1.awsstatic.com/whitepapers/aws-hybrid-dns-with-active-directory.pdf",
+  "publication_date": "2021-06-09",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_135",
+  "cloud_provider": "aws",
+  "doc_type": "technical_guide",
+  "title": "SDDC Deployment and Best Practices Guide on AWS",
+  "source_url": "https://docs.aws.amazon.com/whitepapers/latest/sddc-deployment-and-best-practices/sddc-deployment-and-best-practices.pdf",
+  "publication_date": "2021-05-20",
+  "category": "Migration"
+ },
+ {
+  "doc_id": "aws_136",
+  "cloud_provider": "aws",
+  "doc_type": "technical_guide",
+  "title": "Build a Secure Enterprise Machine Learning Platform on AWS",
+  "source_url": "https://d1.awsstatic.com/whitepapers/build-secure-enterprise-ml-platform.pdf",
+  "publication_date": "2021-05-12",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_137",
+  "cloud_provider": "aws",
+  "doc_type": "technical_guide",
+  "title": "Create a Serverless Content Syndication Pipeline with AWS Step Functions",
+  "source_url": "https://d1.awsstatic.com/whitepapers/create-a-serverless-content-syndication-pipeline-with-aws-step-functions.pdf",
+  "publication_date": "2021-03-18",
+  "category": "Media Services | Serverless"
+ },
+ {
+  "doc_id": "aws_138",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "Machine Learning Lens \u2013 AWS Well-Architected",
+  "source_url": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/machine-learning-lens/wellarchitected-machine-learning-lens.pdf",
+  "publication_date": "2023-07-05",
+  "category": "Machine Learning & AI | Well-Architected Framework"
+ },
+ {
+  "doc_id": "aws_139",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "Applying Security Practices to a Network Workload on AWS for Communications Service Providers",
+  "source_url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/applying-security-practices-to-network-workload-for-csps/applying-security-practices-to-network-workload-for-csps.pdf",
+  "publication_date": "2023-06-30",
+  "category": "Networking & Content Delivery"
+ },
+ {
+  "doc_id": "aws_140",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "Building a Data Perimeter on AWS",
+  "source_url": "https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/building-a-data-perimeter-on-aws.pdf",
+  "publication_date": "2023-06-13",
+  "category": "Security, Identity, & Compliance"
+ },
+ {
+  "doc_id": "aws_141",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "AWS Cloud Adoption Framework for Artificial Intelligence, Machine Learning, and Generative AI",
+  "source_url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-caf-for-ai/aws-caf-for-ai.pdf",
+  "publication_date": "2023-05-22",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_142",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "SageMaker Studio Administration Best Practices",
+  "source_url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/sagemaker-studio-admin-best-practices/sagemaker-studio-admin-best-practices.pdf",
+  "publication_date": "2023-04-24",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_143",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "Cost Optimization Pillar \u2013 AWS Well-Architected Framework",
+  "source_url": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/cost-optimization-pillar/wellarchitected-cost-optimization-pillar.pdf",
+  "publication_date": "2023-04-10",
+  "category": "All Products | Aerospace | Agriculture | Automotive | Construction & Real Estate | Consumer Packaged Goods (CPG) | Defense | Digital Marketing | Education | Electronics | Environmental Protection | Financial Services | Game Tech | General Public Services | Genomics | Healthcare | Hospitality | Justice & Public Safety | Life Sciences | Manufacturing | Media & Entertainment | Mining & Natural Resources | Oil & Gas | Power & Utilities | Professional Services | Retail | Semiconductors | Social Services | Software & Internet | Telecommunications | Transport & Logistics | Travel | Well-Architected Framework"
+ },
+ {
+  "doc_id": "aws_144",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "Introduction to DevOps on AWS",
+  "source_url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/introduction-devops-aws/introduction-devops-aws.pdf",
+  "publication_date": "2023-04-06",
+  "category": "Developer Tools"
+ },
+ {
+  "doc_id": "aws_145",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "Amazon Virtual Private Cloud Network Connectivity Options",
+  "source_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-vpc-connectivity-options.pdf",
+  "publication_date": "2023-04-05",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_146",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "Introduction to AWS Security",
+  "source_url": "https://docs.aws.amazon.com/whitepapers/latest/introduction-aws-security/introduction-aws-security.pdf",
+  "publication_date": "2023-04-05",
+  "category": ""
+ },
+ {
+  "doc_id": "aws_147",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "SaaS Lens \u2013 AWS Well-Architected",
+  "source_url": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/saas-lens/wellarchitected-saas-lens.pdf",
+  "publication_date": "2023-04-04",
+  "category": "Application Integration | Serverless | General Enterprise | Well-Architected Framework"
+ },
+ {
+  "doc_id": "aws_148",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "Best Practices for Tagging AWS Resources",
+  "source_url": "https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.pdf",
+  "publication_date": "2023-03-30",
+  "category": "Management & Governance"
+ },
+ {
+  "doc_id": "aws_149",
+  "cloud_provider": "aws",
+  "doc_type": "whitepaper",
+  "title": "Cost Modeling Data Lakes for Beginners",
+  "source_url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/cost-modeling-data-lakes/cost-modeling-data-lakes.pdf",
+  "publication_date": "2023-03-03",
+  "category": "Analytics"
+ }
+]

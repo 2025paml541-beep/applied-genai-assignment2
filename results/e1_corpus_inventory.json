@@ -1,0 +1,88 @@
+{
+ "rows": {
+  "aws": {
+   "documents": 95,
+   "pdf": 94,
+   "rendered_from_html": 0,
+   "pages_or_slides": 5986,
+   "MB": 159.77813100000006,
+   "pptx": 1,
+   "figures": 781,
+   "figures_vector": 152,
+   "text_blocks": 69546,
+   "figures_raster": 626,
+   "tables": 277,
+   "figures_icons": 3
+  },
+  "total": {
+   "documents": 121,
+   "pdf": 120,
+   "rendered_from_html": 26,
+   "pages_or_slides": 6379,
+   "MB": 171.7141680000001,
+   "pptx": 1,
+   "figures": 814,
+   "figures_vector": 172,
+   "text_blocks": 77253,
+   "figures_raster": 639,
+   "tables": 430,
+   "figures_icons": 3
+  },
+  "azure": {
+   "documents": 15,
+   "pdf": 15,
+   "rendered_from_html": 15,
+   "pages_or_slides": 324,
+   "MB": 7.865725,
+   "text_blocks": 7260,
+   "figures": 29,
+   "figures_vector": 20,
+   "tables": 120,
+   "figures_raster": 9
+  },
+  "gcp": {
+   "documents": 11,
+   "pdf": 11,
+   "rendered_from_html": 11,
+   "pages_or_slides": 69,
+   "MB": 4.0703119999999995,
+   "text_blocks": 447,
+   "tables": 33,
+   "figures": 4,
+   "figures_raster": 4
+  }
+ },
+ "by_type": {
+  "reference_architecture": 49,
+  "whitepaper": 45,
+  "technical_guide": 7,
+  "decision_guide": 3,
+  "guide": 16,
+  "slide_deck": 1
+ },
+ "docs_with": {
+  "figure": 102,
+  "text": 121,
+  "table": 61
+ },
+ "chunks": {
+  "fixed": {
+   "n": 6816,
+   "by_modality": {
+    "text": 6816
+   },
+   "avg_tokens": 396,
+   "total_tokens": 2700672
+  },
+  "structured": {
+   "n": 16706,
+   "by_modality": {
+    "text": 15419,
+    "figure": 814,
+    "table": 473
+   },
+   "avg_tokens": 159,
+   "total_tokens": 2655377
+  }
+ }
+}
