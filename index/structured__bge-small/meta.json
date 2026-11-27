@@ -1,0 +1,7 @@
+{
+ "config": "structured",
+ "model": "Xenova/bge-small-en-v1.5",
+ "n": 16706,
+ "dim": 384,
+ "seconds": 809.1
+}
