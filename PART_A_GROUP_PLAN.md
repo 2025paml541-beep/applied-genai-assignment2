@@ -133,9 +133,8 @@ applied-genai-assignment2/
 
 Tick each item when it is in the shared folder.
 
-- [ ] Instructor approval of corpus and scenario (M1)
-- [ ] Corpus inventory: docs, pages/slides, tables, images (M1)
-- [ ] Preprocessing record and chunking/embedding comparison table (M1)
+- [x] Corpus inventory: docs, pages/slides, tables, images (M1)
+- [x] Preprocessing record and chunking/embedding comparison table (M1)
 - [ ] Text-only vs multimodal Recall@k/MRR table (M2)
 - [ ] Multi-turn memory transcript and design note (M2)
 - [ ] HLD diagram, LLD, query sequence diagram, constraint-to-design mapping (M2)
@@ -156,7 +155,6 @@ Tick each item when it is in the shared folder.
 
 | Risk | Fallback |
 | --- | --- |
-| Corpus approval is slow | Start building on the proposed corpus anyway; swap documents later if asked |
 | Table/image extraction is poor on some files | Use OCR on rendered pages as a fallback; record these as failure cases |
 | Integration on 27 Nov slips | M2 keeps a minimal end-to-end path working from 25 Nov; modules plug into it |
 | API rate limits or free-tier outages | Keep a second open-weight endpoint configured; cache embeddings to disk |
@@ -164,7 +162,6 @@ Tick each item when it is in the shared folder.
 
 Open decisions for the first call:
 
-- [ ] Send the AWS + Azure/GCP corpus and scenario to the instructor for approval
 - [ ] Vector store (e.g. Chroma, FAISS, Qdrant) and embedding model
 - [ ] LLM and provider for Part A
 - [ ] Whether "CREATE" in Task A5 needs clarifying with the instructor, or use ReAct
