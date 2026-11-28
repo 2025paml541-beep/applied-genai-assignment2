@@ -1,10 +1,10 @@
 # Python 3.10-3.13 (onnxruntime has no build for 3.14+ yet). Colab currently runs 3.13.
-pymupdf>=1.26
-python-pptx>=1.0
-rapidocr-onnxruntime>=1.2; python_version < "3.13"   # OCR used for the reported results
-rapidocr>=3.0; python_version >= "3.13"              # rapidocr-onnxruntime has no 3.13 build
-onnxruntime; python_version >= "3.13"
-fastembed>=0.7
-tokenizers>=0.20
-numpy
-playwright>=1.48        # only for re-rendering Azure/GCP pages
+pymupdf>=1.26                                         # PDF parsing: text blocks with fonts, tables (find_tables), images, vector drawings, page rendering
+python-pptx>=1.0                                      # PowerPoint parsing: slide text, tables, pictures, speaker notes
+rapidocr-onnxruntime>=1.2; python_version < "3.13"   # OCR for text inside raster images (1.x line, used for the reported results)
+rapidocr>=3.0; python_version >= "3.13"              # same OCR engine, 3.x line (rapidocr-onnxruntime has no Python 3.13 build)
+onnxruntime; python_version >= "3.13"                # inference runtime that rapidocr 3.x needs (installed separately on 3.13)
+fastembed>=0.7                                        # CPU embedding models (bge-small, MiniLM) for chunks and queries
+tokenizers>=0.20                                      # Qwen2.5 tokenizer to count chunk and context tokens as the answering LLM sees them
+numpy                                                 # vector index: stores embeddings and computes cosine similarity
+playwright>=1.48                                      # headless Chromium to print the Azure/GCP web pages to PDF (only for rebuilding the corpus)
