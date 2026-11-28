@@ -10,7 +10,7 @@ Numbers come from `results/e1_corpus_inventory.md` and `results/e2_retrieval_com
 |---|---|---|
 | Source list | AWS whitepaper directory API (`aws.amazon.com/api/dirs/items/search?item.directoryId=whitepapers`), 574 entries | Official, dated, machine-readable list with PDF links and categories |
 | AWS selection | Whitepapers and Well-Architected lenses, reference-architecture diagrams (randomly sampled, seed 7), technical guides, decision guides | Mix of long text, dense tables and diagram-only documents |
-| Azure and Google Cloud | 26 Architecture Center / Well-Architected pages rendered to A4 PDF with headless Chromium (`src/render_pages.py`) | Both vendors publish these documents only as web pages. For Google pages the site navigation is removed before printing |
+| Azure and Google Cloud | 26 Architecture Center / Well-Architected pages rendered to A4 PDF with headless Chromium (`src/fetch_corpus.py`) | Both vendors publish these documents only as web pages. For Google pages the site navigation is removed before printing |
 | PowerPoint | AWS Architecture Icons deck (156 slides) from the official PowerPoint toolkit | A real .pptx with example architecture diagrams built from shapes and icons |
 | Exclusions | Broken links (404) and non-PDF responses skipped; the 1,135-page AWS Well-Architected Framework removed because it repeats the six pillar whitepapers already included (`data/excluded.md`); one Google URL that redirected to a marketing page removed | No duplicated content, so each fact has one source page |
 | Provenance | `data/manifest.jsonl`: doc_id, provider, type, title, source URL, publication date, file size; rendered pages also carry `rendered_on` | Citations and date-sensitive questions |

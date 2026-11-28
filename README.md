@@ -54,8 +54,7 @@ playwright install chromium                # needed once, for the 26 Azure/GCP p
 ```
 
 AWS files download byte-for-byte; Azure/GCP pages are re-rendered from the live site, so their page breaks can
-differ slightly from the version used for the reported results. (`src/download.py` and `src/render_pages.py`
-were used once to build the manifest; don't re-run them, they would add new entries.)
+differ slightly from the version used for the reported results.
 
 ## Local setup (macOS, Windows, Linux)
 

@@ -1,7 +1,7 @@
 """Rebuild corpus/raw exactly as listed in the committed data/manifest.jsonl (same doc_ids and files).
 
-Use this on a fresh clone (Colab or a teammate's machine). download.py / render_pages.py were used once
-to *build* the manifest and should not be re-run: they would append new entries with new ids.
+Use this on a fresh clone (Colab or a teammate's machine). The manifest itself was built once, from the AWS
+whitepaper directory and a list of Azure/GCP Architecture Center pages; this script only reproduces it.
 
 Usage:
   python src/fetch_corpus.py                 # everything missing
@@ -15,6 +15,34 @@ import argparse, io, json, pathlib, subprocess, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "corpus" / "raw"
+
+# ---- printing Azure/GCP documentation pages to PDF (they are published only as web pages) ----
+CLEAN_GCP_JS = """() => {
+  const art = document.querySelector('article.devsite-article, devsite-content article, main article');
+  if (art && location.host.includes('cloud.google.com')) {
+    document.querySelectorAll('devsite-header, devsite-book-nav, devsite-toc, devsite-footer-utility, devsite-footer-linkboxes, devsite-footer-promos, footer, devsite-feedback, devsite-thumb-rating, .devsite-banner, devsite-snackbar, cloudx-signin').forEach(e => e.remove());
+    const keep = art.cloneNode(true); document.body.innerHTML = ''; document.body.appendChild(keep);
+  }
+}"""
+
+
+def launch(p):
+    exe = pathlib.Path("/opt/pw-browsers/chromium")
+    return p.chromium.launch(executable_path=str(exe)) if exe.is_file() else p.chromium.launch()
+
+
+def render_one(pg, url, dest) -> bool:
+    """Print one documentation page to an A4 PDF at dest. Returns False if the page did not load."""
+    resp = pg.goto(url, wait_until="networkidle", timeout=90000)
+    if not resp or resp.status != 200:
+        return False
+    pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(1500)
+    pg.evaluate(CLEAN_GCP_JS)
+    pg.emulate_media(media="print")
+    pg.pdf(path=str(dest), format="A4", print_background=True,
+           margin={"top": "12mm", "bottom": "12mm", "left": "10mm", "right": "10mm"})
+    pg.emulate_media(media="screen")
+    return True
 
 
 def fetch(url, dest, max_mb=60):
@@ -53,8 +81,6 @@ def main():
             failed.append(m["doc_id"])
     if to_render and not a.no_render:
         from playwright.sync_api import sync_playwright
-        sys.path.insert(0, str(ROOT / "src"))
-        from render_pages import launch, render_one
         with sync_playwright() as p:
             b = launch(p)
             pg = b.new_page()
