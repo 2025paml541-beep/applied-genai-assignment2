@@ -1,0 +1,17 @@
+config,model,subset,n,recall_at_1,recall_at_5,recall_at_10,mrr_at_10,avg_ctx_tokens_top5,search_ms,chunks
+fixed,bge-small,all,35,0.429,0.657,0.8,0.54,1983,0.39,6816
+fixed,bge-small,text,13,0.308,0.692,0.846,0.481,1986,0.39,6816
+fixed,bge-small,table,11,0.364,0.455,0.727,0.421,2000,0.39,6816
+fixed,bge-small,figure,11,0.636,0.818,0.818,0.727,1962,0.39,6816
+fixed,minilm,all,35,0.4,0.657,0.714,0.507,1968,0.41,6816
+fixed,minilm,text,13,0.231,0.615,0.692,0.406,1975,0.41,6816
+fixed,minilm,table,11,0.273,0.545,0.636,0.377,1979,0.41,6816
+fixed,minilm,figure,11,0.727,0.818,0.818,0.758,1947,0.41,6816
+structured,bge-small,all,35,0.6,0.886,0.943,0.72,837,0.85,16706
+structured,bge-small,text,13,0.462,0.846,0.846,0.609,934,0.85,16706
+structured,bge-small,table,11,0.636,0.909,1.0,0.739,863,0.85,16706
+structured,bge-small,figure,11,0.727,0.909,1.0,0.833,697,0.85,16706
+structured,minilm,all,35,0.629,0.857,0.857,0.703,651,1.02,16706
+structured,minilm,text,13,0.538,0.846,0.846,0.641,784,1.02,16706
+structured,minilm,table,11,0.636,0.818,0.818,0.677,646,1.02,16706
+structured,minilm,figure,11,0.727,0.909,0.909,0.803,500,1.02,16706
