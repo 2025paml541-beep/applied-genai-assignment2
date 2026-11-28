@@ -152,7 +152,7 @@ def repeated_lines(doc) -> set[str]:
     return {k for k, c in cnt.items() if n >= 4 and c >= max(3, 0.3 * n)}
 
 
-TABLE_SKIP = json.load(open(ROOT / "data" / "table_skip.json")) if (ROOT / "data" / "table_skip.json").exists() else {}
+TABLE_SKIP = json.load(open(ROOT / "data" / "table_skip.json", encoding="utf-8")) if (ROOT / "data" / "table_skip.json").exists() else {}
 
 
 def parse_pdf(doc_id: str, path: pathlib.Path, captioner: str = "none"):
@@ -417,27 +417,27 @@ def main():
     ap.add_argument("--part", help="write only this document's output to data/parts/<doc>.jsonl (used by run_ingest.sh)")
     a = ap.parse_args()
     if a.part:                                   # one document, one process: a crash cannot affect others
-        rec = next(json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl") if json.loads(l)["doc_id"] == a.part)
+        rec = next(json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl", encoding="utf-8") if json.loads(l)["doc_id"] == a.part)
         els, st = process(rec, a.captioner)
         parts = ROOT / "data" / "parts"; parts.mkdir(exist_ok=True)
-        with open(parts / f"{a.part}.jsonl", "w") as f:
+        with open(parts / f"{a.part}.jsonl", "w", encoding="utf-8") as f:
             for e in els:
                 f.write(json.dumps(e, ensure_ascii=False) + "\n")
-        (parts / f"{a.part}.stats.json").write_text(json.dumps(st))
+        (parts / f"{a.part}.stats.json").write_text(json.dumps(st), encoding="utf-8")
         print(f"{a.part}: {st}", flush=True)
         return
-    man = [json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl")]
+    man = [json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl", encoding="utf-8")]
     if a.docs:
         man = [m for m in man if m["doc_id"] in a.docs]
     # largest first so the pool finishes evenly
     man.sort(key=lambda m: -m["bytes"])
     done = set()
     if OUT.exists() and not a.docs:
-        done = {json.loads(l)["doc_id"] for l in open(STATS)} if STATS.exists() else set()
+        done = {json.loads(l)["doc_id"] for l in open(STATS, encoding="utf-8")} if STATS.exists() else set()
     todo = [m for m in man if m["doc_id"] not in done]
     print(f"{len(todo)} documents to ingest ({len(done)} already done)", flush=True)
     mode = "a" if done else "w"
-    with open(OUT, mode) as fo, open(STATS, mode) as fs, ProcessPoolExecutor(a.workers) as ex:
+    with open(OUT, mode, encoding="utf-8") as fo, open(STATS, mode, encoding="utf-8") as fs, ProcessPoolExecutor(a.workers) as ex:
         futs = {ex.submit(process, m, a.captioner): m for m in todo}
         for f in as_completed(futs):
             m = futs[f]

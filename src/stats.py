@@ -8,9 +8,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def main():
-    man = {json.loads(l)["doc_id"]: json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl")}
-    st = {json.loads(l)["doc_id"]: json.loads(l) for l in open(ROOT / "data" / "ingest_stats.jsonl")}
-    els = [json.loads(l) for l in open(ROOT / "data" / "elements.jsonl")]
+    man = {json.loads(l)["doc_id"]: json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl", encoding="utf-8")}
+    st = {json.loads(l)["doc_id"]: json.loads(l) for l in open(ROOT / "data" / "ingest_stats.jsonl", encoding="utf-8")}
+    els = [json.loads(l) for l in open(ROOT / "data" / "elements.jsonl", encoding="utf-8")]
     rows = collections.defaultdict(collections.Counter)
     for d, m in man.items():
         for key in (m["cloud_provider"], "total"):
@@ -41,7 +41,7 @@ def main():
     for cfg in ("fixed", "structured"):
         p = ROOT / "data" / f"chunks_{cfg}.jsonl"
         if p.exists():
-            cs = [json.loads(l) for l in open(p)]
+            cs = [json.loads(l) for l in open(p, encoding="utf-8")]
             chunks[cfg] = dict(n=len(cs), by_modality=dict(collections.Counter(c["modality"] for c in cs)),
                                avg_tokens=round(sum(c["n_tokens"] for c in cs) / len(cs)),
                                total_tokens=sum(c["n_tokens"] for c in cs))
@@ -56,9 +56,9 @@ def main():
     for cfg, c in chunks.items():
         out.append(f"Chunks ({cfg}): {c['n']} chunks, avg {c['avg_tokens']} tokens, by modality {c['by_modality']}")
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "e1_corpus_inventory.md").write_text("\n".join(out) + "\n")
+    (ROOT / "results" / "e1_corpus_inventory.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     json.dump(dict(rows={k: dict(v) for k, v in rows.items()}, by_type=by_type, docs_with=docs_with, chunks=chunks),
-              open(ROOT / "results" / "e1_corpus_inventory.json", "w"), indent=1)
+              open(ROOT / "results" / "e1_corpus_inventory.json", "w", encoding="utf-8"), indent=1)
     print("\n".join(out))
 
 

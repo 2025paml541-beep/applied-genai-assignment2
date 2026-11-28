@@ -32,7 +32,7 @@ QUERY_PREFIX = {"bge-small": "Represent this sentence for searching relevant pas
 
 
 def load_chunks(config):
-    return [json.loads(l) for l in open(ROOT / "data" / f"chunks_{config}.jsonl")]
+    return [json.loads(l) for l in open(ROOT / "data" / f"chunks_{config}.jsonl", encoding="utf-8")]
 
 
 def get_model(key, threads=None):
@@ -64,10 +64,10 @@ def embed(config, model_key, batch=32):
     out = ROOT / "index" / f"{config}__{model_key}"
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "embeddings.npy", vecs)
-    json.dump([c["chunk_id"] for c in chunks], open(out / "chunk_ids.json", "w"))
+    json.dump([c["chunk_id"] for c in chunks], open(out / "chunk_ids.json", "w", encoding="utf-8"))
     meta = dict(config=config, model=MODELS[model_key], n=len(chunks), dim=int(vecs.shape[1]),
                 seconds=round(time.time() - t, 1))
-    json.dump(meta, open(out / "meta.json", "w"), indent=1)
+    json.dump(meta, open(out / "meta.json", "w", encoding="utf-8"), indent=1)
     print(meta)
 
 
@@ -78,7 +78,7 @@ def search(vecs, qv, k):
 
 
 def evaluate(k_max=10):
-    queries = [json.loads(l) for l in open(ROOT / "data" / "dev_queries.jsonl")]
+    queries = [json.loads(l) for l in open(ROOT / "data" / "dev_queries.jsonl", encoding="utf-8")]
     rows = []
     for d in sorted((ROOT / "index").iterdir()):
         if not (d / "embeddings.npy").exists():
@@ -86,7 +86,7 @@ def evaluate(k_max=10):
         config, model_key = d.name.split("__")
         vecs = np.load(d / "embeddings.npy")
         by_id = {c["chunk_id"]: c for c in load_chunks(config)}
-        ids = json.load(open(d / "chunk_ids.json"))
+        ids = json.load(open(d / "chunk_ids.json", encoding="utf-8"))
         model = get_model(model_key)
         qvecs = embed_queries(model_key, model, [q["question"] for q in queries])
         qvecs /= np.linalg.norm(qvecs, axis=1, keepdims=True)
@@ -115,11 +115,11 @@ def evaluate(k_max=10):
             sub = [p for p in per if p["modality"] == mod]
             if sub:
                 rows.append(agg(sub, mod))
-        json.dump(per, open(d / "dev_results.json", "w"), indent=1)
+        json.dump(per, open(d / "dev_results.json", "w", encoding="utf-8"), indent=1)
     out = ROOT / "results" / "e2_retrieval_comparison.csv"
     out.parent.mkdir(exist_ok=True)
     cols = list(rows[0].keys())
-    with open(out, "w") as f:
+    with open(out, "w", encoding="utf-8") as f:
         f.write(",".join(cols) + "\n")
         for r in rows:
             f.write(",".join(str(r[c]) for c in cols) + "\n")

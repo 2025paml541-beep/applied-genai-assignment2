@@ -29,7 +29,7 @@ def main():
     ap.add_argument("--no-render", action="store_true")
     a = ap.parse_args()
     RAW.mkdir(parents=True, exist_ok=True)
-    man = [json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl")]
+    man = [json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl", encoding="utf-8")]
     if a.docs:
         man = [m for m in man if m["doc_id"] in a.docs]
     todo = [m for m in man if not (RAW / m["file"]).exists()]

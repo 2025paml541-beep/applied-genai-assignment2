@@ -11,9 +11,9 @@ def main(cands_path, max_mb=25):
     manifest_path = root / "data" / "manifest.jsonl"
     done = {}
     if manifest_path.exists():
-        for line in manifest_path.open():
+        for line in manifest_path.open(encoding="utf-8"):
             r = json.loads(line); done[r["doc_id"]] = r
-    for c in json.load(open(cands_path)):
+    for c in json.load(open(cands_path, encoding="utf-8")):
         if c["doc_id"] in done: continue
         ext = ".pptx" if c["source_url"].lower().split("?")[0].endswith(".pptx") else ".pdf"
         dest = raw / f"{c['doc_id']}{ext}"
@@ -26,7 +26,7 @@ def main(cands_path, max_mb=25):
         if head not in (b"%PDF", b"PK\x03\x04"):
             print("SKIP not pdf/pptx", c["doc_id"]); dest.unlink(); continue
         c = dict(c, file=dest.name, bytes=dest.stat().st_size)
-        with manifest_path.open("a") as f: f.write(json.dumps(c) + "\n")
+        with manifest_path.open("a", encoding="utf-8") as f: f.write(json.dumps(c) + "\n")
         print("OK", c["doc_id"], c["bytes"] // 1024, "KB", c["title"][:60])
 
 if __name__ == "__main__":

@@ -93,9 +93,9 @@ def base_meta(m: dict) -> dict:
 
 
 def load():
-    man = {json.loads(l)["doc_id"]: json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl")}
+    man = {json.loads(l)["doc_id"]: json.loads(l) for l in open(ROOT / "data" / "manifest.jsonl", encoding="utf-8")}
     by_doc = collections.defaultdict(list)
-    for l in open(ROOT / "data" / "elements.jsonl"):
+    for l in open(ROOT / "data" / "elements.jsonl", encoding="utf-8"):
         e = json.loads(l)
         e["text"] = normalize_text(e["text"])
         e["section"] = normalize_text(e.get("section") or "")
@@ -265,7 +265,7 @@ def main(which="all"):
             continue
         path = ROOT / "data" / f"chunks_{name}.jsonl"
         c = collections.Counter()
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             for doc_id, els in sorted(by_doc.items()):
                 for ch in fn(man[doc_id], els):
                     f.write(json.dumps(ch, ensure_ascii=False) + "\n")

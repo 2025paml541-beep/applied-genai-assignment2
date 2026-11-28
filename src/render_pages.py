@@ -38,13 +38,13 @@ def render_one(pg, url, dest) -> bool:
 
 
 def main(path):
-    done = {json.loads(l)["source_url"] for l in man.open()} if man.exists() else set()
+    done = {json.loads(l)["source_url"] for l in man.open(encoding="utf-8")} if man.exists() else set()
     counters = {}
-    for l in (man.open() if man.exists() else []):
+    for l in (man.open(encoding="utf-8") if man.exists() else []):
         r = json.loads(l); counters[r["cloud_provider"]] = counters.get(r["cloud_provider"], 0) + 1
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium") if pathlib.Path("/opt/pw-browsers/chromium").is_file() else p.chromium.launch(); pg = b.new_page()
-        for prov, dtype, url in json.load(open(path)):
+        for prov, dtype, url in json.load(open(path, encoding="utf-8")):
             if url in done: continue
             i = counters.get(prov, 0); counters[prov] = i + 1
             doc_id = f"{prov}_{i:03d}"; dest = raw / f"{doc_id}.pdf"
@@ -72,7 +72,7 @@ def main(path):
             rec = dict(doc_id=doc_id, cloud_provider=prov, doc_type=dtype, title=title, source_url=url,
                        publication_date=date, category="", rendered_from_html=True,
                        rendered_on=datetime.date.today().isoformat(), file=dest.name, bytes=dest.stat().st_size)
-            with man.open("a") as f: f.write(json.dumps(rec) + "\n")
+            with man.open("a", encoding="utf-8") as f: f.write(json.dumps(rec) + "\n")
             print("OK", doc_id, dest.stat().st_size // 1024, "KB", title[:70])
         b.close()
 
