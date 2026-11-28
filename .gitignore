@@ -1,10 +1,17 @@
-corpus/raw/
-corpus/figures/
-index/*
-!index/structured__bge-small/
+# Part A: large or rebuildable artefacts (see part-a/README.md)
+part-a/corpus/raw/
+part-a/corpus/figures/
+part-a/data/parts/
+part-a/index/*
+!part-a/index/structured__bge-small/
+
+# Python / tooling
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-data/parts/
 .venv/
 .DS_Store
+
+# Secrets (Part B model endpoints etc.)
+.env
+*.env
