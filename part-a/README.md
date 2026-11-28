@@ -207,4 +207,5 @@ top = [chunks[ids[i]] for i in np.argsort(-(vecs @ qv))[:5]]
 ## Documentation
 
 * `docs/preprocessing_record.md`: how each modality is parsed, decisions, known limitations.
+* `docs/report_part_a_m1_sections.md`: compact draft of report sections 3 (Anchor) and 4 (Corpus and preprocessing, Task A1).
 * `results/`: E1 corpus inventory and E2 chunking/embedding comparison.
