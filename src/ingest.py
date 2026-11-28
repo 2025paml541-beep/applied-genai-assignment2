@@ -49,18 +49,35 @@ CAPTION_RE = re.compile(r"^\s*(Figure|Fig\.|Diagram|Table)\s*\d+", re.I)
 _ocr = None
 
 
+def _load_ocr():
+    """RapidOCR engine. Python <= 3.12: rapidocr-onnxruntime 1.x (used for the reported results);
+    Python >= 3.13: rapidocr 3.x (rapidocr-onnxruntime has no 3.13 build). Same detector/recogniser family."""
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+    except ImportError:
+        from rapidocr import RapidOCR
+    return RapidOCR()
+
+
+def _ocr_items(result) -> list[tuple]:
+    """Normalise both RapidOCR output formats to [(box, text, score), ...].
+    1.x returns (list of [box, text, score], elapsed); 3.x returns an object with .boxes/.txts/.scores."""
+    if isinstance(result, tuple):
+        return [(b, t, float(s)) for b, t, s in (result[0] or [])]
+    if getattr(result, "txts", None) is None:
+        return []
+    return list(zip(result.boxes, result.txts, (float(s) for s in result.scores)))
+
+
 def ocr_image(png_bytes: bytes) -> str:
     """OCR an image with RapidOCR (ONNX, CPU). Returns labels in reading order."""
     global _ocr
     if _ocr is None:
-        from rapidocr_onnxruntime import RapidOCR
-        _ocr = RapidOCR()
-    res, _ = _ocr(png_bytes)
-    if not res:
-        return ""
+        _ocr = _load_ocr()
+    items = _ocr_items(_ocr(png_bytes))
     # sort top-to-bottom, then left-to-right (rows ~ 12 px)
-    items = sorted(res, key=lambda r: (round(r[0][0][1] / 12), r[0][0][0]))
-    return " | ".join(t for _, t, conf in items if float(conf) > 0.5)
+    items.sort(key=lambda r: (round(float(r[0][0][1]) / 12), float(r[0][0][0])))
+    return " | ".join(t for _, t, conf in items if conf > 0.5)
 
 
 def ollama_caption(png_bytes: bytes, model: str = None) -> str:

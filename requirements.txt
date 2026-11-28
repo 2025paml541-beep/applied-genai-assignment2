@@ -1,7 +1,9 @@
-# Python 3.10-3.13 (onnxruntime, used by fastembed and RapidOCR, has no build for 3.14+/3.15 yet)
+# Python 3.10-3.13 (onnxruntime has no build for 3.14+ yet). Colab currently runs 3.13.
 pymupdf>=1.26
 python-pptx>=1.0
-rapidocr-onnxruntime>=1.3
+rapidocr-onnxruntime>=1.2; python_version < "3.13"   # OCR used for the reported results
+rapidocr>=3.0; python_version >= "3.13"              # rapidocr-onnxruntime has no 3.13 build
+onnxruntime; python_version >= "3.13"
 fastembed>=0.7
 tokenizers>=0.20
 numpy
