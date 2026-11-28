@@ -12,6 +12,7 @@ the part's folder (or, for Part B, the student's folder).
 
 ## Part A at a glance
 
+* Team plan (roles, schedule, dependencies, conventions, checklist): [`PART_A_GROUP_PLAN.md`](PART_A_GROUP_PLAN.md).
 * Start here: [`part-a/README.md`](part-a/README.md), with setup for Colab, macOS, Windows and Linux.
 * Notebook: [`part-a/notebooks/m1_ingestion.ipynb`](part-a/notebooks/m1_ingestion.ipynb)
   ([open in Colab](https://colab.research.google.com/github/2025paml541-beep/applied-genai-assignment2/blob/2025paml541-karthik/part-a/notebooks/m1_ingestion.ipynb)).
