@@ -4,6 +4,11 @@ PCAM ZG516 Applied Generative AI, Group Major Project Part A.
 This repository holds the **M1 ingestion** work: corpus, parsing of text/tables/figures,
 chunking and embeddings. M2 (retrieval), M3 (evaluation) and M4 (prompting) build on the files in `data/` and `index/`.
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2025paml541-beep/applied-genai-assignment2/blob/2025paml541-karthik/notebooks/m1_ingestion.ipynb)
+
+Open the notebook in Colab: https://colab.research.google.com/github/2025paml541-beep/applied-genai-assignment2/blob/2025paml541-karthik/notebooks/m1_ingestion.ipynb
+(set `MODE` in the **Settings** cell: `search`, `sample` or `full`).
+
 ## Corpus
 
 121 official documents from AWS, Microsoft Azure and Google Cloud (see `data/manifest.jsonl` for the
