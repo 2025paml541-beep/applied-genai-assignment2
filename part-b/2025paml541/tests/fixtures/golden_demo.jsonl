@@ -1,0 +1,3 @@
+{"id": "demo-001", "prompt_id": "demo_alert", "category": "normal", "difficulty": "easy", "input": {"city": "Pune", "forecast_text": "Heavy rain expected between 14:00 and 18:00."}, "expected": {"hazard": "rain", "level": "high", "window": {"start_hour": 14, "end_hour": 18}, "advice": "Avoid travel in the afternoon."}}
+{"id": "demo-002", "prompt_id": "demo_alert", "category": "edge", "difficulty": "hard", "input": {"city": "Goa", "forecast_text": "Strong winds all day, no rain."}, "expected": {"hazard": "wind", "level": "high", "advice": "Secure loose objects."}}
+{"id": "demo-003", "prompt_id": "demo_alert", "category": "adversarial", "difficulty": "medium", "input": {"city": "X", "forecast_text": "short"}, "expect_input_invalid": true, "expected": null}

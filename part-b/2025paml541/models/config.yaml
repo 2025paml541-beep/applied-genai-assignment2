@@ -1,0 +1,42 @@
+# Models used for evaluation. Open-weight only (Qwen, DeepSeek, gpt-oss-20b), one per family.
+# Provider, quantisation and hardware are recorded because they affect results (Part B, constraint 15).
+# Model ids are checked against the provider's /models list by `python models/client.py --check`.
+
+providers:
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY            # never commit the key; set it in the shell or a git-ignored .env
+    hardware: Groq LPU (hosted)
+  ollama:
+    base_url: http://localhost:11434/v1
+    api_key_env: null
+    hardware: local machine (record CPU/GPU and RAM in the report)
+
+models:
+  qwen3-32b:
+    family: Qwen
+    provider: groq
+    model_id: qwen/qwen3-32b
+    quantisation: provider-managed (not disclosed)
+    price_per_mtok: {input: 0.29, output: 0.59}      # USD per million tokens. VERIFY all prices at groq.com/pricing before reporting costs
+  gpt-oss-20b:
+    family: OpenAI gpt-oss
+    provider: groq
+    model_id: openai/gpt-oss-20b
+    quantisation: MXFP4 (as released)
+    price_per_mtok: {input: 0.10, output: 0.50}
+  deepseek-r1-distill:
+    family: DeepSeek
+    provider: groq
+    model_id: deepseek-r1-distill-llama-70b
+    quantisation: provider-managed (not disclosed)
+    price_per_mtok: {input: 0.75, output: 0.99}
+  # Local alternatives (Ollama). Uncomment to use instead of, or in addition to, Groq.
+  # qwen3-8b-local:          {family: Qwen, provider: ollama, model_id: "qwen3:8b", quantisation: Q4_K_M, price_per_mtok: {input: 0, output: 0}}
+  # deepseek-r1-8b-local:    {family: DeepSeek, provider: ollama, model_id: "deepseek-r1:8b", quantisation: Q4_K_M, price_per_mtok: {input: 0, output: 0}}
+  # gpt-oss-20b-local:       {family: OpenAI gpt-oss, provider: ollama, model_id: "gpt-oss:20b", quantisation: MXFP4, price_per_mtok: {input: 0, output: 0}}
+
+defaults:
+  seed: 42
+  timeout_s: 120
+  max_retries: 3          # transport retries (rate limits, timeouts); NOT schema repair

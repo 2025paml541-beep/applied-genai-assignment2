@@ -1,0 +1,29 @@
+# DEMO prompt for the harness self-test only (not part of the submission).
+id: demo_alert
+version: 1.0.0
+owner: harness-test
+description: Turns a short weather forecast into a structured alert (test fixture).
+task_type: classification
+input_schema: tests.fixtures.schemas.demo.DemoInput
+output_schema: tests.fixtures.schemas.demo.DemoOutput
+default_params: {temperature: 0.0, max_tokens: 300}
+model_variants:
+  mock: {json_mode: true}
+vars:
+  rules: |
+    - Use level high only when the forecast names a time window.
+template:
+  system: |
+    You classify weather forecasts into alerts.
+    Rules:
+    {{ rules }}
+  user: |
+    City: {{ city }}
+    Forecast: {{ forecast_text }}
+    Return ONLY JSON matching: {{ output_json_schema }}
+eval:
+  label_fields: [hazard, level]
+  text_fields: [advice]
+changelog:
+  - "1.0.0: first version"
+created_at: 2026-11-28
