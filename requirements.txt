@@ -1,3 +1,4 @@
+# Python 3.10-3.13 (onnxruntime, used by fastembed and RapidOCR, has no build for 3.14+/3.15 yet)
 pymupdf>=1.26
 python-pptx>=1.0
 rapidocr-onnxruntime>=1.3

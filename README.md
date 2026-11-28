@@ -25,6 +25,14 @@ python src/download.py data/aws_candidates2.json
 python src/render_pages.py data/azure_gcp_pages.json
 ```
 
+## Setup
+
+Use **Python 3.10–3.13**. `onnxruntime` (used by fastembed and RapidOCR) has no build for newer versions yet.
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+```
+
 ## Pipeline
 
 ```bash
