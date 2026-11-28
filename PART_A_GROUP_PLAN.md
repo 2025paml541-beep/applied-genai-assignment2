@@ -5,7 +5,7 @@ Nov 24, 2026 (updated Nov 28, 2026) · Karthikeyan Bose
 > Copy of the team's shared planning doc, kept in the repo so every member has it. The schedule below is the
 > original plan from 24 Nov; see the "Repository and branches" section and PR status for the current state.
 
-Four members split Part A by pipeline stage, integrate on 27 Nov, freeze results on 28 Nov and submit by Nov 30, 2026.
+Four members split Part A by pipeline stage, build in parallel on 28 Nov, run experiments and write on 29 Nov, and submit by Nov 30, 2026.
 
 ## Anchor: domain and corpus
 
@@ -49,7 +49,35 @@ Each member owns about 3 marks of the 12 in Part A. The split follows the pipeli
 
 M4 has fewer rubric marks but the most experiments, and also edits the final report. M2 owns the single notebook everyone merges into, and the LLM call inside it; M4 owns the prompts sent through that call.
 
-## Schedule
+## Parallel plan (28–30 Nov)
+
+M1 is done, so M2, M3 and M4 work in parallel from 28 Nov: build on the 28th, run experiments and write on the 29th, submit on the 30th. The only hand-off is M2's `answer()` function; M3 and M4 use a stand-in until it lands.
+
+**Agree on the 28th (15-minute call):**
+
+1. **One answering LLM** for everyone: Qwen2.5-7B through Ollama, or `qwen/qwen3-32b` on Groq.
+2. **The interface** M2 ships within a few hours: `answer(question, history) → {answer, citations, chunk_ids, input_tokens, output_tokens, latency_s}`. A rough first version is fine; M2 improves retrieval behind it without changing the signature.
+3. **One log format:** one CSV row per query with question id, prompt variant, tokens, latency, retrieved chunk ids and answer. M3 builds every benchmark table from it.
+4. **Merge PR #1 (M1)** so everyone starts from the same chunks and index.
+
+| Member | Start now (no dependency) | Needs M2's `answer()` | Needs M3's dev/test split |
+| --- | --- | --- | --- |
+| M2 Retrieval | `retrieve.py`: metadata filters, hybrid BM25 + dense, optional re-ranker; `answer()` with citations and logging; E3 text-only vs multimodal on the dev questions; E4 memory and follow-up rewriting; HLD/LLD | — (builds it) | Final E3 numbers on the full golden set |
+| M3 Evaluation | Golden set 40+ (extend `dev_queries.jsonl`, about 20% cross-cloud) and dev/test split; retrieval metrics (`embed_eval.py`); LLM-as-judge prompt; NFR harness code; failure table seeded from the E2 misses | Answer correctness/faithfulness, E6 latency P50/P95, 5-run consistency, tokens vs naive baseline, guardrail overhead | — (builds it) |
+| M4 Prompting | Five prompt templates (zero-shot, f-string, three-shot, Jinja2, ReAct); `ontology.yaml` with the AWS ↔ Azure ↔ GCP synonym map (seed from `azure_006` and `gcp_006`); guardrail rules and tests; rate limiter; report skeleton | E7 prompt ablation | E8 self-improving loop (3+ iterations on dev, report on test) |
+
+**Until `answer()` exists**, M3 and M4 use a stand-in that returns the top chunks from the committed index plus a canned reply, so their scripts are ready to switch over. M3 publishes the dev/test split first, even with only the 35 seed questions.
+
+**No merge conflicts:** separate files per person (M2 `src/retrieve.py`, `src/answer.py` and the notebook; M3 `src/evaluate_*.py`, `data/golden_set.jsonl`; M4 `src/prompts/`, `data/ontology.yaml`), separate `<bits-id>-<name>` branches, one PR each into `main`.
+
+| When | M2 | M3 | M4 |
+| --- | --- | --- | --- |
+| 28 Nov, morning | Rough `answer()` + logging pushed | Golden set v1 + dev/test split pushed | Prompt templates + ontology drafted |
+| 28 Nov, afternoon | Hybrid search, filters, E3, memory | Judge + NFR harness against `answer()` | Guardrails + rate limiter; first ablation run |
+| 29 Nov | HLD/LLD, notebook integration, E4 transcript | Full runs E5, E6; failure table | E7 ablation, E8 loop, benchmark table |
+| 30 Nov | Clean notebook run | Final numbers into the report | Assemble and edit the report; submit |
+
+## Original schedule (24–27 Nov, superseded by the parallel plan)
 
 The critical path is ingestion (24–25 Nov) → retrieval (26 Nov) → integration (27 Nov) → frozen results (28 Nov). M3 and M4 start on parallel work so nobody waits. Hold a 15-minute group call every evening.
 
