@@ -9,6 +9,34 @@ from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parents[1]
 raw = root / "corpus" / "raw"; man = root / "data" / "manifest.jsonl"
 
+CLEAN_GCP_JS = """() => {
+  const art = document.querySelector('article.devsite-article, devsite-content article, main article');
+  if (art && location.host.includes('cloud.google.com')) {
+    document.querySelectorAll('devsite-header, devsite-book-nav, devsite-toc, devsite-footer-utility, devsite-footer-linkboxes, devsite-footer-promos, footer, devsite-feedback, devsite-thumb-rating, .devsite-banner, devsite-snackbar, cloudx-signin').forEach(e => e.remove());
+    const keep = art.cloneNode(true); document.body.innerHTML = ''; document.body.appendChild(keep);
+  }
+}"""
+
+
+def launch(p):
+    exe = pathlib.Path("/opt/pw-browsers/chromium")
+    return p.chromium.launch(executable_path=str(exe)) if exe.is_file() else p.chromium.launch()
+
+
+def render_one(pg, url, dest) -> bool:
+    """Print one documentation page to an A4 PDF at dest. Returns False if the page did not load."""
+    resp = pg.goto(url, wait_until="networkidle", timeout=90000)
+    if not resp or resp.status != 200:
+        return False
+    pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(1500)
+    pg.evaluate(CLEAN_GCP_JS)
+    pg.emulate_media(media="print")
+    pg.pdf(path=str(dest), format="A4", print_background=True,
+           margin={"top": "12mm", "bottom": "12mm", "left": "10mm", "right": "10mm"})
+    pg.emulate_media(media="screen")
+    return True
+
+
 def main(path):
     done = {json.loads(l)["source_url"] for l in man.open()} if man.exists() else set()
     counters = {}

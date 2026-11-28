@@ -16,14 +16,17 @@ source URL, publication date and type of every file):
 | Google Cloud | 11 | Well-Architected Framework pillars, landing zone and hybrid patterns, AWS/Azure service comparison |
 
 Azure and Google publish these documents as web pages, so they were rendered to PDF from the
-official URLs (`src/render_pages.py`). The PDFs are **not** committed (about 160 MB); rebuild them with:
+official URLs. The PDFs are **not** committed (about 160 MB); rebuild them exactly as listed in the manifest
+(same document ids) with:
 
 ```bash
-pip install -r requirements.txt
-python src/download.py data/aws_candidates.json
-python src/download.py data/aws_candidates2.json
-python src/render_pages.py data/azure_gcp_pages.json
+python src/fetch_corpus.py                 # all 121; add --docs aws_100 azure_000 for a few
+playwright install chromium                # needed once, for the 26 Azure/GCP pages
 ```
+
+AWS files download byte-for-byte; Azure/GCP pages are re-rendered from the live site, so their page breaks can
+differ slightly from the version used for the reported results. (`src/download.py` and `src/render_pages.py`
+were used once to build the manifest; don't re-run them, they would add new entries.)
 
 ## Setup
 
@@ -36,7 +39,7 @@ python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirem
 ## Pipeline
 
 ```bash
-python src/ingest.py --workers 4                     # PDF/PPTX -> data/elements.jsonl (+ corpus/figures/*.png)
+bash src/run_ingest.sh 4                             # PDF/PPTX -> data/elements.jsonl (+ corpus/figures/*.png), one process per document
 python src/chunking.py all                           # -> data/chunks_fixed.jsonl, data/chunks_structured.jsonl
 python src/embed_eval.py embed --config structured --model bge-small   # -> index/structured__bge-small/
 python src/embed_eval.py eval                        # E2 table -> results/e2_retrieval_comparison.csv
