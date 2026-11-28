@@ -9,31 +9,31 @@ Four members split Part A by pipeline stage, integrate on 27 Nov, freeze results
 
 ## Anchor: domain and corpus
 
-The corpus is cloud architecture documentation: an AWS core of about 80 documents plus about 25 Azure and GCP documents. This keeps sourcing easy while giving cross-cloud questions for metadata filtering, the ontology and failure analysis.
+The corpus is built: **121 official cloud architecture documents** (6,379 pages and slides) with an AWS core of 95 documents plus 15 Azure and 11 Google Cloud documents. The Azure/GCP slice gives cross-cloud questions for metadata filtering, the ontology and failure analysis. Built and parsed by M1 ([PR #1](https://github.com/2025paml541-beep/applied-genai-assignment2/pull/1)).
 
 **Target user:** a cloud solution architect at an AWS-first IT services firm who sometimes needs Azure or GCP equivalents for client proposals.
 
 **Scenario:** answers are spread across hundreds of long whitepapers and decks. Retrieval with page-level citations suits this because answers must be traceable to an official source, and the documents change too often to fine-tune on.
 
-| Slice | Format | Documents | Purpose |
-| --- | --- | --- | --- |
-| AWS whitepapers, Well-Architected pillars, reference architectures | PDF | \~70 | Depth; most golden questions |
-| AWS re:Invent session slides | PDF/PPTX | \~10 | Slide format, diagram-heavy |
-| Azure Well-Architected / Cloud Adoption Framework, GCP Architecture Framework and solution guides, Ignite/Next slides | PDF/PPTX | \~25 | Provider filter, cross-cloud questions |
-| **Total** |  | **\~105** | Above the 100 minimum, no duplicates |
+| Provider | Documents | Types | Pages / slides | Tables | Figures |
+| --- | --- | --- | --- | --- | --- |
+| AWS | 95 | 45 whitepapers and Well-Architected lenses/pillars, 42 reference-architecture diagrams, 7 technical guides, 1 PowerPoint deck (Architecture Icons, 156 slides) | 5,986 | 277 | 781 |
+| Azure | 15 | 9 Well-Architected and service guides, 4 reference architectures, 2 decision guides | 324 | 120 | 29 |
+| Google Cloud | 11 | 7 Well-Architected Framework and service-comparison guides, 3 reference architectures, 1 decision guide | 69 | 33 | 4 |
+| **Total** | **121** | 120 PDFs + 1 PPTX; 61 documents contain tables, 102 contain figures | **6,379** | **430** | **814** |
 
-Download from official vendor sites only, and record source URL and publication date for each file.
+All files come from official vendor sites; the source URL and publication date of each are in `part-a/data/manifest.jsonl`. Azure and Google publish these documents only as web pages, so the 26 pages were printed to PDF. Excluded: the 1,135-page AWS Well-Architected Framework, which repeats the six pillar whitepapers already included, plus broken links. No conference slide decks were available as files, so the PPTX modality is covered by the AWS Architecture Icons deck.
 
-**Golden set mix (40+ questions):** about 80% AWS and 20% cross-cloud, spread across text, table and image questions. Examples:
+**Golden set mix (40+ questions, M3):** about 80% AWS and 20% cross-cloud, spread across text, table and figure questions. A seed of 35 hand-checked dev questions (13 text, 11 table, 11 figure, each with gold document and page) is in `part-a/data/dev_queries.jsonl`. Examples from it:
 
-- Text: "What are the six pillars of the AWS Well-Architected Framework?"
-- Table: "What is the maximum execution timeout for an AWS Lambda function?"
-- Image: "In the serverless web app reference architecture, which service handles user authentication?"
-- Cross-cloud: "Which Azure service is the equivalent of AWS Step Functions?"
+- Text: "How does AWS Shield mitigate SYN flood attacks before traffic reaches the application?" (aws_080, p15)
+- Table: "What is the Azure equivalent of AWS Marketplace?" (azure_006, p2)
+- Figure: "In the centralized internet egress architecture, which service connects the workload VPCs to the egress VPC with the NAT gateway?" (aws_124, p1)
+- Cross-cloud: "Which AWS and Azure offerings are comparable to Google Cloud Build?" (gcp_006, p1)
 
-**Ontology fields:** `cloud_provider, service_category (compute/storage/network/security/data/AI), doc_type (whitepaper/reference architecture/deck/guide), framework_pillar, publication_date, modality, page`, plus a synonym map of equivalent services across the three providers.
+**Ontology fields (on every chunk):** `cloud_provider` (aws, azure, gcp), `doc_type` (whitepaper, reference_architecture, technical_guide, decision_guide, guide, slide_deck), `service_category` (13 values, e.g. ai_ml, networking, security, containers), `framework_pillar` (the six Well-Architected pillars), `publication_date`, `section`, `page`, `modality` (text, table, figure), `sensitivity`. Still to do (M4): a synonym map of equivalent services across the three providers.
 
-**Domain-specific handling:** architecture diagrams have little text, so caption them with a vision model at ingestion and store the caption as text. Prices and limits change between versions, so date-sensitive questions are good failure-analysis cases. E3 compares retrieval with and without the provider filter on the cross-cloud questions.
+**Domain-specific handling:** architecture diagrams are turned into text (labels from the PDF, or RapidOCR for raster images, plus the section heading) instead of being sent as images, which keeps one index for all modalities and saves LLM tokens. Optional vision-model captions via Ollama are built in but were not used for the reported numbers. Prices and limits change between versions, so date-sensitive questions are good failure-analysis cases. E3 compares retrieval with and without the provider filter on the cross-cloud questions.
 
 ## Roles
 
