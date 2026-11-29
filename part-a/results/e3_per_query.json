@@ -1,0 +1,1157 @@
+{
+ "t01": {
+  "question": "How does AWS Shield mitigate SYN flood attacks before traffic reaches the application?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "aws_080",
+    "page": 15
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 2,
+   "B_text_hybrid": 2,
+   "C_mm_dense": 2,
+   "D_mm_bm25": 8,
+   "E_mm_hybrid": 3,
+   "F_mm_hybrid_route": 3,
+   "G_mm_hybrid_filter": 3,
+   "I_mm_hybrid_auto": 3,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_059 p.48 (text)",
+   "B_text_hybrid": "aws_059 p.48 (text)",
+   "C_mm_dense": "aws_059 p.48 (text)",
+   "D_mm_bm25": "aws_080 p.11 (text)",
+   "E_mm_hybrid": "aws_059 p.48 (text)",
+   "F_mm_hybrid_route": "aws_059 p.48 (text)",
+   "G_mm_hybrid_filter": "aws_059 p.48 (text)",
+   "I_mm_hybrid_auto": "aws_059 p.48 (text)",
+   "H_mm_hybrid_route_rerank": "aws_080 p.15 (text)"
+  }
+ },
+ "t02": {
+  "question": "In a cell-based architecture, what is the responsibility of the cell router?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "aws_077",
+    "page": 11
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 2,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 4,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 2,
+   "F_mm_hybrid_route": 2,
+   "G_mm_hybrid_filter": 2,
+   "I_mm_hybrid_auto": 2,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_077 p.38 (text)",
+   "B_text_hybrid": "aws_077 p.11 (text)",
+   "C_mm_dense": "aws_077 p.33 (figure)",
+   "D_mm_bm25": "aws_077 p.11 (text)",
+   "E_mm_hybrid": "aws_077 p.36 (figure)",
+   "F_mm_hybrid_route": "aws_077 p.36 (figure)",
+   "G_mm_hybrid_filter": "aws_077 p.36 (figure)",
+   "I_mm_hybrid_auto": "aws_077 p.36 (figure)",
+   "H_mm_hybrid_route_rerank": "aws_077 p.11 (text)"
+  }
+ },
+ "t03": {
+  "question": "What should the security organizational unit contain when organizing AWS accounts with Control Tower?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "aws_050",
+    "page": 9
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": 6,
+   "C_mm_dense": null,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 8,
+   "F_mm_hybrid_route": 8,
+   "G_mm_hybrid_filter": 8,
+   "I_mm_hybrid_auto": 8,
+   "H_mm_hybrid_route_rerank": null
+  },
+  "top1": {
+   "A_text_dense": "aws_056 p.15 (text)",
+   "B_text_hybrid": "aws_056 p.16 (text)",
+   "C_mm_dense": "aws_056 p.15 (text)",
+   "D_mm_bm25": "aws_050 p.9 (text)",
+   "E_mm_hybrid": "aws_056 p.16 (text)",
+   "F_mm_hybrid_route": "aws_056 p.16 (text)",
+   "G_mm_hybrid_filter": "aws_056 p.16 (text)",
+   "I_mm_hybrid_auto": "aws_056 p.16 (text)",
+   "H_mm_hybrid_route_rerank": "aws_066 p.6 (text)"
+  }
+ },
+ "t04": {
+  "question": "Are AWS resource tag keys case sensitive?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "aws_148",
+    "page": 10
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 2,
+   "B_text_hybrid": 2,
+   "C_mm_dense": 2,
+   "D_mm_bm25": 2,
+   "E_mm_hybrid": 2,
+   "F_mm_hybrid_route": 2,
+   "G_mm_hybrid_filter": 2,
+   "I_mm_hybrid_auto": 2,
+   "H_mm_hybrid_route_rerank": 2
+  },
+  "top1": {
+   "A_text_dense": "aws_148 p.11 (text)",
+   "B_text_hybrid": "aws_148 p.11 (text)",
+   "C_mm_dense": "aws_148 p.11 (text)",
+   "D_mm_bm25": "aws_148 p.11 (text)",
+   "E_mm_hybrid": "aws_148 p.11 (text)",
+   "F_mm_hybrid_route": "aws_148 p.11 (text)",
+   "G_mm_hybrid_filter": "aws_148 p.11 (text)",
+   "I_mm_hybrid_auto": "aws_148 p.11 (text)",
+   "H_mm_hybrid_route_rerank": "aws_148 p.11 (text)"
+  }
+ },
+ "t05": {
+  "question": "In the Circuit Breaker pattern, what happens when the open-state timeout timer expires?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "azure_014",
+    "page": 2
+   }
+  ],
+  "cross_cloud": true,
+  "ranks": {
+   "A_text_dense": 3,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 3,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "azure_014 p.5 (text)",
+   "B_text_hybrid": "azure_014 p.2 (text)",
+   "C_mm_dense": "azure_014 p.5 (text)",
+   "D_mm_bm25": "azure_014 p.2 (text)",
+   "E_mm_hybrid": "azure_014 p.2 (text)",
+   "F_mm_hybrid_route": "azure_014 p.2 (text)",
+   "G_mm_hybrid_filter": "azure_014 p.2 (text)",
+   "I_mm_hybrid_auto": "azure_014 p.2 (text)",
+   "H_mm_hybrid_route_rerank": "azure_014 p.2 (text)"
+  }
+ },
+ "t06": {
+  "question": "What are the core principles of the Google Cloud reliability pillar?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "gcp_002",
+    "page": 2
+   }
+  ],
+  "cross_cloud": true,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "gcp_002 p.2 (text)",
+   "B_text_hybrid": "gcp_002 p.2 (text)",
+   "C_mm_dense": "gcp_002 p.2 (text)",
+   "D_mm_bm25": "gcp_002 p.2 (text)",
+   "E_mm_hybrid": "gcp_002 p.2 (text)",
+   "F_mm_hybrid_route": "gcp_002 p.2 (text)",
+   "G_mm_hybrid_filter": "gcp_002 p.2 (text)",
+   "I_mm_hybrid_auto": "gcp_002 p.2 (text)",
+   "H_mm_hybrid_route_rerank": "gcp_002 p.2 (text)"
+  }
+ },
+ "t07": {
+  "question": "How is the AWS Nitro Hypervisor designed in terms of its capabilities?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "aws_069",
+    "page": 16
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_069 p.16 (text)",
+   "B_text_hybrid": "aws_069 p.16 (text)",
+   "C_mm_dense": "aws_069 p.16 (text)",
+   "D_mm_bm25": "aws_069 p.16 (text)",
+   "E_mm_hybrid": "aws_069 p.16 (text)",
+   "F_mm_hybrid_route": "aws_069 p.16 (text)",
+   "G_mm_hybrid_filter": "aws_069 p.16 (text)",
+   "I_mm_hybrid_auto": "aws_069 p.16 (text)",
+   "H_mm_hybrid_route_rerank": "aws_069 p.16 (text)"
+  }
+ },
+ "t08": {
+  "question": "What does the immutable deployment pattern do in a CI/CD pipeline on AWS?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "aws_084",
+    "page": 40
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 3,
+   "B_text_hybrid": 4,
+   "C_mm_dense": 3,
+   "D_mm_bm25": 9,
+   "E_mm_hybrid": 4,
+   "F_mm_hybrid_route": 4,
+   "G_mm_hybrid_filter": 3,
+   "I_mm_hybrid_auto": 3,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_059 p.154 (text)",
+   "B_text_hybrid": "aws_148 p.22 (text)",
+   "C_mm_dense": "aws_059 p.154 (text)",
+   "D_mm_bm25": "aws_084 p.3 (text)",
+   "E_mm_hybrid": "aws_148 p.22 (text)",
+   "F_mm_hybrid_route": "aws_148 p.22 (text)",
+   "G_mm_hybrid_filter": "aws_148 p.22 (text)",
+   "I_mm_hybrid_auto": "aws_148 p.22 (text)",
+   "H_mm_hybrid_route_rerank": "aws_084 p.40 (text)"
+  }
+ },
+ "t09": {
+  "question": "How is responsibility for environmental sustainability split between AWS and customers?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "aws_060",
+    "page": 7
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_060 p.7 (text)",
+   "B_text_hybrid": "aws_060 p.7 (text)",
+   "C_mm_dense": "aws_060 p.7 (text)",
+   "D_mm_bm25": "aws_060 p.7 (text)",
+   "E_mm_hybrid": "aws_060 p.7 (text)",
+   "F_mm_hybrid_route": "aws_060 p.7 (text)",
+   "G_mm_hybrid_filter": "aws_060 p.7 (text)",
+   "I_mm_hybrid_auto": "aws_060 p.7 (text)",
+   "H_mm_hybrid_route_rerank": "aws_060 p.7 (text)"
+  }
+ },
+ "t10": {
+  "question": "Which practice areas make up the AWS cost optimization pillar?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "aws_143",
+    "page": 7
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": 1,
+   "C_mm_dense": null,
+   "D_mm_bm25": 2,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 5
+  },
+  "top1": {
+   "A_text_dense": "aws_147 p.70 (text)",
+   "B_text_hybrid": "aws_143 p.6 (text)",
+   "C_mm_dense": "aws_147 p.70 (text)",
+   "D_mm_bm25": "aws_143 p.56 (text)",
+   "E_mm_hybrid": "aws_143 p.6 (text)",
+   "F_mm_hybrid_route": "aws_143 p.6 (text)",
+   "G_mm_hybrid_filter": "aws_143 p.6 (text)",
+   "I_mm_hybrid_auto": "aws_143 p.6 (text)",
+   "H_mm_hybrid_route_rerank": "aws_065 p.140 (text)"
+  }
+ },
+ "t11": {
+  "question": "Which Azure messaging services are available for asynchronous messaging?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "azure_005",
+    "page": 1
+   }
+  ],
+  "cross_cloud": true,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "azure_005 p.1 (text)",
+   "B_text_hybrid": "azure_005 p.1 (text)",
+   "C_mm_dense": "azure_005 p.1 (text)",
+   "D_mm_bm25": "azure_005 p.1 (text)",
+   "E_mm_hybrid": "azure_005 p.1 (text)",
+   "F_mm_hybrid_route": "azure_005 p.1 (text)",
+   "G_mm_hybrid_filter": "azure_005 p.1 (text)",
+   "I_mm_hybrid_auto": "azure_005 p.1 (text)",
+   "H_mm_hybrid_route_rerank": "azure_005 p.1 (text)"
+  }
+ },
+ "t12": {
+  "question": "In a Google Cloud landing zone, how is the network deployed for each environment?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "gcp_007",
+    "page": 2
+   }
+  ],
+  "cross_cloud": true,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 2,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 4,
+   "E_mm_hybrid": 2,
+   "F_mm_hybrid_route": 2,
+   "G_mm_hybrid_filter": 2,
+   "I_mm_hybrid_auto": 2,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "gcp_007 p.1 (text)",
+   "B_text_hybrid": "gcp_007 p.1 (text)",
+   "C_mm_dense": "gcp_007 p.1 (text)",
+   "D_mm_bm25": "gcp_007 p.1 (text)",
+   "E_mm_hybrid": "gcp_007 p.1 (text)",
+   "F_mm_hybrid_route": "gcp_007 p.1 (text)",
+   "G_mm_hybrid_filter": "gcp_007 p.1 (text)",
+   "I_mm_hybrid_auto": "gcp_007 p.1 (text)",
+   "H_mm_hybrid_route_rerank": "gcp_007 p.2 (text)"
+  }
+ },
+ "t13": {
+  "question": "Why should an IP address plan for a multi-VPC network avoid overlapping CIDRs?",
+  "modality": "text",
+  "gold": [
+   {
+    "doc_id": "aws_066",
+    "page": 8
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_066 p.8 (text)",
+   "B_text_hybrid": "aws_066 p.8 (text)",
+   "C_mm_dense": "aws_066 p.8 (text)",
+   "D_mm_bm25": "aws_066 p.8 (text)",
+   "E_mm_hybrid": "aws_066 p.8 (text)",
+   "F_mm_hybrid_route": "aws_066 p.8 (text)",
+   "G_mm_hybrid_filter": "aws_066 p.8 (text)",
+   "I_mm_hybrid_auto": "aws_066 p.8 (text)",
+   "H_mm_hybrid_route_rerank": "aws_066 p.8 (text)"
+  }
+ },
+ "b01": {
+  "question": "According to the Azure compute service comparison table, which service has built-in web hosting?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "azure_004",
+    "page": 5
+   }
+  ],
+  "cross_cloud": true,
+  "ranks": {
+   "A_text_dense": 3,
+   "B_text_hybrid": 2,
+   "C_mm_dense": 3,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 3
+  },
+  "top1": {
+   "A_text_dense": "azure_004 p.1 (text)",
+   "B_text_hybrid": "azure_004 p.1 (text)",
+   "C_mm_dense": "azure_004 p.1 (text)",
+   "D_mm_bm25": "azure_004 p.5 (table)",
+   "E_mm_hybrid": "azure_004 p.5 (table)",
+   "F_mm_hybrid_route": "azure_004 p.5 (table)",
+   "G_mm_hybrid_filter": "azure_004 p.5 (table)",
+   "I_mm_hybrid_auto": "azure_004 p.5 (table)",
+   "H_mm_hybrid_route_rerank": "azure_007 p.9 (table)"
+  }
+ },
+ "b02": {
+  "question": "What is the Azure equivalent of AWS Marketplace?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "azure_006",
+    "page": 2
+   }
+  ],
+  "cross_cloud": true,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": null,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "gcp_006 p.1 (text)",
+   "B_text_hybrid": "azure_006 p.3 (text)",
+   "C_mm_dense": "azure_006 p.2 (table)",
+   "D_mm_bm25": "azure_006 p.2 (table)",
+   "E_mm_hybrid": "azure_006 p.2 (table)",
+   "F_mm_hybrid_route": "azure_006 p.2 (table)",
+   "G_mm_hybrid_filter": "azure_006 p.2 (table)",
+   "I_mm_hybrid_auto": "azure_006 p.2 (table)",
+   "H_mm_hybrid_route_rerank": "azure_006 p.2 (table)"
+  }
+ },
+ "b03": {
+  "question": "Which AWS and Azure offerings are comparable to Google Cloud Build?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "gcp_006",
+    "page": 1
+   }
+  ],
+  "cross_cloud": true,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "gcp_006 p.1 (text)",
+   "B_text_hybrid": "gcp_006 p.1 (text)",
+   "C_mm_dense": "gcp_006 p.1 (table)",
+   "D_mm_bm25": "gcp_006 p.1 (text)",
+   "E_mm_hybrid": "gcp_006 p.1 (text)",
+   "F_mm_hybrid_route": "gcp_006 p.1 (text)",
+   "G_mm_hybrid_filter": "gcp_006 p.1 (text)",
+   "I_mm_hybrid_auto": "gcp_006 p.1 (text)",
+   "H_mm_hybrid_route_rerank": "gcp_006 p.1 (text)"
+  }
+ },
+ "b04": {
+  "question": "Which data access control best practices are marked Required in the Data Analytics Lens?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "aws_073",
+    "page": 30
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 9,
+   "B_text_hybrid": null,
+   "C_mm_dense": 2,
+   "D_mm_bm25": 5,
+   "E_mm_hybrid": 3,
+   "F_mm_hybrid_route": 3,
+   "G_mm_hybrid_filter": 3,
+   "I_mm_hybrid_auto": 3,
+   "H_mm_hybrid_route_rerank": 2
+  },
+  "top1": {
+   "A_text_dense": "aws_073 p.17 (text)",
+   "B_text_hybrid": "aws_073 p.17 (text)",
+   "C_mm_dense": "aws_073 p.17 (text)",
+   "D_mm_bm25": "aws_073 p.32 (text)",
+   "E_mm_hybrid": "aws_073 p.17 (text)",
+   "F_mm_hybrid_route": "aws_073 p.17 (text)",
+   "G_mm_hybrid_filter": "aws_073 p.17 (text)",
+   "I_mm_hybrid_auto": "aws_073 p.17 (text)",
+   "H_mm_hybrid_route_rerank": "aws_073 p.32 (text)"
+  }
+ },
+ "b05": {
+  "question": "What is sustainability best practice BP 15.3 in the Data Analytics Lens?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "aws_073",
+    "page": 73
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 2
+  },
+  "top1": {
+   "A_text_dense": "aws_073 p.73 (text)",
+   "B_text_hybrid": "aws_073 p.73 (text)",
+   "C_mm_dense": "aws_073 p.73 (table)",
+   "D_mm_bm25": "aws_073 p.73 (table)",
+   "E_mm_hybrid": "aws_073 p.73 (table)",
+   "F_mm_hybrid_route": "aws_073 p.73 (table)",
+   "G_mm_hybrid_filter": "aws_073 p.73 (table)",
+   "I_mm_hybrid_auto": "aws_073 p.73 (table)",
+   "H_mm_hybrid_route_rerank": "aws_073 p.76 (text)"
+  }
+ },
+ "b06": {
+  "question": "In the Generative AI Lens personas table, what is the responsibility of the data/IT administrator?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "aws_051",
+    "page": 67
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": null,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_051 p.34 (text)",
+   "B_text_hybrid": "aws_051 p.34 (text)",
+   "C_mm_dense": "aws_051 p.67 (table)",
+   "D_mm_bm25": "aws_051 p.67 (table)",
+   "E_mm_hybrid": "aws_051 p.67 (table)",
+   "F_mm_hybrid_route": "aws_051 p.67 (table)",
+   "G_mm_hybrid_filter": "aws_051 p.67 (table)",
+   "I_mm_hybrid_auto": "aws_051 p.67 (table)",
+   "H_mm_hybrid_route_rerank": "aws_051 p.67 (table)"
+  }
+ },
+ "b07": {
+  "question": "Which AWS services are listed for edge and hybrid compute in the Overview of AWS compute comparison?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "aws_068",
+    "page": 43
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": null,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_065 p.132 (text)",
+   "B_text_hybrid": "aws_068 p.40 (text)",
+   "C_mm_dense": "aws_068 p.43 (table)",
+   "D_mm_bm25": "aws_068 p.43 (table)",
+   "E_mm_hybrid": "aws_068 p.43 (table)",
+   "F_mm_hybrid_route": "aws_068 p.43 (table)",
+   "G_mm_hybrid_filter": "aws_068 p.43 (table)",
+   "I_mm_hybrid_auto": "aws_068 p.43 (table)",
+   "H_mm_hybrid_route_rerank": "aws_068 p.43 (table)"
+  }
+ },
+ "b08": {
+  "question": "When was the Migrating Oracle E-Business Suite on AWS whitepaper first published?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "aws_083",
+    "page": 49
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": null,
+   "C_mm_dense": 10,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 4,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 4,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 2
+  },
+  "top1": {
+   "A_text_dense": "aws_083 p.6 (text)",
+   "B_text_hybrid": "aws_083 p.6 (text)",
+   "C_mm_dense": "aws_083 p.6 (text)",
+   "D_mm_bm25": "aws_083 p.49 (table)",
+   "E_mm_hybrid": "aws_083 p.6 (text)",
+   "F_mm_hybrid_route": "aws_083 p.49 (table)",
+   "G_mm_hybrid_filter": "aws_083 p.6 (text)",
+   "I_mm_hybrid_auto": "aws_083 p.49 (table)",
+   "H_mm_hybrid_route_rerank": "aws_083 p.6 (text)"
+  }
+ },
+ "b09": {
+  "question": "What address range does the AppServiceSubnet use in the zone-redundant App Service baseline architecture?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "azure_000",
+    "page": 8
+   }
+  ],
+  "cross_cloud": true,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": null,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "azure_000 p.10 (text)",
+   "B_text_hybrid": "azure_000 p.1 (text)",
+   "C_mm_dense": "azure_000 p.8 (table)",
+   "D_mm_bm25": "azure_000 p.8 (table)",
+   "E_mm_hybrid": "azure_000 p.8 (table)",
+   "F_mm_hybrid_route": "azure_000 p.8 (table)",
+   "G_mm_hybrid_filter": "azure_000 p.8 (table)",
+   "I_mm_hybrid_auto": "azure_000 p.8 (table)",
+   "H_mm_hybrid_route_rerank": "azure_000 p.8 (table)"
+  }
+ },
+ "b10": {
+  "question": "Which AWS service recommends optimal compute resources to reduce cost and improve performance?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "aws_068",
+    "page": 44
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": null,
+   "C_mm_dense": 5,
+   "D_mm_bm25": 2,
+   "E_mm_hybrid": 2,
+   "F_mm_hybrid_route": 2,
+   "G_mm_hybrid_filter": 2,
+   "I_mm_hybrid_auto": 2,
+   "H_mm_hybrid_route_rerank": 2
+  },
+  "top1": {
+   "A_text_dense": "aws_068 p.103 (text)",
+   "B_text_hybrid": "aws_068 p.103 (text)",
+   "C_mm_dense": "aws_068 p.103 (text)",
+   "D_mm_bm25": "aws_068 p.103 (text)",
+   "E_mm_hybrid": "aws_068 p.103 (text)",
+   "F_mm_hybrid_route": "aws_068 p.103 (text)",
+   "G_mm_hybrid_filter": "aws_068 p.103 (text)",
+   "I_mm_hybrid_auto": "aws_068 p.103 (text)",
+   "H_mm_hybrid_route_rerank": "aws_068 p.103 (text)"
+  }
+ },
+ "b11": {
+  "question": "When were the Reliability Pillar best practices last updated with new guidance across REL 1 to REL 13?",
+  "modality": "table",
+  "gold": [
+   {
+    "doc_id": "aws_059",
+    "page": 267
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": null,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_059 p.262 (text)",
+   "B_text_hybrid": "aws_059 p.270 (text)",
+   "C_mm_dense": "aws_059 p.267 (table)",
+   "D_mm_bm25": "aws_059 p.267 (table)",
+   "E_mm_hybrid": "aws_059 p.267 (table)",
+   "F_mm_hybrid_route": "aws_059 p.267 (table)",
+   "G_mm_hybrid_filter": "aws_059 p.267 (table)",
+   "I_mm_hybrid_auto": "aws_059 p.267 (table)",
+   "H_mm_hybrid_route_rerank": "aws_059 p.267 (table)"
+  }
+ },
+ "f01": {
+  "question": "In the iOS CI/CD build and test pipeline architecture, what kind of instance builds the app?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_109",
+    "page": 1
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_109 p.1 (text)",
+   "B_text_hybrid": "aws_109 p.1 (text)",
+   "C_mm_dense": "aws_109 p.1 (text)",
+   "D_mm_bm25": "aws_109 p.1 (text)",
+   "E_mm_hybrid": "aws_109 p.1 (text)",
+   "F_mm_hybrid_route": "aws_109 p.1 (text)",
+   "G_mm_hybrid_filter": "aws_109 p.1 (text)",
+   "I_mm_hybrid_auto": "aws_109 p.1 (text)",
+   "H_mm_hybrid_route_rerank": "aws_109 p.1 (text)"
+  }
+ },
+ "f02": {
+  "question": "In the centralized internet egress architecture, which service connects the workload VPCs to the egress VPC with the NAT gateway?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_124",
+    "page": 1
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_124 p.1 (text)",
+   "B_text_hybrid": "aws_124 p.1 (text)",
+   "C_mm_dense": "aws_124 p.1 (text)",
+   "D_mm_bm25": "aws_124 p.1 (text)",
+   "E_mm_hybrid": "aws_124 p.1 (text)",
+   "F_mm_hybrid_route": "aws_124 p.1 (figure)",
+   "G_mm_hybrid_filter": "aws_124 p.1 (text)",
+   "I_mm_hybrid_auto": "aws_124 p.1 (figure)",
+   "H_mm_hybrid_route_rerank": "aws_124 p.1 (text)"
+  }
+ },
+ "f03": {
+  "question": "What provides authentication for the API in the multi-model inference workflow orchestration architecture?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_112",
+    "page": 1
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_112 p.1 (text)",
+   "B_text_hybrid": "aws_112 p.1 (text)",
+   "C_mm_dense": "aws_112 p.1 (text)",
+   "D_mm_bm25": "aws_112 p.1 (text)",
+   "E_mm_hybrid": "aws_112 p.1 (text)",
+   "F_mm_hybrid_route": "aws_112 p.1 (figure)",
+   "G_mm_hybrid_filter": "aws_112 p.1 (text)",
+   "I_mm_hybrid_auto": "aws_112 p.1 (figure)",
+   "H_mm_hybrid_route_rerank": "aws_112 p.1 (text)"
+  }
+ },
+ "f04": {
+  "question": "In the TR-069 and AWS architecture, which protocol does the Auto Configuration Server use to configure remote gateways?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_118",
+    "page": 1
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_118 p.1 (text)",
+   "B_text_hybrid": "aws_118 p.1 (text)",
+   "C_mm_dense": "aws_118 p.1 (text)",
+   "D_mm_bm25": "aws_118 p.1 (text)",
+   "E_mm_hybrid": "aws_118 p.1 (text)",
+   "F_mm_hybrid_route": "aws_118 p.1 (figure)",
+   "G_mm_hybrid_filter": "aws_118 p.1 (text)",
+   "I_mm_hybrid_auto": "aws_118 p.1 (figure)",
+   "H_mm_hybrid_route_rerank": "aws_118 p.1 (text)"
+  }
+ },
+ "f05": {
+  "question": "In the edge inference for agriculture architecture, which service lets ML models run on the device with a compact runtime?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_122",
+    "page": 1
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 2,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 2,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_075 p.197 (text)",
+   "B_text_hybrid": "aws_122 p.1 (text)",
+   "C_mm_dense": "aws_075 p.197 (text)",
+   "D_mm_bm25": "aws_122 p.1 (text)",
+   "E_mm_hybrid": "aws_122 p.1 (text)",
+   "F_mm_hybrid_route": "aws_122 p.1 (figure)",
+   "G_mm_hybrid_filter": "aws_122 p.1 (text)",
+   "I_mm_hybrid_auto": "aws_122 p.1 (figure)",
+   "H_mm_hybrid_route_rerank": "aws_122 p.1 (text)"
+  }
+ },
+ "f06": {
+  "question": "In the decoupled serverless scheduler architecture, what triggers the Lambda function when an EC2 instance launches?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_123",
+    "page": 1
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 2,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 2,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_123 p.1 (text)",
+   "B_text_hybrid": "aws_123 p.1 (text)",
+   "C_mm_dense": "aws_123 p.1 (text)",
+   "D_mm_bm25": "aws_123 p.1 (text)",
+   "E_mm_hybrid": "aws_123 p.1 (text)",
+   "F_mm_hybrid_route": "aws_123 p.2 (figure)",
+   "G_mm_hybrid_filter": "aws_123 p.1 (text)",
+   "I_mm_hybrid_auto": "aws_123 p.2 (figure)",
+   "H_mm_hybrid_route_rerank": "aws_123 p.1 (text)"
+  }
+ },
+ "f07": {
+  "question": "In the architecture for accessing Amazon Timestream data with AWS AppSync, how do IoT devices send sensor data into AWS?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_100",
+    "page": 1
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 1,
+   "B_text_hybrid": 1,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_100 p.1 (text)",
+   "B_text_hybrid": "aws_100 p.1 (text)",
+   "C_mm_dense": "aws_100 p.1 (text)",
+   "D_mm_bm25": "aws_100 p.1 (text)",
+   "E_mm_hybrid": "aws_100 p.1 (text)",
+   "F_mm_hybrid_route": "aws_100 p.1 (text)",
+   "G_mm_hybrid_filter": "aws_100 p.1 (text)",
+   "I_mm_hybrid_auto": "aws_100 p.1 (text)",
+   "H_mm_hybrid_route_rerank": "aws_100 p.1 (text)"
+  }
+ },
+ "f08": {
+  "question": "In the HPC Lens architecture diagram with a Slurm head node, which job queues and file systems are shown?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_048",
+    "page": 21
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": null,
+   "C_mm_dense": 6,
+   "D_mm_bm25": 2,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_048 p.12 (text)",
+   "B_text_hybrid": "aws_048 p.12 (text)",
+   "C_mm_dense": "aws_048 p.12 (text)",
+   "D_mm_bm25": "aws_048 p.20 (text)",
+   "E_mm_hybrid": "aws_048 p.21 (figure)",
+   "F_mm_hybrid_route": "aws_048 p.21 (figure)",
+   "G_mm_hybrid_filter": "aws_048 p.21 (figure)",
+   "I_mm_hybrid_auto": "aws_048 p.21 (figure)",
+   "H_mm_hybrid_route_rerank": "aws_048 p.21 (figure)"
+  }
+ },
+ "f09": {
+  "question": "In the zone-redundant App Service baseline architecture diagram, which component stores the certificates?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "azure_000",
+    "page": 2
+   }
+  ],
+  "cross_cloud": true,
+  "ranks": {
+   "A_text_dense": 4,
+   "B_text_hybrid": 5,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "azure_000 p.11 (text)",
+   "B_text_hybrid": "azure_000 p.11 (text)",
+   "C_mm_dense": "azure_000 p.2 (figure)",
+   "D_mm_bm25": "azure_000 p.2 (figure)",
+   "E_mm_hybrid": "azure_000 p.2 (figure)",
+   "F_mm_hybrid_route": "azure_000 p.2 (figure)",
+   "G_mm_hybrid_filter": "azure_000 p.2 (figure)",
+   "I_mm_hybrid_auto": "azure_000 p.2 (figure)",
+   "H_mm_hybrid_route_rerank": "azure_000 p.2 (figure)"
+  }
+ },
+ "f10": {
+  "question": "In the example diagram in the AWS architecture icons deck, what is placed in each Availability Zone alongside the Auto Scaling group?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_200",
+    "page": 5
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": 4,
+   "B_text_hybrid": 4,
+   "C_mm_dense": 2,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_200 p.9 (text)",
+   "B_text_hybrid": "aws_200 p.9 (text)",
+   "C_mm_dense": "aws_200 p.9 (figure)",
+   "D_mm_bm25": "aws_200 p.5 (figure)",
+   "E_mm_hybrid": "aws_200 p.5 (figure)",
+   "F_mm_hybrid_route": "aws_200 p.5 (figure)",
+   "G_mm_hybrid_filter": "aws_200 p.5 (figure)",
+   "I_mm_hybrid_auto": "aws_200 p.5 (figure)",
+   "H_mm_hybrid_route_rerank": "aws_200 p.5 (figure)"
+  }
+ },
+ "f11": {
+  "question": "In the SQL-based data processing on Amazon ECS architecture, which subnets and availability zones does the VPC use?",
+  "modality": "figure",
+  "gold": [
+   {
+    "doc_id": "aws_101",
+    "page": 1
+   }
+  ],
+  "cross_cloud": false,
+  "ranks": {
+   "A_text_dense": null,
+   "B_text_hybrid": null,
+   "C_mm_dense": 1,
+   "D_mm_bm25": 1,
+   "E_mm_hybrid": 1,
+   "F_mm_hybrid_route": 1,
+   "G_mm_hybrid_filter": 1,
+   "I_mm_hybrid_auto": 1,
+   "H_mm_hybrid_route_rerank": 1
+  },
+  "top1": {
+   "A_text_dense": "aws_135 p.31 (text)",
+   "B_text_hybrid": "aws_135 p.31 (text)",
+   "C_mm_dense": "aws_101 p.1 (figure)",
+   "D_mm_bm25": "aws_101 p.1 (figure)",
+   "E_mm_hybrid": "aws_101 p.1 (figure)",
+   "F_mm_hybrid_route": "aws_101 p.1 (figure)",
+   "G_mm_hybrid_filter": "aws_101 p.1 (figure)",
+   "I_mm_hybrid_auto": "aws_101 p.1 (figure)",
+   "H_mm_hybrid_route_rerank": "aws_101 p.1 (figure)"
+  }
+ }
+}
