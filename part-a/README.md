@@ -348,3 +348,9 @@ Use `retrieve.is_hit(chunk, gold)` for the retrieval hit rule (same document, go
 * Page-level gold labels are strict: correct answers sometimes cite another page or document with the same fact
   (e.g. SYN cookies on aws_080 p.11 instead of p.15; the Marketplace mapping in azure_007 as well as azure_006).
 * The E3 numbers are on the dev questions the retrieval design was tuned on; report final numbers on the test split.
+
+### M3 evaluation (E5 and E6)
+
+Use [the 46-question golden set](data/golden_set.jsonl) for dev/test evaluation. The
+[M3 report sections](docs/report_part_a_m3_sections.md) contain retrieval results, answer-judge agreement,
+latency, consistency and token benchmarks, failure analysis, and commands to reproduce the run.
