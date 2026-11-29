@@ -19,6 +19,11 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 
+# ----------------------------------------------------------------------------- business rule constants
+P1_ESCALATION_TEAM = "fraud-ops"                 # R1
+COMPLIANCE_REVIEW_THRESHOLD_INR = 1_000_000      # R2: 10 lakh INR
+
+
 # ----------------------------------------------------------------------------- shared enums
 class Rail(str, Enum):
     """Payment rail. TODO(you): replace with the rails your API supports."""
@@ -171,10 +176,20 @@ class PolicyDecision(BaseModel):
     # rule violation (reported separately from schema validity).
     @classmethod
     def business_rule_violations(cls, decision: "PolicyDecision", inp: "ValidatorInput") -> list[str]:
+        """Organisation rules that need the input as well as the decision.
+        Each returned message counts as one rule violation in the evaluation."""
         violations: list[str] = []
-        # TODO(you): add your organisation's rules, e.g.
-        # if inp.assessment.severity == Severity.P1 and decision.action not in (Action.HOLD, Action.BLOCK):
-        #     violations.append("R1: P1 requires hold or block")
+        # R1: a P1 assessment must be held or blocked and escalated to fraud-ops.
+        if inp.assessment.severity == Severity.P1:
+            if decision.action not in (Action.HOLD, Action.BLOCK):
+                violations.append(f"R1: P1 requires hold or block, got {decision.action.value}")
+            if (decision.escalation_team or "").strip().lower() != P1_ESCALATION_TEAM:
+                violations.append(f"R1: P1 must be escalated to {P1_ESCALATION_TEAM}, got {decision.escalation_team!r}")
+        # R2: transfers of 10 lakh INR or more always go to compliance review.
+        if inp.facts.currency == "INR" and inp.facts.amount >= COMPLIANCE_REVIEW_THRESHOLD_INR:
+            if not decision.requires_compliance_review:
+                violations.append(f"R2: amount {inp.facts.amount:,.0f} INR >= 10 lakh requires compliance review")
+        # TODO(you): further rules (KYC-tier limits, new beneficiary + new device, low-confidence blocks, ...)
         return violations
 
 

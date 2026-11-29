@@ -16,7 +16,9 @@ vars:
   role: |
     TODO(you): who the model is and what this step is for in your organisation's process.
   business_rules: |
-    TODO(you): your organisation's rules for this step, one per line, with rule ids (R1, R2, ...).
+    R1: P1 -> hold or block, team fraud-ops.
+    R2: >= 10 lakh (INR) -> compliance review.
+    TODO(you): more rules, and explain them in your own words.
   output_guidance: |
     TODO(you): how to fill each output field, allowed values and edge-case handling.
 few_shots: []        # TODO(you): 2-3 examples, each {input: ..., output: ...}, including one tricky case
