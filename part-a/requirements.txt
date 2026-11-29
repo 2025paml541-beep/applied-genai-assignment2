@@ -8,3 +8,5 @@ fastembed>=0.7                                        # CPU embedding models (bg
 tokenizers>=0.20                                      # Qwen2.5 tokenizer to count chunk and context tokens as the answering LLM sees them
 numpy                                                 # vector index: stores embeddings and computes cosine similarity
 playwright>=1.48                                      # headless Chromium to print the Azure/GCP web pages to PDF (only for rebuilding the corpus)
+requests                                              # M2: HTTP client for the LLM endpoint (Ollama / OpenAI-compatible)
+pandas                                                # M2: tables in the end-to-end notebook

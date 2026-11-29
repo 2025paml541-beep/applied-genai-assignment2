@@ -1,0 +1,4 @@
+# M2: local caches (rebuilt automatically; keep answers and LLM responses out of git)
+results/cache/
+# secrets for hosted LLM endpoints
+.env
