@@ -44,8 +44,8 @@ python tests/test_harness.py     # offline harness test (mock model, no API key)
 
 ## Models
 
-Open-weight only, one per family, served by Groq: `qwen/qwen3-32b` (Qwen), `deepseek-r1-distill-llama-70b`
-(DeepSeek), `openai/gpt-oss-20b` (OpenAI gpt-oss). Local Ollama equivalents are listed (commented) in
+Open-weight only, one per family: `qwen/qwen3.8-27b` (Qwen) and `openai/gpt-oss-20b` (OpenAI gpt-oss) on Groq;
+DeepSeek from a second provider (Groq no longer hosts DeepSeek models), see `models/config.yaml`. Local Ollama equivalents are listed (commented) in
 `models/config.yaml`.
 
 ## Declaration of AI-assistant use

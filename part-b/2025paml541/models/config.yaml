@@ -13,10 +13,10 @@ providers:
     hardware: local machine (record CPU/GPU and RAM in the report)
 
 models:
-  qwen3-32b:
+  qwen3.8-27b:
     family: Qwen
     provider: groq
-    model_id: qwen/qwen3-32b
+    model_id: qwen/qwen3.8-27b
     quantisation: provider-managed (not disclosed)
     price_per_mtok: {input: 0.29, output: 0.59}      # USD per million tokens. VERIFY all prices at groq.com/pricing before reporting costs
   gpt-oss-20b:
