@@ -14,6 +14,9 @@ Student: 2025paml541 (individual work). Layout follows Section 4.7 of the assign
 | `eval/results/` | Per-case logs (`<model>/<prompt>@<version>.jsonl`) and `summary.csv` |
 | `token_count.py` | Token count per prompt (proves 4,000+ total, 500+ each) |
 | `tests/test_harness.py` | Offline self-test of the harness with a mock model |
+| `tools/build_golden.py` | Compiles hand-written cases in `data/golden_src/*.yaml` into `data/golden_set.jsonl` and checks them (20+, 4+ edge, schema-valid, no rule breaks) |
+| `tools/run_chain.py` | Runs the 4-step chain end to end on one transaction |
+| `tools/report_tables.py` | Generates the report tables (inventory, results, v1 vs v2, migration gates) into `docs/report_tables.md` |
 
 ## Setup
 
@@ -35,11 +38,17 @@ Options: `--model qwen3-32b`, `--prompt <id>`, `--prompt-version 1.2.0|latest|al
 Temperature is 0 and the seed is fixed (`models/config.yaml`). Schema validity is reported first-pass and
 after one repair attempt, separately.
 
+Use case: anomaly triage for money-movement API transactions, as a 4-step chain:
+`txn_extractor` (extraction) → `anomaly_classifier` (classification) → `policy_validator` (validation) →
+`case_summarizer` (generation). Schemas are in `schemas/payments.py`.
+
 Other checks:
 
 ```bash
 python token_count.py            # token count per prompt with the Qwen2.5 tokenizer
 python tests/test_harness.py     # offline harness test (mock model, no API key)
+python tools/build_golden.py     # compile and check the golden set
+python tools/report_tables.py --baseline gpt-oss-20b --candidate qwen3.8-27b
 ```
 
 ## Models

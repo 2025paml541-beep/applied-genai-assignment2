@@ -97,6 +97,11 @@ def run_case(prompt, client, case, repair=True):
                 rec["errors"].append("after repair: " + err)
             r = r2
     rec["after_repair_valid"] = obj is not None
+    rec["rule_violations"] = []
+    hook = getattr(prompt.output_model, "business_rule_violations", None)
+    if obj is not None and hook is not None:
+        # Rules that need both input and output (e.g. "P1 severity -> hold or block"); counted, not hidden.
+        rec["rule_violations"] = list(hook(obj, inp) or [])
     rec["raw_reply"] = r.raw_text[:4000]
     out = obj.model_dump(mode="json") if obj is not None else None
     rec["output"] = out
@@ -138,6 +143,7 @@ def evaluate(model_name, prompt_id, version, cases, repair=True):
         avg_output_tokens=round(sum(r["output_tokens"] for r in called) / n),
         total_cost_usd=round(sum(r["cost_usd"] for r in called), 5),
         think_leaks=sum(r["think_leak"] for r in called),
+        rule_violations=sum(len(r.get("rule_violations") or []) for r in called),
         **aggregate(scores),
     )
     return summary

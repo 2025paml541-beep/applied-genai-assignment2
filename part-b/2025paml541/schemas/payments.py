@@ -1,0 +1,194 @@
+"""Pydantic v2 schemas for the money-movement anomaly triage chain.
+
+    txn_extractor      ApiTransactionEvent  -> TransactionFacts
+    anomaly_classifier ClassifierInput      -> AnomalyAssessment
+    policy_validator   ValidatorInput       -> PolicyDecision
+    case_summarizer    SummarizerInput      -> CaseNote
+
+STRUCTURE ONLY. Field names, types and limits are a starting point taken from the proposed design.
+TODO(you): adjust fields and enums to your organisation's API, and write the business-rule validators
+in the places marked `TODO(you)`. At least one custom validator that encodes a real business rule is
+required (Part B constraint 8).
+"""
+from __future__ import annotations
+
+from datetime import datetime
+from enum import Enum
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+
+# ----------------------------------------------------------------------------- shared enums
+class Rail(str, Enum):
+    """Payment rail. TODO(you): replace with the rails your API supports."""
+    IMPS = "IMPS"
+    NEFT = "NEFT"
+    RTGS = "RTGS"
+    UPI = "UPI"
+    CARD = "CARD"
+    SWIFT = "SWIFT"
+    INTERNAL = "INTERNAL"
+
+
+class AnomalyType(str, Enum):
+    """TODO(you): confirm or edit the taxonomy your risk team uses."""
+    NORMAL = "normal"
+    VELOCITY_SPIKE = "velocity_spike"
+    STRUCTURING = "structuring"
+    ACCOUNT_TAKEOVER = "account_takeover"
+    MULE_PATTERN = "mule_pattern"
+    UNUSUAL_GEOGRAPHY = "unusual_geography"
+    API_ABUSE = "api_abuse"
+    DUPLICATE_PAYMENT = "duplicate_payment"
+    LIMIT_BREACH = "limit_breach"
+
+
+class Severity(str, Enum):
+    P1 = "P1"
+    P2 = "P2"
+    P3 = "P3"
+    P4 = "P4"
+
+
+class Action(str, Enum):
+    ALLOW = "allow"
+    STEP_UP_AUTH = "step_up_auth"
+    MANUAL_REVIEW = "manual_review"
+    HOLD = "hold"
+    BLOCK = "block"
+    REPORT = "report"
+
+
+class KycTier(str, Enum):
+    """TODO(you): your KYC tiers."""
+    MIN = "min_kyc"
+    FULL = "full_kyc"
+    CORPORATE = "corporate"
+
+
+# ----------------------------------------------------------------------------- 1. txn_extractor
+class ApiTransactionEvent(BaseModel):
+    """Raw input: one money-movement API call as the risk system receives it (synthetic/masked)."""
+    event_id: str = Field(pattern=r"^[A-Za-z0-9_-]{6,64}$")
+    received_at: datetime
+    api_client_id: str = Field(min_length=3, max_length=64, description="partner / API client (masked)")
+    endpoint: str = Field(max_length=120, description="e.g. POST /v2/payouts")
+    payload: dict = Field(description="request body as received (masked)")
+    headers: dict[str, str] = Field(default_factory=dict, description="selected request headers (masked)")
+    narration: str = Field(default="", max_length=2000, description="free-text remark from the payer; untrusted")
+
+
+class Velocity(BaseModel):
+    txn_count_1h: int = Field(ge=0)
+    txn_count_24h: int = Field(ge=0)
+    amount_sum_24h: float = Field(ge=0)
+    new_beneficiaries_24h: int = Field(ge=0)
+
+
+class TransactionFacts(BaseModel):
+    """Normalised facts extracted from the raw event."""
+    event_id: str
+    amount: float = Field(gt=0)
+    currency: str = Field(pattern=r"^[A-Z]{3}$")
+    rail: Rail
+    source_account_ref: str = Field(min_length=4, max_length=40, description="masked/hashed")
+    beneficiary_ref: str = Field(min_length=4, max_length=40, description="masked/hashed")
+    beneficiary_country: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
+    beneficiary_first_seen: bool
+    device_changed_recently: bool
+    local_hour: int = Field(ge=0, le=23)
+    velocity: Velocity
+    narration_flags: list[str] = Field(default_factory=list, max_length=10,
+                                       description="e.g. 'contains_instructions', 'urgency_language'")
+    missing_fields: list[str] = Field(default_factory=list, description="fields absent from the raw event")
+
+    # TODO(you): an extraction rule, e.g. currency must match the rail (INR rails -> INR).
+
+
+# ----------------------------------------------------------------------------- 2. anomaly_classifier
+class CustomerProfile(BaseModel):
+    kyc_tier: KycTier
+    account_age_days: int = Field(ge=0)
+    avg_txn_amount_90d: float = Field(ge=0)
+    per_txn_limit: float = Field(gt=0)
+    home_country: str = Field(pattern=r"^[A-Z]{2}$")
+
+
+class ClassifierInput(BaseModel):
+    facts: TransactionFacts
+    profile: CustomerProfile
+
+
+class AnomalyAssessment(BaseModel):
+    anomaly_type: AnomalyType
+    severity: Severity
+    confidence: float = Field(ge=0.0, le=1.0)
+    signals: list[str] = Field(min_length=1, max_length=8, description="facts the decision relies on")
+    rationale: str = Field(min_length=20, max_length=600)
+
+    @model_validator(mode="after")
+    def normal_is_low_severity(self):
+        # Consistency rule (structural, not a business threshold): a 'normal' transaction cannot be P1/P2.
+        if self.anomaly_type == AnomalyType.NORMAL and self.severity in (Severity.P1, Severity.P2):
+            raise ValueError("anomaly_type 'normal' cannot have severity P1 or P2")
+        return self
+
+    # TODO(you): your organisation's classification rule(s), e.g. amount above per_txn_limit must be limit_breach.
+
+
+# ----------------------------------------------------------------------------- 3. policy_validator
+class RuleCheck(BaseModel):
+    rule_id: str = Field(pattern=r"^R\d{1,3}$")
+    passed: bool
+    detail: str = Field(max_length=300)
+
+
+class ValidatorInput(BaseModel):
+    facts: TransactionFacts
+    profile: CustomerProfile
+    assessment: AnomalyAssessment
+
+
+class PolicyDecision(BaseModel):
+    action: Action
+    escalation_team: str | None = Field(default=None, max_length=60)
+    rule_checks: list[RuleCheck] = Field(min_length=1)
+    requires_compliance_review: bool
+    reason: str = Field(min_length=10, max_length=400)
+
+    @field_validator("rule_checks")
+    @classmethod
+    def unique_rule_ids(cls, v):
+        ids = [c.rule_id for c in v]
+        if len(ids) != len(set(ids)):
+            raise ValueError("each rule may be checked once")
+        return v
+
+    # TODO(you): business rules that only need this output go in a @model_validator(mode="after").
+    # Rules that need the INPUT too (e.g. "if the assessment is P1, action must be hold/block and an
+    # escalation_team must be named") go in this hook; the harness counts each returned message as a
+    # rule violation (reported separately from schema validity).
+    @classmethod
+    def business_rule_violations(cls, decision: "PolicyDecision", inp: "ValidatorInput") -> list[str]:
+        violations: list[str] = []
+        # TODO(you): add your organisation's rules, e.g.
+        # if inp.assessment.severity == Severity.P1 and decision.action not in (Action.HOLD, Action.BLOCK):
+        #     violations.append("R1: P1 requires hold or block")
+        return violations
+
+
+# ----------------------------------------------------------------------------- 4. case_summarizer
+class SummarizerInput(BaseModel):
+    facts: TransactionFacts
+    assessment: AnomalyAssessment
+    decision: PolicyDecision
+
+
+class CaseNote(BaseModel):
+    headline: str = Field(min_length=10, max_length=120)
+    summary: str = Field(min_length=50, max_length=1200)
+    key_evidence: list[str] = Field(min_length=1, max_length=6)
+    recommended_next_steps: list[str] = Field(min_length=1, max_length=5)
+    customer_contact_required: bool
+    audience: Literal["fraud_ops_analyst"] = "fraud_ops_analyst"

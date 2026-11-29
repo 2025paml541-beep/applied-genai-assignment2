@@ -1,0 +1,52 @@
+# SKELETON: structure, schemas, model variants and scoring are set up.
+# TODO(you): write the system instructions, business rules (vars) and few-shot examples in your own words.
+id: case_summarizer
+version: 1.0.0
+owner: 2025paml541
+description: Writes the analyst-facing case note for a reviewed transaction.
+task_type: generation
+input_schema: schemas.payments.SummarizerInput
+output_schema: schemas.payments.CaseNote
+default_params: {temperature: 0.0, max_tokens: 900}
+model_variants:
+  qwen3.8-27b: {json_mode: true}
+  gpt-oss-20b: {json_mode: true, reasoning_effort: low}
+  deepseek-r1-8b: {strip_think_tags: true, max_tokens: 2048}   # reasoning model: <think> removed before parsing
+vars:
+  role: |
+    TODO(you): who the model is and what this step is for in your organisation's process.
+  business_rules: |
+    TODO(you): your organisation's rules for this step, one per line, with rule ids (R1, R2, ...).
+  output_guidance: |
+    TODO(you): how to fill each output field, allowed values and edge-case handling.
+few_shots: []        # TODO(you): 2-3 examples, each {input: ..., output: ...}, including one tricky case
+template:
+  system: |
+    {{ role }}
+
+    Business rules:
+    {{ business_rules }}
+
+    Output guidance:
+    {{ output_guidance }}
+    {% for ex in few_shots %}
+    Example {{ loop.index }}
+    Input: {{ ex.input | tojson }}
+    Output: {{ ex.output | tojson }}
+    {% endfor %}
+  user: |
+    Transaction facts:
+    {{ facts | tojson(2) }}
+    Assessment:
+    {{ assessment | tojson(2) }}
+    Decision:
+    {{ decision | tojson(2) }}
+
+    Return ONLY a JSON object that matches this schema:
+    {{ output_json_schema }}
+eval:
+  label_fields: [customer_contact_required]
+  text_fields: [summary, headline]
+changelog:
+  - "1.0.0: skeleton"
+created_at: 2026-11-29
