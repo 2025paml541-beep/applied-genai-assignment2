@@ -25,15 +25,14 @@ models:
     model_id: openai/gpt-oss-20b
     quantisation: MXFP4 (as released)
     price_per_mtok: {input: 0.10, output: 0.50}
-  deepseek-r1-distill:
+  deepseek-r1-8b:
     family: DeepSeek
-    provider: groq
-    model_id: deepseek-r1-distill-llama-70b
-    quantisation: provider-managed (not disclosed)
-    price_per_mtok: {input: 0.75, output: 0.99}
+    provider: ollama                      # Groq no longer hosts DeepSeek; runs locally (ollama pull deepseek-r1:8b)
+    model_id: "deepseek-r1:8b"            # DeepSeek-R1-0528 distilled into Qwen3-8B
+    quantisation: Q4_K_M (Ollama default)
+    price_per_mtok: {input: 0, output: 0}
   # Local alternatives (Ollama). Uncomment to use instead of, or in addition to, Groq.
   # qwen3-8b-local:          {family: Qwen, provider: ollama, model_id: "qwen3:8b", quantisation: Q4_K_M, price_per_mtok: {input: 0, output: 0}}
-  # deepseek-r1-8b-local:    {family: DeepSeek, provider: ollama, model_id: "deepseek-r1:8b", quantisation: Q4_K_M, price_per_mtok: {input: 0, output: 0}}
   # gpt-oss-20b-local:       {family: OpenAI gpt-oss, provider: ollama, model_id: "gpt-oss:20b", quantisation: MXFP4, price_per_mtok: {input: 0, output: 0}}
 
 defaults:

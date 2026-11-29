@@ -44,8 +44,22 @@ python tests/test_harness.py     # offline harness test (mock model, no API key)
 
 ## Models
 
-Open-weight only, one per family: `qwen/qwen3.8-27b` (Qwen) and `openai/gpt-oss-20b` (OpenAI gpt-oss) on Groq;
-DeepSeek from a second provider (Groq no longer hosts DeepSeek models), see `models/config.yaml`. Local Ollama equivalents are listed (commented) in
+Open-weight only, one per family (`models/config.yaml`):
+
+| Name | Family | Where | Model |
+|---|---|---|---|
+| `qwen3.8-27b` | Qwen | Groq | `qwen/qwen3.8-27b` |
+| `gpt-oss-20b` | OpenAI gpt-oss | Groq | `openai/gpt-oss-20b` |
+| `deepseek-r1-8b` | DeepSeek | Ollama, local | `deepseek-r1:8b` (Groq no longer hosts DeepSeek models) |
+
+For the DeepSeek runs, install Ollama (<https://ollama.com/download>), then:
+
+```bash
+ollama pull deepseek-r1:8b
+python eval/evaluate.py --model deepseek-r1-8b --prompt all --prompt-version all
+```
+
+Record the machine (CPU/GPU, RAM) in the report: local latency is not comparable with Groq's hosted latency. Local Ollama equivalents are listed (commented) in
 `models/config.yaml`.
 
 ## Declaration of AI-assistant use
