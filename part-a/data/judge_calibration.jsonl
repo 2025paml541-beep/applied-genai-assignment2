@@ -1,0 +1,12 @@
+{"id":"01","qid":"b02","candidate":"Microsoft Marketplace [azure_006 p.2].","evidence":["azure_006#S0005"],"expected":{"correct":true,"faithful":true}}
+{"id":"02","qid":"b02","candidate":"Azure DevOps [azure_006 p.2].","evidence":["azure_006#S0005"],"expected":{"correct":false,"faithful":false}}
+{"id":"03","qid":"b02","candidate":"Microsoft Marketplace.","evidence":[],"expected":{"correct":true,"faithful":false}}
+{"id":"04","qid":"b03","candidate":"AWS CodeBuild [gcp_006 p.1].","evidence":["gcp_006#S0001"],"expected":{"correct":false,"faithful":true}}
+{"id":"05","qid":"b03","candidate":"AWS CodeBuild, AWS CodeDeploy and AWS CodePipeline, along with Azure DevOps and GitHub Enterprise [gcp_006 p.1].","evidence":["gcp_006#S0001"],"expected":{"correct":true,"faithful":true}}
+{"id":"06","qid":"f02","candidate":"AWS Transit Gateway [aws_124 p.1].","evidence":["aws_124#S0001"],"expected":{"correct":true,"faithful":true}}
+{"id":"07","qid":"f02","candidate":"The Amazon CloudWatch event [aws_123 p.1].","evidence":["aws_123#S0001"],"expected":{"correct":false,"faithful":false}}
+{"id":"08","qid":"t14","candidate":"I could not find this in the indexed cloud architecture documents, so I cannot answer it.","evidence":[],"expected":{"correct":false,"faithful":false}}
+{"id":"09","qid":"t14","candidate":"Amazon Kinesis Data Streams [aws_000 p.1].","evidence":["aws_000#S0000"],"expected":{"correct":true,"faithful":false}}
+{"id":"10","qid":"t14","candidate":"Amazon Kinesis Data Streams [aws_000 p.1].","evidence":["aws_000#S0002"],"expected":{"correct":true,"faithful":true}}
+{"id":"11","qid":"b17","candidate":"AWS Direct Connect [gcp_006 p.2].","evidence":["gcp_006#S0002"],"expected":{"correct":false,"faithful":true}}
+{"id":"12","qid":"t16","candidate":"It is the central repository for the organization's data assets [aws_005 p.1].","evidence":["aws_005#S0000"],"expected":{"correct":true,"faithful":true}}
