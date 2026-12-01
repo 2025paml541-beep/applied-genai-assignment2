@@ -1,0 +1,166 @@
+# Metadata ontology for the Part A corpus (Task A5 / E9, owner: M4).
+#
+# One controlled vocabulary for every chunk field that M1's ingestion writes (data/chunks_structured.jsonl), plus the
+# cross-cloud service-equivalence map that M1 left as a to-do. Three consumers read this file through src/ontology.py:
+#   1. Prompts   - the Jinja2 and CREATE variants fill placeholders from it: provider scope, how to read each source
+#                  modality, and equivalent service names for comparison questions (prompt routing).
+#   2. Guards    - the out-of-scope input check uses `scope_vocabulary` + every service name below.
+#   3. Reports   - field definitions and allowed values document the metadata schema (A2/A5).
+# Allowed values are the exact strings found in the chunk records; counts are chunks in the structured index.
+
+version: 1.0.0
+owner: M4 (prompting and safety)
+corpus: 121 documents, 16,706 structured chunks (M1)
+
+fields:
+  cloud_provider:
+    description: Vendor that published the document.
+    type: enum
+    filterable: true          # hard filter when exactly one provider is named and the question is not a comparison
+    values:
+      aws:   {label: Amazon Web Services, aliases: [aws, amazon web services, amazon], chunks: 15775}
+      azure: {label: Microsoft Azure,     aliases: [azure, microsoft azure, microsoft], chunks: 778}
+      gcp:   {label: Google Cloud,        aliases: [gcp, google cloud, google cloud platform, google], chunks: 153}
+
+  doc_type:
+    description: Kind of document; decides how authoritative and how detailed a source is.
+    type: enum
+    filterable: true
+    values:
+      whitepaper:             {label: Whitepaper or Well-Architected lens/pillar, chunks: 14307}
+      reference_architecture: {label: Reference architecture diagram,            chunks: 841}
+      technical_guide:        {label: Technical guide,                           chunks: 790}
+      guide:                  {label: Service or framework guide,                chunks: 451}
+      slide_deck:             {label: PowerPoint deck,                           chunks: 205}
+      decision_guide:         {label: Decision or service-comparison guide,      chunks: 112}
+
+  service_category:
+    description: Technical area (rule-based from title and category at ingestion; informational, not a hard filter).
+    type: enum
+    filterable: false
+    values: [ai_ml, analytics, compute, containers, database, devops, general, iot, migration, networking,
+             security, serverless, storage]
+
+  framework_pillar:
+    description: Well-Architected pillar, when the title or section names one (null otherwise).
+    type: enum
+    nullable: true
+    filterable: true
+    values:
+      operational_excellence: {aliases: [operational excellence, operations]}
+      security:               {aliases: [security pillar]}
+      reliability:            {aliases: [reliability, resilience, resiliency]}
+      performance_efficiency: {aliases: [performance efficiency, performance]}
+      cost_optimization:      {aliases: [cost optimization, cost optimisation, cost]}
+      sustainability:         {aliases: [sustainability, carbon]}
+
+  modality:
+    description: Element type the chunk was built from. The prompt tells the model how to read each one.
+    type: enum
+    filterable: true
+    values:
+      text:
+        chunks: 15419
+        reading_note: Prose grouped by section; quote facts as written.
+      table:
+        chunks: 473
+        reading_note: Markdown table; read the header row to know what each column means and answer from the matching row.
+      figure:
+        chunks: 814
+        reading_note: Architecture-diagram labels (from PDF text or OCR) plus the section heading; labels name components
+          but not always how they connect, so only state relationships the labels or caption support.
+
+  section:          {description: Nearest heading above the element, type: string}
+  page:             {description: 1-based page or slide number used in every citation, type: integer}
+  publication_date: {description: Vendor publication or last-update date (YYYY-MM-DD), type: date}
+  source_url:       {description: Official URL of the document, type: url}
+  sensitivity:
+    description: Data classification. The whole corpus is public vendor documentation.
+    type: enum
+    values: [public]
+
+# Prompt routing: which hints a prompt variant adds for each query-plan signal (src/retrieve.analyze_query).
+routing:
+  single_provider: Answer only about {provider_label}; ignore sources from other providers unless the question asks for a comparison.
+  comparison: The question compares providers. Name the service on each provider that the sources give, and cite each one.
+  no_provider: If the sources come from several providers, say which provider each fact belongs to.
+
+# Out-of-scope check (src/guardrails.py): a question must mention at least one of these terms, a provider alias or a
+# service name below. Everything else (recipes, sports, general chat) is refused before retrieval.
+scope_vocabulary: [cloud, architecture, architect, well-architected, pillar, lens, service, workload, account,
+  region, availability zone, vpc, vnet, subnet, network, gateway, load balancer, dns, cdn, firewall, ddos, waf,
+  encryption, key, certificate, identity, iam, access, permission, policy, compliance, governance, security,
+  reliability, resilience, disaster recovery, backup, failover, high availability, scaling, autoscaling, latency,
+  performance, cost, pricing, billing, sustainability, serverless, container, kubernetes, cluster, virtual machine,
+  vm, instance, compute, storage, bucket, object, database, sql, nosql, cache, queue, stream, event, message,
+  analytics, data lake, warehouse, etl, pipeline, machine learning, ml, ai, generative, model, inference, iot,
+  devops, ci/cd, deploy, deployment, monitoring, logging, observability, migration, hybrid, multicloud, saas,
+  tenant, api, microservice, cell-based, diagram, reference architecture, whitepaper, best practice, marketplace,
+  pattern, design pattern, circuit breaker, retry, throttling, idempotent, sharding, replication, failure, outage,
+  proxy, endpoint, cluster, node, server, saas, paas, iaas, on-premises, edge, hybrid cloud,
+  address range, ip address, cidr, routing, route table, bandwidth, throughput]
+
+# Cross-cloud service equivalents (AWS <-> Azure <-> Google Cloud). Used to (a) tell the model which names are the
+# same thing in a comparison question and (b) recognise in-scope service names. Where the corpus has a comparison
+# table (gcp_006 "Compare AWS and Azure services to Google Cloud", azure_006 "Azure for AWS professionals", azure_007
+# "Google Cloud to Azure services comparison"), the row copies that table, so a hint never contradicts a source
+# (checked by reading those tables, not the golden answers). Other rows use current vendor naming.
+# The prompts present these as name hints only: every fact in an answer must still come from a cited source.
+service_equivalents:
+  - {concept: virtual machines,         aws: [Amazon EC2],                  azure: [Azure Virtual Machines],             gcp: [Compute Engine]}
+  - {concept: managed kubernetes,       aws: [Amazon EKS],                  azure: [Azure Kubernetes Service, AKS],      gcp: [Google Kubernetes Engine, GKE]}
+  - {concept: serverless functions,     aws: [AWS Lambda],                  azure: [Azure Functions],                    gcp: [Cloud Run functions, Cloud Functions]}
+  - {concept: serverless containers,    aws: [AWS Fargate, AWS App Runner], azure: [Azure Container Apps, Azure Container Instances], gcp: [Cloud Run]}
+  - {concept: platform as a service,    aws: [AWS Elastic Beanstalk],       azure: [Azure App Service],                  gcp: [App Engine]}
+  - {concept: object storage,           aws: [Amazon S3],                   azure: [Azure Blob Storage],                 gcp: [Cloud Storage]}
+  - {concept: block storage,            aws: [Amazon EBS],                  azure: [Azure Managed Disks],                gcp: [Persistent Disk]}
+  - {concept: file storage,             aws: [Amazon EFS],                  azure: [Azure Files],                        gcp: [Filestore]}
+  - {concept: archive storage,          aws: [Amazon S3 Glacier],           azure: [Azure Archive Storage],              gcp: [Cloud Storage Archive]}
+  - {concept: relational database,      aws: [Amazon RDS, Amazon Aurora],   azure: [Azure SQL Database, Azure Database for PostgreSQL, Azure Database for MySQL], gcp: [Cloud SQL, AlloyDB]}
+  - {concept: globally distributed sql, aws: [Amazon Aurora DSQL],          azure: [Azure Cosmos DB for PostgreSQL],     gcp: [Spanner]}
+  - {concept: nosql key-value database, aws: [Amazon DynamoDB],             azure: [Azure Cosmos DB],                    gcp: [Firestore, Bigtable]}
+  - {concept: in-memory cache,          aws: [Amazon ElastiCache],          azure: [Azure Cache for Redis],              gcp: [Memorystore]}
+  - {concept: data warehouse,           aws: [Amazon Redshift],             azure: [Azure Synapse Analytics, Microsoft Fabric], gcp: [BigQuery]}
+  - {concept: serverless sql query,     aws: [Amazon Athena],               azure: [Azure Synapse serverless SQL pool],  gcp: [BigQuery]}
+  - {concept: etl and data integration, aws: [AWS Glue],                    azure: [Azure Data Factory],                 gcp: [Cloud Data Fusion, Dataflow]}
+  - {concept: managed hadoop and spark, aws: [Amazon EMR],                  azure: [Azure HDInsight, Azure Databricks],  gcp: [Dataproc]}
+  - {concept: real-time streaming,      aws: [Amazon Kinesis Data Streams, Amazon Kinesis, Amazon MSK], azure: [Azure Event Hubs], gcp: [Pub/Sub]}
+  - {concept: message queue,            aws: [Amazon SQS],                  azure: [Azure Service Bus, Azure Queue Storage], gcp: [Pub/Sub, Cloud Tasks]}
+  - {concept: pub/sub notifications,    aws: [Amazon SNS],                  azure: [Azure Event Grid],                   gcp: [Pub/Sub]}
+  - {concept: event bus,                aws: [Amazon EventBridge],          azure: [Azure Event Grid],                   gcp: [Eventarc]}
+  - {concept: workflow orchestration,   aws: [AWS Step Functions],          azure: [Azure Logic Apps],                   gcp: [Workflows]}
+  - {concept: api management,           aws: [Amazon API Gateway],          azure: [Azure API Management],               gcp: [Apigee, API Gateway]}
+  - {concept: virtual network,          aws: [Amazon VPC],                  azure: [Azure Virtual Network, VNet],        gcp: [Virtual Private Cloud, VPC]}
+  - {concept: load balancing,           aws: [Elastic Load Balancing, Application Load Balancer, Network Load Balancer], azure: [Azure Load Balancer, Azure Application Gateway], gcp: [Cloud Load Balancing]}
+  - {concept: cdn,                      aws: [Amazon CloudFront],           azure: [Azure Front Door, Azure CDN],        gcp: [Cloud CDN]}
+  - {concept: dns,                      aws: [Amazon Route 53],             azure: [Azure DNS],                          gcp: [Cloud DNS]}
+  - {concept: dedicated interconnect,   aws: [AWS Direct Connect],          azure: [Azure ExpressRoute],                 gcp: [Cloud Interconnect]}
+  - {concept: site-to-site vpn,         aws: [AWS Site-to-Site VPN],        azure: [Azure VPN Gateway],                  gcp: [Cloud VPN]}
+  - {concept: hub-and-spoke routing,    aws: [AWS Transit Gateway],         azure: [Azure Virtual WAN],                  gcp: [Network Connectivity Center]}
+  - {concept: dynamic routing (bgp),    aws: [AWS Transit Gateway, AWS Direct Connect], azure: [Azure Route Server, Azure VPN Gateway], gcp: [Cloud Router]}
+  - {concept: nat gateway,              aws: [NAT gateway],                 azure: [Azure NAT Gateway],                  gcp: [Cloud NAT]}
+  - {concept: ddos protection,          aws: [AWS Shield, AWS Shield Advanced], azure: [Azure DDoS Protection],          gcp: [Google Cloud Armor Enterprise, Google Cloud Armor]}
+  - {concept: web application firewall, aws: [AWS WAF],                     azure: [Azure Web Application Firewall],     gcp: [Google Cloud Armor]}
+  - {concept: network firewall,         aws: [AWS Network Firewall],        azure: [Azure Firewall],                     gcp: [Cloud Next Generation Firewall]}
+  - {concept: identity and access,      aws: [AWS IAM],                     azure: [Microsoft Entra ID],                 gcp: [Cloud IAM]}
+  - {concept: customer identity,        aws: [Amazon Cognito],              azure: [Microsoft Entra External ID, Azure AD B2C], gcp: [Identity Platform]}
+  - {concept: key management,           aws: [AWS KMS],                     azure: [Azure Key Vault],                    gcp: [Cloud KMS]}
+  - {concept: secrets management,       aws: [AWS Secrets Manager],         azure: [Azure Key Vault],                    gcp: [Secret Manager]}
+  - {concept: certificate management,   aws: [AWS Certificate Manager],     azure: [Azure Key Vault certificates],       gcp: [Certificate Manager]}
+  - {concept: security posture,         aws: [AWS Security Hub, Amazon GuardDuty], azure: [Microsoft Defender for Cloud], gcp: [Security Command Center]}
+  - {concept: multi-account governance, aws: [AWS Organizations, AWS Control Tower], azure: [Azure Management Groups, Azure landing zones], gcp: [Resource Manager, Organization policies]}
+  - {concept: policy and compliance,    aws: [AWS Config],                  azure: [Azure Policy],                       gcp: [Organization Policy Service, Cloud Asset Inventory]}
+  - {concept: audit logging,            aws: [AWS CloudTrail],              azure: [Azure Activity Log],                 gcp: [Cloud Audit Logs]}
+  - {concept: monitoring,               aws: [Amazon CloudWatch],           azure: [Azure Monitor],                      gcp: [Cloud Monitoring]}
+  - {concept: infrastructure as code,   aws: [AWS CloudFormation],          azure: [Azure Resource Manager templates, Bicep], gcp: [Infrastructure Manager, Deployment Manager]}
+  - {concept: build service,            aws: [AWS CodeBuild, AWS CodeDeploy, AWS CodePipeline], azure: [Azure DevOps, GitHub Enterprise, Azure Pipelines, GitHub Actions], gcp: [Cloud Build]}
+  - {concept: continuous delivery,      aws: [AWS CodePipeline, AWS CodeDeploy], azure: [Azure DevOps, GitHub Enterprise], gcp: [Cloud Deploy]}
+  - {concept: container registry,       aws: [Amazon ECR],                  azure: [Azure Container Registry],           gcp: [Artifact Registry]}
+  - {concept: machine learning platform, aws: [Amazon SageMaker],           azure: [Azure Machine Learning],             gcp: [Vertex AI]}
+  - {concept: generative ai models,     aws: [Amazon Bedrock],              azure: [Azure OpenAI Service, Azure AI Foundry], gcp: [Vertex AI Model Garden, Gemini]}
+  - {concept: iot device connectivity,  aws: [AWS IoT Core],                azure: [Azure IoT Hub],                      gcp: [Pub/Sub]}
+  - {concept: database migration,       aws: [AWS Database Migration Service, AWS DMS], azure: [Azure Database Migration Service], gcp: [Database Migration Service]}
+  - {concept: server migration,         aws: [AWS Application Migration Service], azure: [Azure Migrate],                gcp: [Migrate to Virtual Machines]}
+  - {concept: application marketplace,  aws: [AWS Marketplace],             azure: [Microsoft Marketplace, Azure Marketplace], gcp: [Google Cloud Marketplace]}
+  - {concept: backup,                   aws: [AWS Backup],                  azure: [Azure Backup],                       gcp: [Backup and DR Service]}
+  - {concept: hybrid and edge,          aws: [AWS Outposts],                azure: [Azure Arc, Azure Local],             gcp: [Google Distributed Cloud]}

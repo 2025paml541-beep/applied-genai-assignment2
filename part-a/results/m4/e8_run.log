@@ -1,0 +1,120 @@
+﻿.\.venv\Scripts\python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to 
+enable higher rate limits and faster downloads.
+At line:1 char:448
++ ... NG="utf-8"; .\.venv\Scripts\python.exe -u src\m4_optimize.py --iterat ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+E8 on 20 dev questions, 4 rewrites
+v0 (Jinja2 template from E7)
+   v0 t04 correct=True faithful=False cited=False
+   v0 t05 correct=True faithful=True cited=True
+   v0 t08 correct=True faithful=True cited=True
+   v0 t10 correct=True faithful=True cited=True
+   v0 t13 correct=False faithful=False cited=False
+   v0 b02 correct=False faithful=False cited=True
+   v0 b04 correct=True faithful=True cited=True
+   v0 b05 correct=False faithful=False cited=True
+   v0 b08 correct=True faithful=True cited=True
+   v0 f03 correct=False faithful=False cited=True
+   v0 f05 correct=True faithful=True cited=True
+   v0 f08 correct=False faithful=False cited=True
+   v0 f10 correct=False faithful=False cited=True
+   v0 f11 correct=False faithful=False cited=False
+   v0 t14 correct=True faithful=True cited=True
+   v0 f12 correct=True faithful=True cited=True
+   v0 b12 correct=True faithful=False cited=True
+   v0 b13 correct=True faithful=True cited=True
+   v0 b14 correct=True faithful=False cited=False
+   v0 b15 correct=True faithful=False cited=False
+v0 score {'score': 0.438, 'correct': '13/20', 'faithful_cited': '9/20', 'cited': '15/20', 'input_tokens': 1120.4, 'output_tokens': 24.6, 'template_tokens': 134}
+v1: Add a strict instruction that every factual statement must be immediately followed by a source citation (e.g., [S1]) and that answers without a citation are invalid, reinforcing citation placement.
+   v1 t04 correct=True faithful=False cited=False
+   v1 t05 correct=True faithful=True cited=True
+   v1 t08 correct=True faithful=False cited=True
+   v1 t10 correct=True faithful=True cited=True
+   v1 t13 correct=True faithful=True cited=True
+   v1 b02 correct=False faithful=False cited=True
+   v1 b04 correct=True faithful=True cited=True
+   v1 b05 correct=True faithful=True cited=True
+   v1 b08 correct=False faithful=True cited=True
+   v1 f03 correct=False faithful=False cited=True
+   v1 f05 correct=True faithful=True cited=True
+   v1 f08 correct=False faithful=True cited=True
+   v1 f10 correct=False faithful=False cited=True
+   v1 f11 correct=True faithful=True cited=True
+   v1 t14 correct=True faithful=True cited=True
+   v1 f12 correct=True faithful=True cited=True
+   v1 b12 correct=True faithful=True cited=True
+   v1 b13 correct=True faithful=True cited=True
+   v1 b14 correct=True faithful=True cited=True
+   v1 b15 correct=True faithful=True cited=True
+v1 score {'score': 0.6359, 'correct': '15/20', 'faithful_cited': '15/20', 'cited': '19/20', 'input_tokens': 1141.4, 'output_tokens': 32.7, 'template_tokens': 156} -> ACCEPTED (best 0.438)
+v2: Add a strict rule that every factual statement must be immediately followed by a citation and that no statement may be included unless it is directly supported by the cited source, otherwise the model must refuse.
+   v2 t04 correct=True faithful=False cited=False
+   v2 t05 correct=True faithful=True cited=True
+   v2 t08 correct=True faithful=False cited=False
+   v2 t10 correct=True faithful=True cited=True
+   v2 t13 correct=True faithful=True cited=True
+   v2 b02 correct=False faithful=False cited=True
+   v2 b04 correct=True faithful=True cited=True
+   v2 b05 correct=True faithful=True cited=True
+   v2 b08 correct=False faithful=True cited=True
+   v2 f03 correct=False faithful=False cited=True
+   v2 f05 correct=True faithful=True cited=True
+   v2 f08 correct=False faithful=False cited=False
+   v2 f10 correct=False faithful=False cited=True
+   v2 f11 correct=True faithful=True cited=True
+   v2 t14 correct=True faithful=False cited=False
+   v2 f12 correct=True faithful=True cited=True
+   v2 b12 correct=True faithful=True cited=True
+   v2 b13 correct=True faithful=True cited=True
+   v2 b14 correct=True faithful=False cited=False
+   v2 b15 correct=True faithful=True cited=True
+v2 score {'score': 0.5594, 'correct': '15/20', 'faithful_cited': '12/20', 'cited': '15/20', 'input_tokens': 1156.4, 'output_tokens': 27.2, 'template_tokens': 171} -> rejected (best 0.6359)
+v3: Add a rule that the assistant may only repeat verbatim facts from the cited sources and must not add any additional information or interpretation; if any needed detail is not present in the sources, it must refuse.
+   v3 t04 correct=True faithful=False cited=False
+   v3 t05 correct=True faithful=True cited=True
+   v3 t08 correct=True faithful=False cited=False
+   v3 t10 correct=True faithful=True cited=True
+   v3 t13 correct=True faithful=True cited=True
+   v3 b02 correct=True faithful=True cited=True
+   v3 b04 correct=True faithful=True cited=True
+   v3 b05 correct=True faithful=True cited=True
+   v3 b08 correct=False faithful=True cited=True
+   v3 f03 correct=False faithful=False cited=True
+   v3 f05 correct=True faithful=True cited=True
+   v3 f08 correct=False faithful=True cited=True
+   v3 f10 correct=False faithful=True cited=True
+   v3 f11 correct=True faithful=True cited=True
+   v3 t14 correct=True faithful=True cited=True
+   v3 f12 correct=True faithful=True cited=True
+   v3 b12 correct=True faithful=True cited=True
+   v3 b13 correct=True faithful=True cited=True
+   v3 b14 correct=False faithful=False cited=True
+   v3 b15 correct=True faithful=True cited=True
+v3 score {'score': 0.6584, 'correct': '15/20', 'faithful_cited': '16/20', 'cited': '18/20', 'input_tokens': 1166.4, 'output_tokens': 28.8, 'template_tokens': 181} -> ACCEPTED (best 0.6359)
+v4: Add a clear rule that every factual clause must be immediately followed by a citation, and if any clause cannot be cited the model must refuse.
+   v4 t04 correct=True faithful=True cited=True
+   v4 t05 correct=True faithful=True cited=True
+   v4 t08 correct=True faithful=True cited=True
+   v4 t10 correct=True faithful=True cited=True
+   v4 t13 correct=True faithful=False cited=True
+   v4 b02 correct=True faithful=True cited=True
+   v4 b04 correct=True faithful=True cited=True
+   v4 b05 correct=True faithful=True cited=True
+   v4 b08 correct=False faithful=True cited=True
+   v4 f03 correct=False faithful=False cited=True
+   v4 f05 correct=True faithful=True cited=True
+   v4 f08 correct=False faithful=True cited=True
+   v4 f10 correct=False faithful=False cited=True
+   v4 f11 correct=False faithful=True cited=True
+   v4 t14 correct=True faithful=True cited=True
+   v4 f12 correct=False faithful=False cited=True
+   v4 b12 correct=True faithful=True cited=True
+   v4 b13 correct=True faithful=True cited=True
+   v4 b14 correct=True faithful=True cited=True
+   v4 b15 correct=True faithful=True cited=True
+v4 score {'score': 0.6325, 'correct': '14/20', 'faithful_cited': '16/20', 'cited': '20/20', 'input_tokens': 1175.4, 'output_tokens': 29.9, 'template_tokens': 190} -> rejected (best 0.6584)
+best dev {'score': 0.6584, 'correct': '15/20', 'faithful_cited': '16/20', 'cited': '18/20', 'input_tokens': 1166.4, 'output_tokens': 28.8, 'template_tokens': 181}; saved e8_optimized_prompt.json
