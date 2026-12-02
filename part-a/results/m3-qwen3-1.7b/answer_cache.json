@@ -1,0 +1,77 @@
+{
+"1b619b9954b42eecbe4354d8": {
+"answer": "AWS Shield mitigates SYN flood attacks by using SYN cookies [aws_080 p.11]. It verifies incoming connections using SYN cookies before passing them to the protected service, preventing state table exhaustion and ensuring only valid connections reach the application.",
+"refused": false,
+"grounded": true,
+"citations": [
+{
+"doc_id": "aws_080",
+"page": 11,
+"title": "AWS Best Practices for DDoS Resiliency",
+"modality": "text",
+"source_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/aws-best-practices-ddos-resiliency.pdf",
+"chunk_ids": [
+"aws_080#S0019"
+]
+}
+],
+"chunk_ids": [
+"aws_059#S0109",
+"aws_080#S0019",
+"aws_080#S0026",
+"aws_080#S0036",
+"aws_080#S0012"
+],
+"top_dense": 0.8497
+},
+"ddc04fa703b0821557cf8ed8": {
+"answer": "Google Cloud Build is comparable to AWS CodeBuild and AWS CodeDeploy, and to Azure DevOps and GitHub Enterprise [gcp_006 p.1].",
+"refused": false,
+"grounded": true,
+"citations": [
+{
+"doc_id": "gcp_006",
+"page": 1,
+"title": "Compare AWS and Azure services to Google Cloud",
+"modality": "table",
+"source_url": "https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison",
+"chunk_ids": [
+"gcp_006#S0001"
+]
+}
+],
+"chunk_ids": [
+"gcp_006#S0000",
+"gcp_006#S0001",
+"gcp_006#S0013",
+"gcp_006#S0036",
+"gcp_006#S0008"
+],
+"top_dense": 0.8349
+},
+"3e578fb3d47906a2b0e95b3a": {
+"answer": "The service that connects the workload VPCs to the egress VPC with the NAT gateway is the AWS Transit Gateway [aws_124 p.1].",
+"refused": false,
+"grounded": true,
+"citations": [
+{
+"doc_id": "aws_124",
+"page": 1,
+"title": "Architecture for Centralized Internet Egress with NAT Gateway \u2013 Inter-VPC Communication Disabled",
+"modality": "text",
+"source_url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/NAT-gateway-centralized-egress-ra.pdf",
+"chunk_ids": [
+"aws_124#S0000"
+]
+}
+],
+"chunk_ids": [
+"aws_124#S0001",
+"aws_124#S0000",
+"aws_066#S0081",
+"aws_066#S0079",
+"aws_066#S0108"
+],
+"top_dense": 0.8323
+}
+}

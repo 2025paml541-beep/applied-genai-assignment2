@@ -1,0 +1,14 @@
+{
+  "answer_model": "qwen3:1.7b",
+  "provider": "ollama",
+  "temperature": 0.0,
+  "seed": 42,
+  "llm_cache": false,
+  "integration": null,
+  "prompt_variants": [
+    "default"
+  ],
+  "input_guard": false,
+  "output_guard": false,
+  "tokenizer": "Qwen2.5-7B"
+}
