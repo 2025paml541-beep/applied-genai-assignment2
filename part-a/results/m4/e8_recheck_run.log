@@ -1,0 +1,50 @@
+﻿   v0_recheck t04 correct=True faithful=False cited=False
+   v0_recheck t05 correct=True faithful=True cited=True
+   v0_recheck t08 correct=True faithful=True cited=True
+   v0_recheck t10 correct=True faithful=True cited=True
+   v0_recheck t13 correct=False faithful=False cited=False
+   v0_recheck b02 correct=False faithful=False cited=True
+   v0_recheck b04 correct=True faithful=True cited=True
+   v0_recheck b05 correct=False faithful=False cited=True
+   v0_recheck b08 correct=True faithful=True cited=True
+   v0_recheck f03 correct=False faithful=False cited=True
+   v0_recheck f05 correct=True faithful=True cited=True
+   v0_recheck f08 correct=False faithful=False cited=True
+   v0_recheck f10 correct=True faithful=False cited=True
+   v0_recheck f11 correct=False faithful=False cited=False
+   v0_recheck t14 correct=True faithful=True cited=True
+   v0_recheck f12 correct=True faithful=True cited=True
+   v0_recheck b12 correct=True faithful=False cited=True
+   v0_recheck b13 correct=True faithful=True cited=True
+   v0_recheck b14 correct=True faithful=False cited=False
+   v0_recheck b15 correct=True faithful=False cited=False
+   v3_recheck t04 correct=True faithful=False cited=False
+   v3_recheck t05 correct=True faithful=True cited=True
+   v3_recheck t08 correct=True faithful=False cited=False
+   v3_recheck t10 correct=True faithful=True cited=True
+   v3_recheck t13 correct=True faithful=True cited=True
+   v3_recheck b02 correct=True faithful=True cited=True
+   v3_recheck b04 correct=True faithful=True cited=True
+   v3_recheck b05 correct=True faithful=True cited=True
+   v3_recheck b08 correct=False faithful=True cited=True
+   v3_recheck f03 correct=False faithful=False cited=True
+   v3_recheck f05 correct=True faithful=True cited=True
+   v3_recheck f08 correct=False faithful=True cited=True
+   v3_recheck f10 correct=False faithful=True cited=True
+   v3_recheck f11 correct=True faithful=True cited=True
+   v3_recheck t14 correct=True faithful=True cited=True
+   v3_recheck f12 correct=True faithful=True cited=True
+   v3_recheck b12 correct=True faithful=True cited=True
+   v3_recheck b13 correct=True faithful=True cited=True
+   v3_recheck b14 correct=True faithful=True cited=True
+   v3_recheck b15 correct=True faithful=True cited=True
+# E8 dev re-check: how stable is the dev score? (M4)
+
+v0 and the selected prompt (v3) re-scored once more on the same 20 dev questions with identical settings (temperature 0, seed 42, same judge). Differences between the two runs of the same prompt show the noise in the score the loop used for selection.
+
+| Prompt | Run | Dev score | Correct | Faithful + cited | Cited |
+|---|---|---|---|---|---|
+| v0 | loop | 0.438 | 13/20 | 9/20 | 15/20 |
+| v0 | re-check | 0.463 | 14/20 | 9/20 | 15/20 |
+| v3 | loop | 0.6584 | 15/20 | 16/20 | 18/20 |
+| v3 | re-check | 0.7084 | 16/20 | 17/20 | 18/20 |

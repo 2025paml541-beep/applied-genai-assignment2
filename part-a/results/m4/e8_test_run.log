@@ -1,0 +1,47 @@
+﻿.\.venv\Scripts\python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to 
+enable higher rate limits and faster downloads.
+At line:1 char:471
++ ... MEOUT="60"; .\.venv\Scripts\python.exe -u src\m4_ablation.py run --va ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+38 of 38 runs to do (1 configs, 26 test questions)
+[1/38] t01 optimized      t1 in=1525 out=31 6.157s correct=True faithful=False eta 4 min
+[2/38] t02 optimized      t1 in=834 out=28 3.279s correct=True faithful=False eta 3 min
+[3/38] t03 optimized      t1 in=1006 out=40 4.22s correct=True faithful=True eta 3 min
+[4/38] t06 optimized      t1 in=1043 out=78 6.214s correct=True faithful=True eta 3 min
+[5/38] t07 optimized      t1 in=1317 out=95 7.719s correct=True faithful=False eta 4 min
+[6/38] t09 optimized      t1 in=1258 out=59 5.828s correct=True faithful=True eta 3 min
+[7/38] t11 optimized      t1 in=776 out=20 2.866s correct=True faithful=False eta 3 min
+[8/38] t12 optimized      t1 in=1364 out=30 5.317s correct=True faithful=False eta 3 min
+[9/38] b01 optimized      t1 in=1459 out=9 4.984s correct=False faithful=False eta 3 min
+[10/38] b03 optimized      t1 in=1591 out=33 6.407s correct=False faithful=True eta 3 min
+[11/38] b06 optimized      t1 in=1156 out=36 4.796s correct=True faithful=True eta 3 min
+[12/38] b07 optimized      t1 in=956 out=34 3.905s correct=False faithful=False eta 3 min
+[13/38] b09 optimized      t1 in=1018 out=25 3.879s correct=True faithful=True eta 2 min
+[14/38] b10 optimized      t1 in=1184 out=18 4.377s correct=True faithful=True eta 2 min
+[15/38] b11 optimized      t1 in=1558 out=36 6.581s correct=True faithful=True eta 2 min
+[16/38] f01 optimized      t1 in=670 out=27 2.718s correct=True faithful=True eta 2 min
+[17/38] f02 optimized      t1 in=1467 out=23 5.377s correct=True faithful=True eta 2 min
+[18/38] f04 optimized      t1 in=1523 out=24 5.892s correct=True faithful=True eta 2 min
+[19/38] f06 optimized      t1 in=654 out=20 2.234s correct=True faithful=True eta 2 min
+[20/38] f07 optimized      t1 in=1345 out=44 5.971s correct=True faithful=True eta 2 min
+[21/38] f09 optimized      t1 in=1196 out=8 3.898s correct=True faithful=True eta 2 min
+[22/38] t15 optimized      t1 in=1288 out=40 5.976s correct=False faithful=True eta 2 min
+[23/38] t16 optimized      t1 in=1408 out=30 6.096s correct=True faithful=True eta 1 min
+[24/38] b16 optimized      t1 in=1359 out=18 5.204s correct=False faithful=False eta 1 min
+[25/38] b17 optimized      t1 in=801 out=16 2.755s correct=False faithful=True eta 1 min
+[26/38] b18 optimized      t1 in=1185 out=7 3.803s correct=False faithful=False eta 1 min
+[27/38] t01 optimized      t2 in=1525 out=58 2.45s correct=- faithful=- eta 1 min
+[28/38] t01 optimized      t3 in=1525 out=58 2.353s correct=- faithful=- eta 1 min
+[29/38] t01 optimized      t4 in=1525 out=58 2.252s correct=- faithful=- eta 1 min
+[30/38] t01 optimized      t5 in=1525 out=58 2.469s correct=- faithful=- eta 1 min
+[31/38] b03 optimized      t2 in=1591 out=33 1.55s correct=- faithful=- eta 1 min
+[32/38] b03 optimized      t3 in=1591 out=33 1.425s correct=- faithful=- eta 0 min
+[33/38] b03 optimized      t4 in=1591 out=33 1.488s correct=- faithful=- eta 0 min
+[34/38] b03 optimized      t5 in=1591 out=33 1.457s correct=- faithful=- eta 0 min
+[35/38] f02 optimized      t2 in=1467 out=23 1.17s correct=- faithful=- eta 0 min
+[36/38] f02 optimized      t3 in=1467 out=23 1.014s correct=- faithful=- eta 0 min
+[37/38] f02 optimized      t4 in=1467 out=23 1.015s correct=- faithful=- eta 0 min
+[38/38] f02 optimized      t5 in=1467 out=23 1.042s correct=- faithful=- eta 0 min

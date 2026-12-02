@@ -354,3 +354,15 @@ Use `retrieve.is_hit(chunk, gold)` for the retrieval hit rule (same document, go
 Use [the 46-question golden set](data/golden_set.jsonl) for dev/test evaluation. The
 [M3 report sections](docs/report_part_a_m3_sections.md) contain retrieval results, answer-judge agreement,
 latency, consistency and token benchmarks, failure analysis, and commands to reproduce the run.
+
+### M4 prompting, guardrails and ontology (E7, E8, E9)
+
+M4 fills M2's `prompt_builder` and `set_guards` slots and M3's `--integration` hook without changing their code:
+[`data/ontology.yaml`](data/ontology.yaml) (metadata ontology and AWS/Azure/Google Cloud service map),
+[`src/guardrails.py`](src/guardrails.py) (input/output guardrails and DoS limiter),
+[`src/prompts/`](src/prompts/) (zero-shot, f-string, three-shot, Jinja2 + ontology, CREATE and the E8-optimised
+prompt) and [`src/m4_integration.py`](src/m4_integration.py) (for `evaluate_m3.py --integration m4_integration`).
+The [M4 report sections](docs/report_part_a_m4_sections.md) contain the guardrail tests and FR4 overhead, the
+prompt ablation and benchmark table, the self-improving prompt log with its held-out result, and the commands to
+reproduce every result in [`results/m4/`](results/m4/). The answering model is local (`qwen3:1.7b`); the judge and
+the prompt optimiser use a hosted model whose key goes in the git-ignored `part-a/.env` as `GROQ_API_KEY`.

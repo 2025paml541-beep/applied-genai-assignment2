@@ -1,0 +1,8 @@
+Sources:
+{% for s in sources %}
+[{{ s.id }}] {{ s.doc_id }} p.{{ s.page }} ({{ s.modality }}) {{ s.title }}{% if s.section %} > {{ s.section }}{% endif %}
+
+{{ s.text }}
+
+{% endfor %}
+Question: {{ question }}
