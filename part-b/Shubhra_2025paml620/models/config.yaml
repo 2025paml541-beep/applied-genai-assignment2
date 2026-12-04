@@ -1,0 +1,78 @@
+# Models evaluated in Part B: open-weight only (Qwen, DeepSeek, OpenAI gpt-oss), one or more per family.
+# The key (e.g. gpt-oss-20b) is the name used by `evaluate.py --model` and by `model_variants` in every prompt.
+# API keys are read from environment variables (or a git-ignored .env file in this folder); never stored here.
+# Prices: USD per 1M tokens, from the provider's model page on the date given; local models cost 0 (no API fee).
+
+models:
+  gpt-oss-20b:
+    family: gpt-oss
+    provider: groq
+    base_url: https://api.groq.com/openai/v1
+    api_model: openai/gpt-oss-20b
+    api_key_env: GROQ_API_KEY
+    params_in_size: 21B total / 3.6B active (MoE)
+    quantisation: MXFP4 MoE weights (as released by OpenAI; served by Groq)
+    hardware: Groq LPU cloud
+    context_window: 131072
+    licence: Apache-2.0
+    price_per_mtok: {input: 0.17, output: 0.36}
+    price_source: "https://console.groq.com/docs/models (2026-12-04)"
+
+  qwen3-1.7b:
+    family: qwen
+    provider: ollama
+    base_url: http://localhost:11434
+    api_model: qwen3:1.7b
+    params_in_size: 1.7B dense
+    quantisation: Q4_K_M (Ollama default)
+    hardware: local CPU, 18 cores, 23 GB RAM, Windows 11
+    context_window: 8192            # num_ctx used here; the model supports 32k
+    licence: Apache-2.0
+    price_per_mtok: {input: 0, output: 0}
+    price_source: "local inference, no API fee"
+
+  deepseek-r1-7b:
+    family: deepseek
+    provider: ollama
+    base_url: http://localhost:11434
+    api_model: deepseek-r1:7b        # DeepSeek-R1-Distill-Qwen-7B
+    params_in_size: 7.6B dense (reasoning distil)
+    quantisation: Q4_K_M (Ollama default)
+    hardware: local CPU, 18 cores, 23 GB RAM, Windows 11
+    context_window: 8192
+    licence: MIT
+    price_per_mtok: {input: 0, output: 0}
+    price_source: "local inference, no API fee"
+
+  deepseek-hosted:                   # DeepSeek on a hosted OpenAI-compatible endpoint (OpenRouter, Together, ...)
+    family: deepseek
+    provider: openai
+    base_url: ${DEEPSEEK_BASE_URL}   # e.g. https://openrouter.ai/api/v1 or https://api.together.xyz/v1
+    api_model: ${DEEPSEEK_MODEL}     # the provider's id for a DeepSeek-R1 distill or DeepSeek model
+    api_key_env: DEEPSEEK_API_KEY
+    params_in_size: ${DEEPSEEK_SIZE:-see provider page}
+    quantisation: provider-managed
+    hardware: provider cloud
+    context_window: 131072
+    licence: MIT
+    price_per_mtok: {input: ${DEEPSEEK_PRICE_IN:-0}, output: ${DEEPSEEK_PRICE_OUT:-0}}
+    price_source: "provider model page (set DEEPSEEK_PRICE_IN / DEEPSEEK_PRICE_OUT in .env)"
+
+  qwen3.8-27b:                       # optional larger Qwen (Groq preview model)
+    family: qwen
+    provider: groq
+    base_url: https://api.groq.com/openai/v1
+    api_model: qwen/qwen3.8-27b
+    api_key_env: GROQ_API_KEY
+    params_in_size: 27B
+    quantisation: provider-managed (Groq)
+    hardware: Groq LPU cloud
+    context_window: 131072
+    licence: Apache-2.0
+    price_per_mtok: {input: 0.80, output: 4.00}
+    price_source: "https://console.groq.com/docs/models (2026-12-04, preview)"
+
+defaults:
+  timeout_s: 600
+  retries: 3
+  num_ctx: 8192

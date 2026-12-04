@@ -1,0 +1,7 @@
+prompt,version,model,family,task_type,n,valid_first_pass,valid_after_repair,repaired,err_no_json,err_invalid_json,err_schema,err_business_rule,err_llm,extra_text,accuracy,macro_f1,exact_match,item_precision,item_recall,item_f1,latency_p50_s,latency_p95_s,tokens_in_mean,tokens_out_mean,cost_usd_per_1k_cases,net_acc,cover_acc,trend_acc,priority_acc,quantity_acc,source_acc,note_rubric,field_accuracy
+inventory_data_validator,1.0.0,deepseek-r1-7b,deepseek,validation,25,0.96,1.0,1,0,0,0,1,0,0,0.56,0.56,0.44,0.227,0.455,0.303,131.69,263.3,1871,534,0.0,,,,,,,,
+inventory_health_classifier,1.0.0,deepseek-r1-7b,deepseek,classification,25,0.76,0.92,4,0,0,1,5,0,0,0.56,0.403,0.44,,,,161.27,351.73,2196,798,0.0,0.8,0.76,0.68,,,,,
+inventory_health_classifier,1.1.0,deepseek-r1-7b,deepseek,classification,25,0.8,0.88,2,0,0,0,4,1,0,0.6,0.475,0.56,,,,349.25,612.49,2990,1210,0.0,0.76,0.8,0.68,,,,,
+planner_action_note,1.0.0,deepseek-r1-7b,deepseek,generation,25,0.92,0.96,1,0,0,0,2,0,0,0.92,0.8,0.72,,,,125.64,308.97,2669,487,0.0,,,,0.8,0.88,0.96,0.9,
+planner_action_note,1.1.0,deepseek-r1-7b,deepseek,generation,25,0.76,0.84,2,0,0,0,6,0,0,0.8,0.724,0.68,,,,171.32,350.32,3972,541,0.0,,,,0.68,0.8,0.84,0.8,
+report_query_extractor,1.0.0,deepseek-r1-7b,deepseek,extraction,20,0.8,0.9,2,0,0,2,2,0,0,0.7,0.683,0.5,0.806,0.735,0.769,135.03,269.86,2484,588,0.0,,,,,,,,0.796
