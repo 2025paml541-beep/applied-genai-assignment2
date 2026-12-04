@@ -1,0 +1,33 @@
+# Material-management business rules (sales & distribution inventory planning).
+#
+# ONE source for every threshold: the prompts render these numbers into their instructions (registry/registry.py),
+# and rules/reference.py applies the same numbers to produce the golden-set ground truth.
+#
+# Reviewed by the author on 2026-12-04 against the organisation's planning practice (data/RULES_REVIEW.md).
+# Change a value here and rebuild the golden set (python data/build_golden_set.py); the prompts pick up the change
+# automatically.
+
+version: 1.0.0
+owner: shubhra.mm-analytics          # masked owner id
+updated: 2026-12-04
+
+definitions:
+  net_available: "unrestricted_stock + open_orders - open_requirements"
+  stock_cover_days: "net_available / adu (only when adu > 0; otherwise no cover figure)"
+  annual_consumption_value: "amu12m x 12 x unit_price (masked money units, MU)"
+  demand_target: "adu x lead_time_days + safety_stock (stock needed to survive one replenishment lead time)"
+
+thresholds:
+  usage_tolerance_pct: 25        # AMU must be within +/-25 % of ADU x 30, else USAGE_MISMATCH
+  days_per_month: 30
+  trend_rising_ratio: 1.5        # amu / amu12m >= 1.5  -> RISING
+  trend_falling_ratio: 0.5       # amu / amu12m <= 0.5  -> FALLING
+  fmr_fast_min_months: 9         # goods issue in >= 9 of the last 12 months -> F
+  fmr_medium_min_months: 4       # 4..8 months -> M ; 0..3 months -> R
+  abc_a_min_value: 100000        # annual consumption value >= 100,000 MU -> A
+  abc_b_min_value: 20000         # >= 20,000 MU -> B ; below -> C
+  excess_cover_days: 180         # stock cover above 180 days -> EXCESS
+  dead_stock_provision_pct: 100  # dead stock must carry a 100 % provision
+
+# Order in which health statuses are checked; the first one that matches wins.
+health_precedence: [INSUFFICIENT_DATA, NO_ACTIVITY, DEAD_STOCK, STOCKOUT_RISK, BELOW_SAFETY, EXCESS, HEALTHY]
