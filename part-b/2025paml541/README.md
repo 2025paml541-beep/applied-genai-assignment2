@@ -71,4 +71,17 @@ python eval/evaluate.py --model deepseek-r1-8b --prompt all --prompt-version all
 Record the machine (CPU/GPU, RAM) in the report: local latency is not comparable with Groq's hosted latency. Local Ollama equivalents are listed (commented) in
 `models/config.yaml`.
 
+## Declaration of AI-assistant use
+
+An AI coding assistant (Claude) was used in this part, as follows:
+
+* **Code:** the prompt registry, model client, evaluation harness, metrics, token counter, golden-set
+  builder, chain runner, report-table generator and test scaffolding; the Pydantic schema structure; and the
+  code that implements my business rules R1–R4 and C1, written from rules I specified.
+* **Formatting:** turning my rough labelled examples and analyst notes into golden-set YAML files. Values
+  I did not state were filled with plausible synthetic values and marked `# assumed` in `data/golden_src/`.
+* **Running:** executing the evaluation on the Groq-hosted models and generating the result tables.
+
+The use case, business rules and their thresholds, the labels and analyst notes in the golden set, the
+prompt instructions and few-shot examples, the analysis and the report are my own work.
 

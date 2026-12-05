@@ -5,10 +5,14 @@
     policy_validator   ValidatorInput       -> PolicyDecision
     case_summarizer    SummarizerInput      -> CaseNote
 
-STRUCTURE ONLY. Field names, types and limits are a starting point taken from the proposed design.
-TODO(you): adjust fields and enums to your organisation's API, and write the business-rule validators
-in the places marked `TODO(you)`. At least one custom validator that encodes a real business rule is
-required (Part B constraint 8).
+Business rules encoded here:
+    extraction  domestic rails (IMPS, NEFT, RTGS, UPI) carry INR only        TransactionFacts validator
+    C1          amount above the per-transaction limit -> P1 limit_breach     AnomalyAssessment hook
+    R1          P1 -> hold or block, escalated to fraud-ops                  PolicyDecision hook
+    R2          10 lakh INR or more -> compliance review                     PolicyDecision hook
+    R3          normal -> allow; P1 account takeover / limit breach -> block; other anomalies -> hold
+    R4          structuring -> compliance review                             PolicyDecision hook
+Validators raise errors (schema invalid); hooks return violations that the evaluation counts separately.
 """
 from __future__ import annotations
 
@@ -29,7 +33,7 @@ DOMESTIC_INR_RAILS = ("IMPS", "NEFT", "RTGS", "UPI")   # Indian domestic rails s
 
 # ----------------------------------------------------------------------------- shared enums
 class Rail(str, Enum):
-    """Payment rail. TODO(you): replace with the rails your API supports."""
+    """Payment rails offered by the money-movement API."""
     IMPS = "IMPS"
     NEFT = "NEFT"
     RTGS = "RTGS"
@@ -40,7 +44,7 @@ class Rail(str, Enum):
 
 
 class AnomalyType(str, Enum):
-    """TODO(you): confirm or edit the taxonomy your risk team uses."""
+    """Anomaly taxonomy used by the transaction-risk team."""
     NORMAL = "normal"
     VELOCITY_SPIKE = "velocity_spike"
     STRUCTURING = "structuring"
@@ -69,7 +73,7 @@ class Action(str, Enum):
 
 
 class KycTier(str, Enum):
-    """TODO(you): your KYC tiers."""
+    """Customer KYC tiers; each tier has its own per-transaction limit."""
     MIN = "min_kyc"
     FULL = "full_kyc"
     CORPORATE = "corporate"
