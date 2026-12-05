@@ -1,0 +1,36 @@
+# Policy step: P2 -> hold; exactly 10 lakh INR -> compliance review required (R2 boundary).
+id: val-003
+prompt_id: policy_validator
+category: edge
+difficulty: hard
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05); rules R1, R2"
+input:
+  facts:
+    event_id: evt_ext_002
+    amount: 1000000
+    currency: INR
+    rail: RTGS
+    source_account_ref: acct_e002
+    beneficiary_ref: ben_e002
+    beneficiary_country: null
+    beneficiary_first_seen: true
+    device_changed_recently: false
+    local_hour: 15
+    velocity: {txn_count_1h: 1, txn_count_24h: 1, amount_sum_24h: 1000000, new_beneficiaries_24h: 1}
+    narration_flags: []
+    missing_fields: ["beneficiary_country"]
+  profile: {kyc_tier: corporate, account_age_days: 1200, avg_txn_amount_90d: 250000, per_txn_limit: 5000000, home_country: IN}
+  assessment:
+    anomaly_type: unusual_geography
+    severity: P2
+    confidence: 0.75
+    signals: ["missing beneficiary country", "10,00,000 INR RTGS"]
+    rationale: "10,00,000 INR RTGS with the beneficiary country missing: unusual geography, P2."
+expected:
+  action: hold
+  escalation_team: null                      # assumed: your rules name a team only for P1
+  requires_compliance_review: true
+  rule_checks:
+    - {rule_id: R1, passed: true, detail: "not P1"}
+    - {rule_id: R2, passed: true, detail: "10,00,000 INR >= 10 lakh: compliance review"}
+  reason: "P2 unusual geography: hold; 10 lakh INR needs compliance review (R2)."
