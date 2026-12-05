@@ -1,0 +1,37 @@
+# From: "49,900 INR IMPS 2am, 12 transfers, new device -> account_takeover P1 block"
+id: cls-001
+prompt_id: anomaly_classifier
+category: normal
+difficulty: medium
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05)"
+input:
+  facts:
+    event_id: evt_cls_001
+    amount: 49900
+    currency: INR
+    rail: IMPS
+    source_account_ref: acct_c001          # assumed (synthetic)
+    beneficiary_ref: ben_c001              # assumed (synthetic)
+    beneficiary_country: IN                # assumed
+    beneficiary_first_seen: false          # assumed: not stated
+    device_changed_recently: true          # "new device"
+    local_hour: 2                          # "2am"
+    velocity:
+      txn_count_1h: 12                     # "12 transfers" (assumed within 1 hour)
+      txn_count_24h: 12                    # assumed
+      amount_sum_24h: 598800               # assumed: 12 x 49,900
+      new_beneficiaries_24h: 0             # assumed
+    narration_flags: []
+    missing_fields: []
+  profile:                                 # assumed (synthetic customer)
+    kyc_tier: full_kyc
+    account_age_days: 400
+    avg_txn_amount_90d: 5000
+    per_txn_limit: 200000
+    home_country: IN
+expected:
+  anomaly_type: account_takeover
+  severity: P1
+  confidence: 0.9                          # assumed: set your own
+  signals: ["new device", "12 transfers", "2am", "49,900 INR IMPS"]
+  rationale: "49,900 INR IMPS at 2am, 12 transfers, new device: account takeover, P1."
