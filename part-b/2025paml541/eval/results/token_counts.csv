@@ -1,0 +1,6 @@
+prompt,version,latest,tokens,tokenizer
+anomaly_classifier,1.0.0,True,184,Qwen/Qwen2.5-7B-Instruct
+case_summarizer,1.0.0,True,195,Qwen/Qwen2.5-7B-Instruct
+policy_validator,1.0.0,False,214,Qwen/Qwen2.5-7B-Instruct
+policy_validator,1.1.0,True,231,Qwen/Qwen2.5-7B-Instruct
+txn_extractor,1.0.0,True,228,Qwen/Qwen2.5-7B-Instruct
