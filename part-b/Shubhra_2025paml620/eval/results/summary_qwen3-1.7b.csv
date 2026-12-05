@@ -1,0 +1,7 @@
+prompt,version,model,family,task_type,n,valid_first_pass,valid_after_repair,repaired,err_no_json,err_invalid_json,err_schema,err_business_rule,err_llm,extra_text,accuracy,macro_f1,exact_match,item_precision,item_recall,item_f1,latency_p50_s,latency_p95_s,tokens_in_mean,tokens_out_mean,cost_usd_per_1k_cases,net_acc,cover_acc,trend_acc,priority_acc,quantity_acc,source_acc,note_rubric,field_accuracy
+inventory_data_validator,1.0.0,qwen3-1.7b,qwen,validation,25,0.68,0.8,3,0,0,8,0,0,0,0.64,0.449,0.52,0.25,0.364,0.296,18.76,53.94,2466,149,0.0,,,,,,,,
+inventory_health_classifier,1.0.0,qwen3-1.7b,qwen,classification,25,0.76,0.8,1,0,0,0,6,0,0,0.4,0.294,0.04,,,,18.36,39.13,2202,136,0.0,0.2,0.36,0.32,,,,,
+inventory_health_classifier,1.1.0,qwen3-1.7b,qwen,classification,25,0.76,0.92,4,0,0,0,6,0,0,0.48,0.493,0.16,,,,21.56,58.93,3334,133,0.0,0.32,0.44,0.72,,,,,
+planner_action_note,1.0.0,qwen3-1.7b,qwen,generation,25,0.92,0.92,0,0,0,0,2,0,0,0.72,0.634,0.52,,,,20.39,58.7,2672,101,0.0,,,,0.8,0.52,0.84,0.86,
+planner_action_note,1.1.0,qwen3-1.7b,qwen,generation,25,0.92,0.92,0,0,0,1,1,0,0,0.8,0.7,0.52,,,,21.38,43.15,3452,108,0.0,,,,0.84,0.52,0.88,0.87,
+report_query_extractor,1.0.0,qwen3-1.7b,qwen,extraction,20,0.85,0.85,0,0,0,0,3,0,0,0.7,0.466,0.3,0.588,0.838,0.691,18.27,63.52,2378,120,0.0,,,,,,,,0.731

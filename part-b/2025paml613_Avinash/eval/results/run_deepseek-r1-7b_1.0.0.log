@@ -1,0 +1,103 @@
+﻿[deepseek-r1-7b] request_extractor@1.0.0[deepseek-r1-7b]: 25 to run, 0 already done
+  GS-01  INVALID business_rule      150.7s  in 4011 out 885  (233s wall)
+  GS-12  INVALID business_rule      116.9s  in 3988 out 1049  (210s wall)
+  GS-16  INVALID business_rule      101.2s  in 4002 out 927  (184s wall)
+  GS-21  INVALID schema_type         85.5s  in 4036 out 758  (195s wall)
+  GS-02  repaired                   119.1s  in 4028 out 1048  (223s wall)
+  GS-03  INVALID schema_type         69.0s  in 3970 out 614  (182s wall)
+  GS-04  INVALID schema_type        121.1s  in 4005 out 1100  (208s wall)
+  GS-05  ok                         107.2s  in 3999 out 1008  (107s wall)
+  GS-06  repaired                   116.7s  in 4018 out 1089  (216s wall)
+  GS-07  INVALID business_rule      142.6s  in 4012 out 1337  (218s wall)
+  GS-08  INVALID schema_type         97.5s  in 3997 out 929  (168s wall)
+  GS-09  INVALID business_rule       77.3s  in 4001 out 731  (136s wall)
+  GS-10  INVALID schema_type        111.2s  in 4012 out 1055  (186s wall)
+  GS-11  INVALID schema_type         97.5s  in 3985 out 930  (169s wall)
+  GS-13  repaired                   128.0s  in 4011 out 1216  (247s wall)
+    APITimeoutError (deepseek-r1-7b); retrying
+  GS-14  INVALID business_rule       89.7s  in 3948 out 765  (20257s wall)
+  GS-15  repaired                   132.8s  in 4002 out 1234  (231s wall)
+  GS-17  repaired                    96.8s  in 3978 out 892  (199s wall)
+  GS-18  INVALID business_rule      128.0s  in 3962 out 1026  (217s wall)
+  GS-19  repaired                   100.4s  in 3990 out 805  (195s wall)
+  GS-20  INVALID schema_type         74.1s  in 3890 out 604  (141s wall)
+  GS-22  repaired                   102.9s  in 4003 out 820  (202s wall)
+  GS-23  INVALID hallucinated_field   122.8s  in 4170 out 952  (201s wall)
+  GS-24  INVALID business_rule      101.6s  in 4018 out 798  (255s wall)
+  GS-25  INVALID schema_type        124.5s  in 4067 out 975  (435s wall)
+[deepseek-r1-7b] policy_validator@1.0.0[deepseek-r1-7b]: 25 to run, 0 already done
+  GS-01  ok                         114.1s  in 4202 out 487  (114s wall)
+  GS-12  ok                          96.8s  in 4166 out 724  (97s wall)
+  GS-16  ok                         117.0s  in 4169 out 879  (117s wall)
+  GS-21  INVALID business_rule      100.0s  in 4203 out 743  (191s wall)
+  GS-02  repaired                   116.8s  in 4279 out 864  (253s wall)
+  GS-03  ok                          94.4s  in 4107 out 713  (94s wall)
+  GS-04  INVALID hallucinated_field   126.4s  in 4146 out 965  (257s wall)
+  GS-05  INVALID hallucinated_field    73.1s  in 4223 out 524  (208s wall)
+  GS-06  repaired                   177.5s  in 4279 out 1319  (258s wall)
+  GS-07  INVALID hallucinated_field   132.4s  in 4195 out 1001  (283s wall)
+  GS-08  INVALID hallucinated_field    96.9s  in 4221 out 713  (150s wall)
+  GS-09  ok                         100.1s  in 4170 out 750  (100s wall)
+  GS-10  INVALID business_rule      140.9s  in 4273 out 1051  (229s wall)
+  GS-11  INVALID hallucinated_field   184.3s  in 4157 out 1410  (266s wall)
+  GS-13  INVALID hallucinated_field   122.3s  in 4272 out 907  (206s wall)
+  GS-14  INVALID hallucinated_field   132.9s  in 4011 out 1041  (309s wall)
+  GS-15  INVALID hallucinated_field  1317.0s  in 4201 out 8192  (1696s wall)
+  GS-17  INVALID business_rule      169.2s  in 4189 out 1235  (356s wall)
+  GS-18  ok                          98.5s  in 4158 out 705  (99s wall)
+  GS-19  ok                         113.8s  in 4167 out 817  (114s wall)
+  GS-20  INVALID business_rule      124.6s  in 3931 out 911  (273s wall)
+  GS-22  INVALID business_rule      142.0s  in 4180 out 1063  (242s wall)
+  GS-23  INVALID schema_type        124.2s  in 4202 out 933  (257s wall)
+  GS-24  repaired                   146.2s  in 4161 out 1091  (322s wall)
+  GS-25  repaired                   159.5s  in 4211 out 1121  (306s wall)
+[deepseek-r1-7b] approval_router@1.0.0[deepseek-r1-7b]: 25 to run, 0 already done
+  GS-01  ok                          90.9s  in 3721 out 338  (91s wall)
+  GS-12  INVALID business_rule       83.3s  in 3739 out 604  (188s wall)
+  GS-16  ok                         194.4s  in 3744 out 1431  (194s wall)
+  GS-21  ok                          78.2s  in 3780 out 556  (78s wall)
+  GS-02  ok                          86.5s  in 3798 out 615  (86s wall)
+  GS-03  repaired                    51.1s  in 3626 out 367  (126s wall)
+  GS-04  ok                          68.1s  in 3644 out 496  (68s wall)
+  GS-05  ok                          49.9s  in 3742 out 338  (50s wall)
+  GS-06  INVALID business_rule       99.7s  in 3859 out 727  (170s wall)
+  GS-07  ok                         106.5s  in 3779 out 772  (106s wall)
+  GS-08  ok                          61.5s  in 3804 out 422  (62s wall)
+  GS-09  INVALID business_rule       78.0s  in 3749 out 562  (151s wall)
+  GS-10  ok                          80.4s  in 3905 out 556  (80s wall)
+  GS-11  ok                          85.0s  in 3789 out 609  (85s wall)
+  GS-13  ok                         207.7s  in 3844 out 1477  (208s wall)
+  GS-14  ok                          74.3s  in 3644 out 518  (74s wall)
+  GS-15  INVALID business_rule      117.5s  in 3774 out 823  (172s wall)
+  GS-17  INVALID business_rule       93.5s  in 3769 out 658  (148s wall)
+  GS-18  ok                          72.8s  in 3733 out 516  (73s wall)
+  GS-19  ok                          96.5s  in 3742 out 696  (97s wall)
+  GS-20  ok                          51.8s  in 3507 out 383  (52s wall)
+  GS-22  ok                          64.1s  in 3755 out 448  (64s wall)
+  GS-23  ok                         100.0s  in 3779 out 720  (100s wall)
+  GS-24  ok                          92.9s  in 3735 out 668  (93s wall)
+  GS-25  ok                         120.7s  in 3904 out 852  (121s wall)
+[deepseek-r1-7b] plan_generator@1.0.0[deepseek-r1-7b]: 8 to run, 0 already done
+  GS-01  INVALID hallucinated_field   233.0s  in 5217 out 1137  (378s wall)
+  GS-02  INVALID hallucinated_field   227.2s  in 5294 out 1516  (424s wall)
+  GS-03  INVALID hallucinated_field   127.7s  in 5122 out 864  (225s wall)
+  GS-04  INVALID hallucinated_field   141.6s  in 5140 out 957  (265s wall)
+  GS-05  ok                         197.2s  in 5238 out 1326  (197s wall)
+  GS-06  INVALID hallucinated_field   204.9s  in 5367 out 1336  (424s wall)
+  GS-07  INVALID hallucinated_field   218.3s  in 5287 out 1431  (401s wall)
+  GS-08  INVALID hallucinated_field   186.6s  in 5312 out 1195  (331s wall)
+# Evaluation summary
+
+Generated by `python eval/evaluate.py`. Task metrics count an output that is still invalid after repair as wrong.
+
+| Prompt | Version | Model | Cases | Schema valid (1st pass / after repair) | Task metric | Score | Extra | p50 / p95 latency (s) | Avg tokens in / out | Est. cost (USD) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| request_extractor | 1.0.0 | deepseek-r1-7b | 25 | 4% / 32% | field accuracy | 0.278 | exact_record_rate 0.000 | 107.2 / 140.65 | 4004 / 942 | 0.0000 |
+| request_extractor | 1.0.0 | gpt-oss-20b | 25 | 92% / 100% | field accuracy | 0.987 | exact_record_rate 0.800 | 1.04 / 1.32 | 4111 / 388 | 0.0226 |
+| request_extractor | 1.0.0 | qwen3.8-27b | 25 | 100% / 100% | field accuracy | 0.991 | exact_record_rate 0.840 | 0.95 / 1.53 | 4128 / 328 | 0.1154 |
+| policy_validator | 1.0.0 | deepseek-r1-7b | 25 | 28% / 44% | violation F1 (micro) | 0.182 | verdict_accuracy 0.200 | 124.19 / 182.93 | 4179 / 1206 | 0.0000 |
+| policy_validator | 1.0.0 | gpt-oss-20b | 18 | 100% / 100% | violation F1 (micro) | 0.933 | verdict_accuracy 0.889 | 1.14 / 1.5 | 4160 / 373 | 0.0151 |
+| policy_validator | 1.0.0 | qwen3.8-27b | 25 | 100% / 100% | violation F1 (micro) | 0.980 | verdict_accuracy 0.960 | 0.85 / 1.31 | 4499 / 104 | 0.1004 |
+| approval_router | 1.0.0 | deepseek-r1-7b | 25 | 76% / 80% | route accuracy / macro-F1 | 0.800 | route_macro_f1 0.731 | 85.0 / 179.67 | 3755 / 646 | 0.0000 |
+| approval_router | 1.0.0 | qwen3.8-27b | 1 | 100% / 100% | route accuracy / macro-F1 | 1.000 | route_macro_f1 1.000 | 0.74 / 0.74 | 4108 / 53 | 0.0035 |
+| plan_generator | 1.0.0 | deepseek-r1-7b | 8 | 12% / 12% | plan accuracy / reply rubric | 0.125 | reply_rubric 0.125 | 201.03 / 230.98 | 5247 / 1220 | 0.0000 |

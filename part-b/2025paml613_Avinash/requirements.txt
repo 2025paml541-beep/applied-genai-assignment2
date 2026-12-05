@@ -1,0 +1,8 @@
+# Part B: versioned prompt registry with schema-validated evaluation (Python 3.12)
+pydantic>=2.7,<3          # input/output schemas and business-rule validators
+pyyaml>=6.0               # registry storage (registry/prompts/*.yaml, models/config.yaml)
+jinja2>=3.1               # prompt templates with typed variables
+openai>=1.40              # one OpenAI-compatible client for Groq, Ollama and other hosted open-weight endpoints
+python-dotenv>=1.0        # reads API keys from the git-ignored .env
+tokenizers>=0.19          # model tokenizers for token_count.py (Qwen, DeepSeek, gpt-oss)
+huggingface_hub>=0.24     # downloads tokenizer.json files

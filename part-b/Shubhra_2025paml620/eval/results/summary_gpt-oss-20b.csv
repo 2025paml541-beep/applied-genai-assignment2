@@ -1,0 +1,7 @@
+prompt,version,model,family,task_type,n,valid_first_pass,valid_after_repair,repaired,err_no_json,err_invalid_json,err_schema,err_business_rule,err_llm,extra_text,accuracy,macro_f1,exact_match,item_precision,item_recall,item_f1,latency_p50_s,latency_p95_s,tokens_in_mean,tokens_out_mean,cost_usd_per_1k_cases,net_acc,cover_acc,trend_acc,priority_acc,quantity_acc,source_acc,note_rubric,field_accuracy
+inventory_data_validator,1.0.0,gpt-oss-20b,gpt-oss,validation,25,1.0,1.0,0,0,0,0,0,0,0,0.96,0.959,0.96,0.917,1.0,0.957,2.29,2.68,1800,224,0.387,,,,,,,,
+inventory_health_classifier,1.0.0,gpt-oss-20b,gpt-oss,classification,25,0.92,1.0,2,0,0,0,2,0,0,1.0,1.0,1.0,,,,2.37,4.17,1881,235,0.405,1.0,1.0,1.0,,,,,
+inventory_health_classifier,1.1.0,gpt-oss-20b,gpt-oss,classification,25,1.0,1.0,0,0,0,0,0,0,0,1.0,1.0,1.0,,,,2.41,3.06,2594,205,0.515,1.0,1.0,1.0,,,,,
+planner_action_note,1.0.0,gpt-oss-20b,gpt-oss,generation,25,1.0,1.0,0,0,0,0,0,0,0,0.96,0.979,0.88,,,,2.37,3.33,2370,142,0.454,,,,0.88,0.96,1.0,0.96,
+planner_action_note,1.1.0,gpt-oss-20b,gpt-oss,generation,25,1.0,1.0,0,0,0,0,0,0,0,1.0,1.0,0.88,,,,1.03,1.52,3062,154,0.576,,,,0.88,1.0,1.0,0.97,
+report_query_extractor,1.0.0,gpt-oss-20b,gpt-oss,extraction,20,1.0,1.0,0,0,0,0,0,0,0,1.0,1.0,0.9,1.0,0.985,0.993,2.17,2.46,2140,126,0.409,,,,,,,,0.992

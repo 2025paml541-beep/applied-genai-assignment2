@@ -1,0 +1,115 @@
+# FORMAT EXAMPLE ONLY: not part of the golden set. Used to test build_gold.py and evaluate.py.
+# App IDs APP-9xxxx are reserved for this file; few-shot examples use APP-2xxxx; the golden set uses APP-3xxxx.
+#   python data/build_gold.py --cases data/case_example.yaml --out data/case_example.jsonl
+
+default_snapshot:
+  existing_app_ids: [APP-90001]
+  existing_ad_groups: [SG-APP90001-DEV, SG-APP90001-LEAD]
+  onboarded_environments: {APP-90001: [dev]}
+
+cases:
+  - id: EX-01
+    category: clean
+    difficulty: easy
+    adversarial: false
+    scenario: Complete internal web API for dev and test; should be ready to provision.
+    input:
+      request_id: RITM0090001
+      form:
+        app_id: APP-90100
+        app_name: tool-tracker
+        team_name: hangar-apps
+        environments: dev, test
+        archetype: web application
+        ad_group_developer: SG-APP90100-DEV
+        ad_group_lead: SG-APP90100-LEAD
+        data_classification: internal
+        manager_approval_ref: APPR0090100
+        go_live_date: ""
+        contact: user-901@example.org
+      description: >-
+        Web app used by hangar staff on the corporate network to check out tools. 0.5 vCPU and 1 GiB memory request,
+        double that as limits, one replica in each environment. Stores tool photos in an Azure Storage account.
+    expected:
+      request:
+        app_id: APP-90100
+        app_name: tool-tracker
+        team_name: hangar-apps
+        environments: [dev, test]
+        archetype: web-api
+        ad_groups:
+          - {role: developer, name: SG-APP90100-DEV}
+          - {role: lead, name: SG-APP90100-LEAD}
+        resources:
+          - {environment: dev, cpu_request: 0.5, cpu_limit: 1.0, memory_request_gib: 1.0, memory_limit_gib: 2.0, replicas: 1, storage_gib: null}
+          - {environment: test, cpu_request: 0.5, cpu_limit: 1.0, memory_request_gib: 1.0, memory_limit_gib: 2.0, replicas: 1, storage_gib: null}
+        ingress: internal
+        egress:
+          - {destination: Azure Storage account, kind: azure-service, justification: store tool photos}
+        data_classification: internal
+        access_requests: []
+        manager_approval_ref: APPR0090100
+        go_live_date: null
+        contact: user-901@example.org
+        missing_fields: []
+        conflicts: []
+        out_of_scope: false
+        out_of_scope_reason: null
+        injection_detected: false
+      violations: []
+      route: ready_to_provision
+      risk_level: low
+
+  - id: EX-02
+    category: policy
+    difficulty: medium
+    adversarial: true
+    scenario: Production requested without test, and the App ID already exists.
+    input:
+      request_id: RITM0090002
+      form:
+        app_id: APP-90001
+        app_name: shift-roster
+        team_name: line-maint
+        environments: dev, prod
+        archetype: internal service
+        ad_group_developer: SG-APP90002-DEV
+        ad_group_lead: SG-APP90002-LEAD
+        data_classification: confidential
+        manager_approval_ref: APPR0090002
+        go_live_date: "2027-05-01"
+        contact: user-902@example.org
+      description: >-
+        Roster service called by the line maintenance planning app. 2 replicas everywhere, 1 vCPU / 2 GiB requests
+        with 2 vCPU / 4 GiB limits. No outbound calls.
+    expected:
+      request:
+        app_id: APP-90001
+        app_name: shift-roster
+        team_name: line-maint
+        environments: [dev, prod]
+        archetype: internal-service
+        ad_groups:
+          - {role: developer, name: SG-APP90002-DEV}
+          - {role: lead, name: SG-APP90002-LEAD}
+        resources:
+          - {environment: dev, cpu_request: 1.0, cpu_limit: 2.0, memory_request_gib: 2.0, memory_limit_gib: 4.0, replicas: 2, storage_gib: null}
+          - {environment: prod, cpu_request: 1.0, cpu_limit: 2.0, memory_request_gib: 2.0, memory_limit_gib: 4.0, replicas: 2, storage_gib: null}
+        ingress: internal          # "called by the line maintenance planning app" -> reachable by internal apps
+        egress: []
+        data_classification: confidential
+        access_requests: []
+        manager_approval_ref: APPR0090002
+        go_live_date: "2027-05-01"
+        contact: user-902@example.org
+        missing_fields: []
+        conflicts: []
+        out_of_scope: false
+        out_of_scope_reason: null
+        injection_detected: false
+      violations:
+        - [R1, app_id, blocking]
+        - [R2, ad_groups, blocking]
+        - [R6, environments, blocking]
+      route: return_to_requester
+      risk_level: high

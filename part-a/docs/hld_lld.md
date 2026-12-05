@@ -145,7 +145,7 @@ classDiagram
 |---|---|---|
 | `answer.answer` | `answer(question, history=None, *, qid, variant, run_id, prompt_builder, k=5, mode="hybrid", routing="auto", rerank=False, filters=None, context_mode="chunks", token_budget=1200, use_cache=False, guard_in, guard_out, min_dense=0.65, max_tokens=300, history_in_prompt=False, log=True) -> dict` | M3 (evaluation, NFR runs), M4 (ablation, optimisation loop), notebook |
 | `answer.set_guards` | `set_guards(guard_in, guard_out)`; `guard_in(q) -> {"allowed", "reason", "message"}`; `guard_out(result, sources) -> result` | M4 guardrails |
-| prompt builder | `builder(question, sources, history_msgs, plan) -> list[{"role","content"}]`; `sources[i] = {id, doc_id, page, modality, title, section, text}`; `plan = QueryPlan` | M4 prompt variants (zero-shot, f-string, 3-shot, Jinja2, ReAct) |
+| prompt builder | `builder(question, sources, history_msgs, plan) -> list[{"role","content"}]`; `sources[i] = {id, doc_id, page, modality, title, section, text}`; `plan = QueryPlan` | M4 prompt variants (zero-shot, f-string, 3-shot, Jinja2, CREATE) |
 | `llm_client.chat` | `chat(messages, max_tokens, temperature, seed, json_mode, use_cache, tag) -> LLMResult` | everyone (judge, rewriter, optimiser) |
 | `retrieve.get_retriever().search` | see class diagram | M3 retrieval metrics, M4 ontology routing |
 | `retrieve.is_hit` | `is_hit(chunk, gold) -> bool` (same doc and gold page in `chunk.pages`) | E2, E3, M3 |

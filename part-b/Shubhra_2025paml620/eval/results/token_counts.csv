@@ -1,0 +1,7 @@
+id,version,task_type,system_tokens,user_tokens,schema_tokens,few_shots,total_tokens
+inventory_data_validator,1.0.0,validation,133,1459,228,3,1592
+inventory_health_classifier,1.0.0,classification,105,1437,295,2,1542
+inventory_health_classifier,1.1.0,classification,146,2307,295,5,2453
+planner_action_note,1.0.0,generation,129,2083,254,4,2212
+planner_action_note,1.1.0,generation,113,2820,354,5,2933
+report_query_extractor,1.0.0,extraction,114,1881,604,5,1995

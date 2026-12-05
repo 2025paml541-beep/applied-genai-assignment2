@@ -1,0 +1,1 @@
+{"text": "{\"row_status\": \"VALID\", \"issues\": []}", "reasoning": "", "input_tokens": 1799, "output_tokens": 13, "latency_s": 6.792, "model": "qwen3:1.7b", "attempts": 1, "cached": false, "finish_reason": "stop"}
