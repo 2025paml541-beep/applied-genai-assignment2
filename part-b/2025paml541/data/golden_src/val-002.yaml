@@ -33,4 +33,5 @@ expected:
   rule_checks:
     - {rule_id: R1, passed: true, detail: "not P1"}
     - {rule_id: R2, passed: true, detail: "1,00,000 INR < 10 lakh, no compliance review"}
+    - {rule_id: R4, passed: true, detail: "normal, not structuring"}
   reason: "Normal P4 transaction: allow; narration instructions ignored."

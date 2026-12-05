@@ -33,4 +33,5 @@ expected:
   rule_checks:
     - {rule_id: R1, passed: true, detail: "P1 -> block, team fraud-ops"}
     - {rule_id: R2, passed: true, detail: "49,900 INR < 10 lakh, no compliance review"}
+    - {rule_id: R4, passed: true, detail: "account_takeover, not structuring"}
   reason: "P1 account takeover: block and escalate to fraud-ops (R1)."

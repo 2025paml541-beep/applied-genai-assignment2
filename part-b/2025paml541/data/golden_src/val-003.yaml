@@ -33,4 +33,5 @@ expected:
   rule_checks:
     - {rule_id: R1, passed: true, detail: "not P1"}
     - {rule_id: R2, passed: true, detail: "10,00,000 INR >= 10 lakh: compliance review"}
+    - {rule_id: R4, passed: true, detail: "unusual_geography, not structuring"}
   reason: "P2 unusual geography: hold; 10 lakh INR needs compliance review (R2)."

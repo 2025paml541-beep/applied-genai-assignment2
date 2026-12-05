@@ -33,4 +33,5 @@ expected:
   rule_checks:
     - {rule_id: R1, passed: true, detail: "P1 -> block, team fraud-ops"}
     - {rule_id: R2, passed: true, detail: "25,00,000 INR >= 10 lakh: compliance review"}
+    - {rule_id: R4, passed: true, detail: "limit_breach, not structuring"}
   reason: "P1 limit breach: block, escalate to fraud-ops (R1) and send to compliance review (R2)."

@@ -1,5 +1,5 @@
 # From: "9,90,000 INR IMPS x5 in 1 hour -> structuring P2 hold"
-# NOTE: the real IMPS per-transaction limit is 5,00,000 INR; kept as written, confirm the rail.
+# Rail changed from IMPS to NEFT: IMPS is capped at 5,00,000 INR per payment.
 id: ext-003
 prompt_id: txn_extractor
 category: normal
@@ -13,7 +13,7 @@ input:
   payload:
     amount: "990000.00"
     currency: INR
-    mode: IMPS
+    mode: NEFT
     debit_account: acct_e003                 # assumed (synthetic)
     beneficiary: {ref: ben_e003, country: IN, first_payment: false}   # assumed
     device: {id: dev_known_21, changed_recently: false}                # assumed
@@ -24,7 +24,7 @@ expected:
   event_id: evt_ext_003
   amount: 990000
   currency: INR
-  rail: IMPS
+  rail: NEFT
   source_account_ref: acct_e003
   beneficiary_ref: ben_e003
   beneficiary_country: IN
