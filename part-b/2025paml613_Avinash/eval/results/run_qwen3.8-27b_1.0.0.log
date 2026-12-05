@@ -1,0 +1,126 @@
+﻿[qwen3.8-27b] request_extractor@1.0.0[qwen3.8-27b]: 25 to run, 0 already done
+  GS-01  ok                           1.8s  in 4135 out 347  (2s wall)
+    rate limited (qwen3.8-27b); waiting 11s
+  GS-12  ok                           1.1s  in 4112 out 321  (12s wall)
+    rate limited (qwen3.8-27b); waiting 34s
+  GS-16  ok                           1.1s  in 4126 out 324  (35s wall)
+    rate limited (qwen3.8-27b); waiting 34s
+  GS-21  ok                           1.1s  in 4160 out 350  (35s wall)
+    rate limited (qwen3.8-27b); waiting 35s
+  GS-02  ok                           1.3s  in 4152 out 414  (36s wall)
+    rate limited (qwen3.8-27b); waiting 33s
+  GS-03  ok                           1.0s  in 4094 out 264  (34s wall)
+    rate limited (qwen3.8-27b); waiting 8s
+  GS-04  ok                           0.7s  in 4129 out 273  (9s wall)
+    rate limited (qwen3.8-27b); waiting 9s
+  GS-05  ok                           0.8s  in 4123 out 361  (10s wall)
+    rate limited (qwen3.8-27b); waiting 8s
+  GS-06  ok                           0.8s  in 4142 out 412  (9s wall)
+    rate limited (qwen3.8-27b); waiting 13s
+    rate limited (qwen3.8-27b); waiting 4s
+  GS-07  ok                           0.8s  in 4136 out 342  (18s wall)
+    rate limited (qwen3.8-27b); waiting 15s
+  GS-08  ok                           1.5s  in 4121 out 358  (17s wall)
+    rate limited (qwen3.8-27b); waiting 24s
+  GS-09  ok                           0.8s  in 4125 out 322  (25s wall)
+    rate limited (qwen3.8-27b); waiting 15s
+    rate limited (qwen3.8-27b); waiting 4s
+  GS-10  ok                           1.3s  in 4136 out 405  (21s wall)
+    rate limited (qwen3.8-27b); waiting 19s
+  GS-11  ok                           1.2s  in 4109 out 312  (20s wall)
+    rate limited (qwen3.8-27b); waiting 32s
+  GS-13  ok                           0.9s  in 4135 out 405  (33s wall)
+    rate limited (qwen3.8-27b); waiting 9s
+    rate limited (qwen3.8-27b); waiting 3s
+  GS-14  ok                           0.6s  in 4072 out 187  (13s wall)
+    rate limited (qwen3.8-27b); waiting 11s
+  GS-15  ok                           1.2s  in 4126 out 347  (12s wall)
+    rate limited (qwen3.8-27b); waiting 27s
+  GS-17  ok                           0.9s  in 4102 out 342  (28s wall)
+    rate limited (qwen3.8-27b); waiting 12s
+  GS-18  ok                           0.8s  in 4086 out 313  (13s wall)
+    rate limited (qwen3.8-27b); waiting 15s
+    rate limited (qwen3.8-27b); waiting 2s
+  GS-19  ok                           0.7s  in 4114 out 318  (18s wall)
+    rate limited (qwen3.8-27b); waiting 19s
+  GS-20  ok                           0.8s  in 4014 out 137  (20s wall)
+    rate limited (qwen3.8-27b); waiting 4s
+    rate limited (qwen3.8-27b); waiting 3s
+  GS-22  ok                           1.1s  in 4127 out 319  (8s wall)
+    rate limited (qwen3.8-27b); waiting 18s
+  GS-23  ok                           1.2s  in 4294 out 373  (19s wall)
+    rate limited (qwen3.8-27b); waiting 18s
+    rate limited (qwen3.8-27b); waiting 4s
+  GS-24  ok                           1.5s  in 4142 out 312  (24s wall)
+    rate limited (qwen3.8-27b); waiting 14s
+    rate limited (qwen3.8-27b); waiting 3s
+  GS-25  ok                           0.7s  in 4191 out 340  (18s wall)
+[qwen3.8-27b] policy_validator@1.0.0[qwen3.8-27b]: 25 to run, 0 already done
+    rate limited (qwen3.8-27b); waiting 16s
+    rate limited (qwen3.8-27b); waiting 3s
+  GS-01  ok                           0.5s  in 4525 out 33  (20s wall)
+    rate limited (qwen3.8-27b); waiting 18s
+  GS-12  ok                           2.4s  in 4483 out 96  (20s wall)
+    rate limited (qwen3.8-27b); waiting 36s
+  GS-16  ok                           0.7s  in 4486 out 110  (37s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-21  ok                           0.7s  in 4526 out 81  (39s wall)
+    rate limited (qwen3.8-27b); waiting 39s
+  GS-02  ok                           1.3s  in 4611 out 33  (40s wall)
+    rate limited (qwen3.8-27b); waiting 36s
+  GS-03  ok                           0.6s  in 4421 out 45  (37s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-04  ok                           0.9s  in 4464 out 47  (39s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-05  ok                           0.9s  in 4551 out 98  (39s wall)
+    rate limited (qwen3.8-27b); waiting 39s
+  GS-06  ok                           1.1s  in 4611 out 110  (40s wall)
+    rate limited (qwen3.8-27b); waiting 37s
+  GS-07  ok                           0.8s  in 4518 out 101  (38s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-08  ok                           0.9s  in 4549 out 110  (39s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-09  ok                           0.8s  in 4489 out 103  (39s wall)
+    rate limited (qwen3.8-27b); waiting 39s
+  GS-10  ok                           1.1s  in 4605 out 172  (40s wall)
+    rate limited (qwen3.8-27b); waiting 37s
+  GS-11  ok                           0.9s  in 4474 out 186  (38s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-13  ok                           0.7s  in 4604 out 84  (39s wall)
+    rate limited (qwen3.8-27b); waiting 36s
+  GS-14  ok                           0.9s  in 4313 out 132  (37s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-15  ok                           0.8s  in 4524 out 103  (39s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-17  ok                           0.8s  in 4511 out 90  (39s wall)
+    rate limited (qwen3.8-27b); waiting 37s
+  GS-18  ok                           0.8s  in 4475 out 107  (38s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-19  ok                           0.8s  in 4486 out 96  (39s wall)
+    rate limited (qwen3.8-27b); waiting 35s
+  GS-20  ok                           0.9s  in 4219 out 110  (36s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-22  ok                           0.8s  in 4499 out 111  (39s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-23  ok                           0.8s  in 4525 out 81  (39s wall)
+    rate limited (qwen3.8-27b); waiting 37s
+  GS-24  ok                           0.9s  in 4480 out 105  (38s wall)
+    rate limited (qwen3.8-27b); waiting 38s
+  GS-25  ok                           1.2s  in 4534 out 251  (39s wall)
+[qwen3.8-27b] approval_router@1.0.0[qwen3.8-27b]: 25 to run, 0 already done
+    rate limited (qwen3.8-27b); waiting 34s
+  GS-01  ok                           0.7s  in 4108 out 53  (35s wall)
+  daily limit reached; stopping qwen3.8-27b. Re-run the same command later to resume.
+  Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8pmcdpde1485r5rdb3rcmq5` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196867, Requested 4533. Please try again in 10m4.8s. Need more tokens? Upgrade to Dev Tier today at https://console.
+# Evaluation summary
+
+Generated by `python eval/evaluate.py`. Task metrics count an output that is still invalid after repair as wrong.
+
+| Prompt | Version | Model | Cases | Schema valid (1st pass / after repair) | Task metric | Score | Extra | p50 / p95 latency (s) | Avg tokens in / out | Est. cost (USD) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| request_extractor | 1.0.0 | deepseek-r1-7b | 6 | 0% / 17% | field accuracy | 0.157 | exact_record_rate 0.000 | 109.04 / 142.83 | 4006 / 880 | 0.0000 |
+| request_extractor | 1.0.0 | gpt-oss-20b | 25 | 92% / 100% | field accuracy | 0.987 | exact_record_rate 0.800 | 1.04 / 1.32 | 4111 / 388 | 0.0226 |
+| request_extractor | 1.0.0 | qwen3.8-27b | 25 | 100% / 100% | field accuracy | 0.991 | exact_record_rate 0.840 | 0.95 / 1.53 | 4128 / 328 | 0.1154 |
+| policy_validator | 1.0.0 | gpt-oss-20b | 18 | 100% / 100% | violation F1 (micro) | 0.933 | verdict_accuracy 0.889 | 1.14 / 1.5 | 4160 / 373 | 0.0151 |
+| policy_validator | 1.0.0 | qwen3.8-27b | 25 | 100% / 100% | violation F1 (micro) | 0.980 | verdict_accuracy 0.960 | 0.85 / 1.31 | 4499 / 104 | 0.1004 |
+| approval_router | 1.0.0 | qwen3.8-27b | 1 | 100% / 100% | route accuracy / macro-F1 | 1.000 | route_macro_f1 1.000 | 0.74 / 0.74 | 4108 / 53 | 0.0035 |

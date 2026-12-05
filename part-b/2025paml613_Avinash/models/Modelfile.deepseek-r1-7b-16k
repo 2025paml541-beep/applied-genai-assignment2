@@ -1,0 +1,6 @@
+# DeepSeek-R1-Distill-Qwen-7B with a 16K context window.
+# Ollama's OpenAI-compatible endpoint ignores a per-request num_ctx and runs with 4096 tokens, which is smaller than
+# the registry prompts (~3.2-4.7K tokens) plus R1's reasoning. Build once with:
+#   ollama create deepseek-r1-7b-16k -f models/Modelfile.deepseek-r1-7b-16k
+FROM deepseek-r1:7b
+PARAMETER num_ctx 16384

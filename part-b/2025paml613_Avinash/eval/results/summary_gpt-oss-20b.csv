@@ -1,0 +1,6 @@
+model,family,prompt_id,version,cases,valid_first_pass,valid_after_repair,latency_p50_s,latency_p95_s,avg_input_tokens,avg_output_tokens,cost_usd_total,task_metric,route_accuracy,route_macro_f1,risk_accuracy,approvers_accuracy,task_score,plan_accuracy,reply_rubric,violation_precision,violation_recall,violation_f1,verdict_accuracy,rule_violation_errors,field_accuracy,exact_record_rate
+gpt-oss-20b,gpt-oss,approval_router,1.0.0,25,1.0,1.0,0.42,0.53,3791.0,84.9,0.01688,route accuracy / macro-F1,0.88,0.917,0.6,0.88,0.88,,,,,,,,,
+gpt-oss-20b,gpt-oss,plan_generator,1.0.0,8,1.0,1.0,0.96,1.21,5194.6,518.6,0.00856,plan accuracy / reply rubric,,,,,1.0,1.0,1.0,,,,,,,
+gpt-oss-20b,gpt-oss,policy_validator,1.0.0,25,1.0,1.0,1.04,1.43,4147.2,371.4,0.02097,violation F1 (micro),,,,,0.939,,,0.958,0.92,0.939,0.92,3,,
+gpt-oss-20b,gpt-oss,request_extractor,1.0.0,25,0.92,1.0,1.04,1.32,4111.1,388.3,0.02261,field accuracy,,,,,0.987,,,,,,,,0.987,0.8
+gpt-oss-20b,gpt-oss,request_extractor,1.1.0,25,0.92,0.96,0.78,0.95,4418.1,395.8,0.02409,field accuracy,,,,,0.94,,,,,,,,0.94,0.64

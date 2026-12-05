@@ -1,0 +1,6 @@
+model,family,prompt_id,version,cases,valid_first_pass,valid_after_repair,latency_p50_s,latency_p95_s,avg_input_tokens,avg_output_tokens,cost_usd_total,task_metric,route_accuracy,route_macro_f1,risk_accuracy,approvers_accuracy,task_score,plan_accuracy,reply_rubric,violation_precision,violation_recall,violation_f1,verdict_accuracy,rule_violation_errors,field_accuracy,exact_record_rate
+qwen3.8-27b,qwen,approval_router,1.0.0,25,1.0,1.0,0.52,0.73,4146.6,63.9,0.08932,route accuracy / macro-F1,1.0,1.0,1.0,1.0,1.0,,,,,,,,,
+qwen3.8-27b,qwen,plan_generator,1.0.0,8,1.0,1.0,1.74,2.25,5559.9,641.2,0.0561,plan accuracy / reply rubric,,,,,1.0,1.0,1.0,,,,,,,
+qwen3.8-27b,qwen,policy_validator,1.0.0,25,1.0,1.0,0.85,1.31,4499.3,103.8,0.10036,violation F1 (micro),,,,,0.98,,,0.962,1.0,0.98,0.96,1,,
+qwen3.8-27b,qwen,request_extractor,1.0.0,25,1.0,1.0,0.95,1.53,4128.1,327.9,0.11536,field accuracy,,,,,0.991,,,,,,,,0.991,0.84
+qwen3.8-27b,qwen,request_extractor,1.1.0,25,0.96,1.0,1.1,1.31,4443.1,329.8,0.12718,field accuracy,,,,,0.996,,,,,,,,0.996,0.92
