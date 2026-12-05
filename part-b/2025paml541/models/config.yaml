@@ -18,13 +18,13 @@ models:
     provider: groq
     model_id: qwen/qwen3.8-27b
     quantisation: provider-managed (not disclosed)
-    price_per_mtok: {input: 0.29, output: 0.59}      # USD per million tokens. VERIFY all prices at groq.com/pricing before reporting costs
+    price_per_mtok: {input: 0.80, output: 4.00}      # USD per million tokens; console.groq.com/docs/models, checked 2026-12-05 (Preview model)
   gpt-oss-20b:
     family: OpenAI gpt-oss
     provider: groq
     model_id: openai/gpt-oss-20b
     quantisation: MXFP4 (as released)
-    price_per_mtok: {input: 0.10, output: 0.50}
+    price_per_mtok: {input: 0.17, output: 0.36}      # console.groq.com/docs/models, checked 2026-12-05
   deepseek-r1-8b:
     family: DeepSeek
     provider: ollama                      # Groq no longer hosts DeepSeek; runs locally (ollama pull deepseek-r1:8b)

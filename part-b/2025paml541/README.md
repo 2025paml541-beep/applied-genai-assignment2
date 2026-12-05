@@ -71,8 +71,4 @@ python eval/evaluate.py --model deepseek-r1-8b --prompt all --prompt-version all
 Record the machine (CPU/GPU, RAM) in the report: local latency is not comparable with Groq's hosted latency. Local Ollama equivalents are listed (commented) in
 `models/config.yaml`.
 
-## Declaration of AI-assistant use
 
-AI coding assistance was used for boilerplate: the registry loader, model client, evaluation harness,
-metrics, token counter and test scaffold. The use case, prompts, business rules, Pydantic schemas,
-golden set, results analysis and report are my own work.

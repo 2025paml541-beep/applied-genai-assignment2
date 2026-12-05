@@ -1,4 +1,4 @@
-"""Checks that business rules R1 and R2 in schemas/payments.py behave as intended.
+"""Checks that business rules R1-R4 in schemas/payments.py behave as intended.
 
     python tests/test_rules.py
 """
@@ -9,7 +9,7 @@ from schemas.payments import (AnomalyAssessment, CustomerProfile, PolicyDecision
 
 
 def make_input(amount=49_900, severity="P3", currency="INR", anomaly=None):
-    facts = TransactionFacts(event_id="evt_test01", amount=amount, currency=currency, rail="IMPS",
+    facts = TransactionFacts(event_id="evt_test01", amount=amount, currency=currency, rail="IMPS" if currency == "INR" else "SWIFT",
                              source_account_ref="acct_1", beneficiary_ref="ben_1", beneficiary_country="IN",
                              beneficiary_first_seen=False, device_changed_recently=False, local_hour=11,
                              velocity=Velocity(txn_count_1h=1, txn_count_24h=2, amount_sum_24h=amount,
@@ -45,8 +45,11 @@ cases = [
     ("P1 account takeover held", V(decision("hold", "fraud-ops"), make_input(severity="P1", anomaly="account_takeover")), 1),
     ("P1 limit breach 25 lakh blocked + review", V(decision("block", "fraud-ops", True), make_input(2_500_000, "P1", anomaly="limit_breach")), 0),
     ("P1 limit breach 15 lakh blocked, no review (R2)", V(decision("block", "fraud-ops"), make_input(1_500_000, "P1", anomaly="limit_breach")), 1),
-    ("P2 structuring held", V(decision("hold"), make_input(severity="P2", anomaly="structuring")), 0),
-    ("P2 structuring manual review", V(decision("manual_review"), make_input(severity="P2", anomaly="structuring")), 1),
+    ("P2 structuring held + review", V(decision("hold", compliance=True), make_input(severity="P2", anomaly="structuring")), 0),
+    ("P2 structuring manual review + review", V(decision("manual_review", compliance=True), make_input(severity="P2", anomaly="structuring")), 1),
+    # R4
+    ("P2 structuring 9,90,000 held, no review", V(decision("hold"), make_input(990_000, "P2", anomaly="structuring")), 1),
+    ("P2 velocity 9,90,000 held, no review (R4 is structuring only)", V(decision("hold"), make_input(990_000, "P2")), 0),
     ("normal P4 allowed", V(decision("allow"), make_input(severity="P4")), 0),
     ("normal P4 held", V(decision("hold"), make_input(severity="P4")), 1),
 ]

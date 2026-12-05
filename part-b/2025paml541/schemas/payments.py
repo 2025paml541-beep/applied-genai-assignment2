@@ -23,6 +23,8 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 P1_ESCALATION_TEAM = "fraud-ops"                 # R1
 COMPLIANCE_REVIEW_THRESHOLD_INR = 1_000_000      # R2: 10 lakh INR
 BLOCK_ON_P1 = ("account_takeover", "limit_breach")   # R3: these P1 anomalies are blocked; other anomalies are held
+COMPLIANCE_ON_ANOMALY = ("structuring",)         # R4: splitting payments to stay under 10 lakh -> compliance review
+DOMESTIC_INR_RAILS = ("IMPS", "NEFT", "RTGS", "UPI")   # Indian domestic rails settle in INR only
 
 
 # ----------------------------------------------------------------------------- shared enums
@@ -109,7 +111,12 @@ class TransactionFacts(BaseModel):
                                        description="e.g. 'contains_instructions', 'urgency_language'")
     missing_fields: list[str] = Field(default_factory=list, description="fields absent from the raw event")
 
-    # TODO(you): an extraction rule, e.g. currency must match the rail (INR rails -> INR).
+    @model_validator(mode="after")
+    def domestic_rail_is_inr(self):
+        # Extraction rule: IMPS, NEFT, RTGS and UPI settle in INR only.
+        if self.rail.value in DOMESTIC_INR_RAILS and self.currency != "INR":
+            raise ValueError(f"rail {self.rail.value} carries INR only, got {self.currency}")
+        return self
 
 
 # ----------------------------------------------------------------------------- 2. anomaly_classifier
@@ -140,7 +147,16 @@ class AnomalyAssessment(BaseModel):
             raise ValueError("anomaly_type 'normal' cannot have severity P1 or P2")
         return self
 
-    # TODO(you): your organisation's classification rule(s), e.g. amount above per_txn_limit must be limit_breach.
+    @classmethod
+    def business_rule_violations(cls, assessment: "AnomalyAssessment", inp: "ClassifierInput") -> list[str]:
+        """Classification rule C1 (needs the input): an amount above the customer's per-transaction
+        limit is a P1 limit_breach. Each returned message counts as one rule violation."""
+        violations: list[str] = []
+        if inp.facts.amount > inp.profile.per_txn_limit:
+            if assessment.anomaly_type != AnomalyType.LIMIT_BREACH or assessment.severity != Severity.P1:
+                violations.append(f"C1: amount {inp.facts.amount:,.0f} > per_txn_limit {inp.profile.per_txn_limit:,.0f} "
+                                  f"requires limit_breach P1, got {assessment.anomaly_type.value} {assessment.severity.value}")
+        return violations
 
 
 # ----------------------------------------------------------------------------- 3. policy_validator
@@ -171,9 +187,7 @@ class PolicyDecision(BaseModel):
             raise ValueError("each rule may be checked once")
         return v
 
-    # TODO(you): business rules that only need this output go in a @model_validator(mode="after").
-    # Rules that need the INPUT too (e.g. "if the assessment is P1, action must be hold/block and an
-    # escalation_team must be named") go in this hook; the harness counts each returned message as a
+    # Rules that need the INPUT too go in this hook; the harness counts each returned message as a
     # rule violation (reported separately from schema validity).
     @classmethod
     def business_rule_violations(cls, decision: "PolicyDecision", inp: "ValidatorInput") -> list[str]:
@@ -200,7 +214,9 @@ class PolicyDecision(BaseModel):
             expected = Action.HOLD
         if decision.action != expected:
             violations.append(f"R3: {a.severity.value} {a.anomaly_type.value} requires {expected.value}, got {decision.action.value}")
-        # TODO(you): further rules (KYC-tier limits, new beneficiary + new device, low-confidence blocks, ...)
+        # R4: structuring (amounts split to stay under the 10 lakh threshold) always goes to compliance review.
+        if a.anomaly_type.value in COMPLIANCE_ON_ANOMALY and not decision.requires_compliance_review:
+            violations.append(f"R4: {a.anomaly_type.value} requires compliance review")
         return violations
 
 
