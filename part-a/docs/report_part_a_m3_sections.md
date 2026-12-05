@@ -30,7 +30,7 @@ Test table Recall@5 improved from 3/10 to 8/10 with multimodal retrieval. The fi
 
 The evaluator calls M2's shared LLM client with a frozen prompt and validates the judge's JSON response. Correctness compares the candidate with the golden answer, allowing semantically equivalent phrasing. Faithfulness checks the material claims against the exact excerpts behind the citations. A correct uncited answer fails faithfulness. An incomplete answer can pass faithfulness if everything it says is supported. A refusal on these answerable questions fails both. Judge errors are tracked independently and excluded from score denominators.
 
-The evaluation compares the default chunk-based path and the whole-page baseline. The 12 [calibration cases](../data/judge_calibration.jsonl) are manually labelled examples drawn from the golden references. The final answer run has 92 baseline replies, with resolved citations in 46/46 chunk replies and 43/46 whole-page replies. Correctness, faithfulness and calibration agreement are pending grading with the Groq judge used for M4. The manual audit in the archived run labels specific replies from that run.
+The evaluation compares the default chunk-based path and the whole-page baseline. The 12 [calibration cases](../data/judge_calibration.jsonl) are manually labelled examples drawn from the golden references. The final answer run has 92 baseline replies, with resolved citations in 46/46 chunk replies and 43/46 whole-page replies. Correctness, faithfulness and calibration agreement are pending grading with the Groq judge used for M4.
 
 ## E6 · Latency, consistency and tokens
 
@@ -67,7 +67,7 @@ The default E6 run uses the baseline prompt. The M4 report documents the separat
 
 ## Reproduction
 
-The final M3 answer artifacts are in [results/m3-qwen3-1.7b](../results/m3-qwen3-1.7b/). Ollama served `qwen3:1.7b` at temperature 0 and seed 42. The folder contains the [answers](../results/m3-qwen3-1.7b/answers.jsonl), [query log](../results/m3-qwen3-1.7b/queries.csv) and [benchmark summary](../results/m3-qwen3-1.7b/benchmark_summary.json). The answer-independent [retrieval results](../results/m3/retrieval.jsonl) remain in `results/m3/`, alongside the archived `qwen3:4b` answers and their judge outputs.
+The final M3 answer artifacts are in [results/m3-qwen3-1.7b](../results/m3-qwen3-1.7b/). Ollama served `qwen3:1.7b` at temperature 0 and seed 42. The folder contains the [answers](../results/m3-qwen3-1.7b/answers.jsonl), [query log](../results/m3-qwen3-1.7b/queries.csv) and [benchmark summary](../results/m3-qwen3-1.7b/benchmark_summary.json). The answer-independent [retrieval results](../results/m3/retrieval.jsonl) are in `results/m3/`.
 
 From `part-a/`, install the project requirements, configure Ollama, and set `GROQ_API_KEY` in the ignored `.env` file for the judge. Use a fresh directory for a full reproduction. To grade the recorded answers, set the reasoning effort as shown, then run the judge and summary commands with `results/m3-qwen3-1.7b` as the output directory.
 

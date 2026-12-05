@@ -261,8 +261,7 @@ LLM_API_KEY=<your key>
 
 Other settings: `LLM_CACHE=1` reuses cached responses for identical requests; `LLM_TIMEOUT` (seconds, default 180).
 
-> Why `qwen3:1.7b`: `qwen3:4b` on Ollama is the thinking-only build; it ignored `think: false`, wrote its reasoning
-> into the answer and ran at ~8 tokens/s on CPU (~100 s per answer). `qwen3:1.7b` answers in 2–26 s on an 18-core CPU.
+> On an 18-core CPU, `qwen3:1.7b` answers in 2–26 s.
 
 ### Run M2's parts
 
