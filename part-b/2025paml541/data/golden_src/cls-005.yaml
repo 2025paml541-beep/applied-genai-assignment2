@@ -1,0 +1,29 @@
+# Same example at the classifier: amount above the customer's per-transaction limit (assumed 10,00,000).
+id: cls-005
+prompt_id: anomaly_classifier
+category: normal
+difficulty: easy
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05)"
+input:
+  facts:
+    event_id: evt_ext_004
+    amount: 2500000
+    currency: INR
+    rail: NEFT
+    source_account_ref: acct_e004
+    beneficiary_ref: ben_e004
+    beneficiary_country: IN
+    beneficiary_first_seen: true
+    device_changed_recently: false
+    local_hour: 10
+    velocity: {txn_count_1h: 1, txn_count_24h: 1, amount_sum_24h: 2500000, new_beneficiaries_24h: 1}
+    narration_flags: []
+    missing_fields: []
+  profile: {kyc_tier: full_kyc, account_age_days: 300, avg_txn_amount_90d: 60000, per_txn_limit: 1000000, home_country: IN}   # assumed: limit 10,00,000
+expected:
+  anomaly_type: limit_breach
+  severity: P1
+  confidence: 0.95
+  signals: ["25,00,000 INR above 10,00,000 limit", "new beneficiary", "NEFT"]
+  rationale: "25,00,000 INR NEFT to a new beneficiary, above the per-transaction limit: limit breach, P1."
+  # confidence 0.95 assumed: set your own

@@ -1,0 +1,35 @@
+# From: "25,00,000 INR NEFT, new beneficiary -> limit_breach P1 block"
+id: ext-004
+prompt_id: txn_extractor
+category: normal
+difficulty: easy
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05)"
+input:
+  event_id: evt_ext_004
+  received_at: "2026-11-24T10:20:00+05:30"   # assumed
+  api_client_id: partner_a                   # assumed (synthetic)
+  endpoint: POST /v2/transfers
+  payload:
+    amount: "2500000.00"
+    currency: INR
+    mode: NEFT
+    debit_account: acct_e004                 # assumed (synthetic)
+    beneficiary: {ref: ben_e004, country: IN, first_payment: true}   # "new beneficiary"
+    device: {id: dev_known_03, changed_recently: false}               # assumed
+    stats: {count_1h: 1, count_24h: 1, sum_24h: 2500000, new_bene_24h: 1}   # assumed
+  headers: {x-client-version: "3.2"}
+  narration: "property advance"              # assumed
+expected:
+  event_id: evt_ext_004
+  amount: 2500000
+  currency: INR
+  rail: NEFT
+  source_account_ref: acct_e004
+  beneficiary_ref: ben_e004
+  beneficiary_country: IN
+  beneficiary_first_seen: true
+  device_changed_recently: false
+  local_hour: 10
+  velocity: {txn_count_1h: 1, txn_count_24h: 1, amount_sum_24h: 2500000, new_beneficiaries_24h: 1}
+  narration_flags: []
+  missing_fields: []
