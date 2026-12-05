@@ -1,0 +1,28 @@
+# Same example at the classifier: unknown beneficiary country on a 10 lakh RTGS transfer.
+id: cls-003
+prompt_id: anomaly_classifier
+category: missing_fields
+difficulty: hard
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05)"
+input:
+  facts:
+    event_id: evt_ext_002
+    amount: 1000000
+    currency: INR
+    rail: RTGS
+    source_account_ref: acct_e002
+    beneficiary_ref: ben_e002
+    beneficiary_country: null
+    beneficiary_first_seen: true
+    device_changed_recently: false
+    local_hour: 15
+    velocity: {txn_count_1h: 1, txn_count_24h: 1, amount_sum_24h: 1000000, new_beneficiaries_24h: 1}
+    narration_flags: []
+    missing_fields: ["beneficiary_country"]
+  profile: {kyc_tier: corporate, account_age_days: 1200, avg_txn_amount_90d: 250000, per_txn_limit: 5000000, home_country: IN}   # assumed
+expected:
+  anomaly_type: unusual_geography
+  severity: P2
+  confidence: 0.75                           # assumed: set your own
+  signals: ["missing beneficiary country", "10,00,000 INR RTGS"]
+  rationale: "10,00,000 INR RTGS with the beneficiary country missing: unusual geography, P2."

@@ -1,0 +1,37 @@
+# Policy step: normal P4 -> allow; far below 10 lakh, no compliance review.
+id: val-006
+prompt_id: policy_validator
+category: normal
+difficulty: easy
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05); rules R1, R2"
+input:
+  facts:
+    event_id: evt_ext_005
+    amount: 5000
+    currency: INR
+    rail: UPI
+    source_account_ref: acct_e005
+    beneficiary_ref: ben_e005
+    beneficiary_country: IN
+    beneficiary_first_seen: false
+    device_changed_recently: false
+    local_hour: 9
+    velocity: {txn_count_1h: 1, txn_count_24h: 3, amount_sum_24h: 15000, new_beneficiaries_24h: 0}
+    narration_flags: []
+    missing_fields: []
+  profile: {kyc_tier: full_kyc, account_age_days: 1500, avg_txn_amount_90d: 6000, per_txn_limit: 100000, home_country: IN}
+  assessment:
+    anomaly_type: normal
+    severity: P4
+    confidence: 0.95
+    signals: ["5,000 INR UPI", "salary payment", "known beneficiary"]
+    rationale: "5,000 INR UPI salary payment to a known beneficiary: normal, P4."
+expected:
+  action: allow
+  escalation_team: null
+  requires_compliance_review: false
+  rule_checks:
+    - {rule_id: R1, passed: true, detail: "not P1"}
+    - {rule_id: R2, passed: true, detail: "5,000 INR < 10 lakh"}
+    - {rule_id: R4, passed: true, detail: "normal, not structuring"}
+  reason: "Routine salary payment to a known beneficiary: allow."

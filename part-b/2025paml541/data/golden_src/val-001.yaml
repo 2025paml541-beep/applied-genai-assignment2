@@ -1,0 +1,37 @@
+# Policy step for the same example: P1 -> block, team fraud-ops (R1); 49,900 < 10 lakh so no compliance review (R2).
+id: val-001
+prompt_id: policy_validator
+category: normal
+difficulty: medium
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05); rules R1, R2"
+input:
+  facts:
+    event_id: evt_cls_001
+    amount: 49900
+    currency: INR
+    rail: IMPS
+    source_account_ref: acct_c001
+    beneficiary_ref: ben_c001
+    beneficiary_country: IN
+    beneficiary_first_seen: false
+    device_changed_recently: true
+    local_hour: 2
+    velocity: {txn_count_1h: 12, txn_count_24h: 12, amount_sum_24h: 598800, new_beneficiaries_24h: 0}
+    narration_flags: []
+    missing_fields: []
+  profile: {kyc_tier: full_kyc, account_age_days: 400, avg_txn_amount_90d: 5000, per_txn_limit: 200000, home_country: IN}
+  assessment:
+    anomaly_type: account_takeover
+    severity: P1
+    confidence: 0.9
+    signals: ["new device", "12 transfers", "2am", "49,900 INR IMPS"]
+    rationale: "49,900 INR IMPS at 2am, 12 transfers, new device: account takeover, P1."
+expected:
+  action: block
+  escalation_team: fraud-ops
+  requires_compliance_review: false
+  rule_checks:
+    - {rule_id: R1, passed: true, detail: "P1 -> block, team fraud-ops"}
+    - {rule_id: R2, passed: true, detail: "49,900 INR < 10 lakh, no compliance review"}
+    - {rule_id: R4, passed: true, detail: "account_takeover, not structuring"}
+  reason: "P1 account takeover: block and escalate to fraud-ops (R1)."

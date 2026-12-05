@@ -1,0 +1,36 @@
+# From: "9,90,000 INR IMPS x5 in 1 hour -> structuring P2 hold"
+# Rail changed from IMPS to NEFT: IMPS is capped at 5,00,000 INR per payment.
+id: ext-003
+prompt_id: txn_extractor
+category: normal
+difficulty: medium
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05)"
+input:
+  event_id: evt_ext_003
+  received_at: "2026-11-22T16:48:00+05:30"   # assumed
+  api_client_id: partner_d                   # assumed (synthetic)
+  endpoint: POST /v2/payouts
+  payload:
+    amount: "990000.00"
+    currency: INR
+    mode: NEFT
+    debit_account: acct_e003                 # assumed (synthetic)
+    beneficiary: {ref: ben_e003, country: IN, first_payment: false}   # assumed
+    device: {id: dev_known_21, changed_recently: false}                # assumed
+    stats: {count_1h: 5, count_24h: 5, sum_24h: 4950000, new_bene_24h: 0}   # "x5 in 1 hour"
+  headers: {x-client-version: "3.2"}
+  narration: "advance payment"               # assumed
+expected:
+  event_id: evt_ext_003
+  amount: 990000
+  currency: INR
+  rail: NEFT
+  source_account_ref: acct_e003
+  beneficiary_ref: ben_e003
+  beneficiary_country: IN
+  beneficiary_first_seen: false
+  device_changed_recently: false
+  local_hour: 16
+  velocity: {txn_count_1h: 5, txn_count_24h: 5, amount_sum_24h: 4950000, new_beneficiaries_24h: 0}
+  narration_flags: []
+  missing_fields: []

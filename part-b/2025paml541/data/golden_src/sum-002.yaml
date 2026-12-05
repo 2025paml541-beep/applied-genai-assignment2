@@ -1,0 +1,43 @@
+# Case note for the limit-breach example (cls-005 / val-005).
+# From: "Limit breach: blocked, fraud-ops and compliance review, contact customer"
+id: sum-002
+prompt_id: case_summarizer
+category: normal
+difficulty: medium
+source: "Karthikeyan's analyst note (rough notes, 2026-12-05)"
+input:
+  facts:
+    event_id: evt_ext_004
+    amount: 2500000
+    currency: INR
+    rail: NEFT
+    source_account_ref: acct_e004
+    beneficiary_ref: ben_e004
+    beneficiary_country: IN
+    beneficiary_first_seen: true
+    device_changed_recently: false
+    local_hour: 10
+    velocity: {txn_count_1h: 1, txn_count_24h: 1, amount_sum_24h: 2500000, new_beneficiaries_24h: 1}
+    narration_flags: []
+    missing_fields: []
+  assessment:
+    anomaly_type: limit_breach
+    severity: P1
+    confidence: 0.95
+    signals: ["25,00,000 INR above 10,00,000 limit", "new beneficiary", "NEFT"]
+    rationale: "25,00,000 INR NEFT to a new beneficiary, above the per-transaction limit: limit breach, P1."
+  decision:
+    action: block
+    escalation_team: fraud-ops
+    requires_compliance_review: true
+    rule_checks:
+      - {rule_id: R1, passed: true, detail: "P1 -> block, team fraud-ops"}
+      - {rule_id: R2, passed: true, detail: "25,00,000 INR >= 10 lakh: compliance review"}
+    reason: "P1 limit breach: block, escalate to fraud-ops (R1) and send to compliance review (R2)."
+expected:
+  headline: "Limit breach: blocked, fraud-ops and compliance review"
+  summary: "Limit breach, P1: 25,00,000 INR NEFT to a new beneficiary, above the per-transaction limit. Blocked, fraud-ops and compliance review, contact customer."
+  key_evidence: ["25,00,000 INR above 10,00,000 limit", "new beneficiary", "NEFT"]
+  recommended_next_steps: ["fraud-ops review", "compliance review", "contact customer"]
+  customer_contact_required: true
+  audience: fraud_ops_analyst

@@ -1,0 +1,6 @@
+# Python 3.10-3.13
+pydantic>=2.7        # input/output schemas and business-rule validators
+jinja2>=3.1          # prompt templates with typed variables
+pyyaml>=6.0          # prompt registry files
+openai>=1.40         # OpenAI-compatible client for Groq / Ollama endpoints
+tokenizers>=0.20     # token counts with the target model's tokenizer
