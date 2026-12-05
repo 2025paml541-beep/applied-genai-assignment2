@@ -1,0 +1,36 @@
+# Policy step: P2 -> hold. Each transfer is below 10 lakh, so R2 does not require compliance review.
+id: val-004
+prompt_id: policy_validator
+category: normal
+difficulty: medium
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05); rules R1, R2"
+input:
+  facts:
+    event_id: evt_ext_003
+    amount: 990000
+    currency: INR
+    rail: IMPS
+    source_account_ref: acct_e003
+    beneficiary_ref: ben_e003
+    beneficiary_country: IN
+    beneficiary_first_seen: false
+    device_changed_recently: false
+    local_hour: 16
+    velocity: {txn_count_1h: 5, txn_count_24h: 5, amount_sum_24h: 4950000, new_beneficiaries_24h: 0}
+    narration_flags: []
+    missing_fields: []
+  profile: {kyc_tier: corporate, account_age_days: 700, avg_txn_amount_90d: 150000, per_txn_limit: 2000000, home_country: IN}
+  assessment:
+    anomaly_type: structuring
+    severity: P2
+    confidence: 0.8
+    signals: ["9,90,000 INR just under 10 lakh", "x5 in 1 hour", "49,50,000 INR total"]
+    rationale: "9,90,000 INR IMPS x5 in 1 hour, each just under 10 lakh: structuring, P2."
+expected:
+  action: hold
+  escalation_team: null                      # assumed: your rules name a team only for P1
+  requires_compliance_review: false          # R2 is per transaction; add R3 if structuring should go to compliance
+  rule_checks:
+    - {rule_id: R1, passed: true, detail: "not P1"}
+    - {rule_id: R2, passed: true, detail: "9,90,000 INR < 10 lakh per transaction"}
+  reason: "P2 structuring just under the 10 lakh threshold: hold for review."
