@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 # ----------------------------------------------------------------------------- business rule constants
 P1_ESCALATION_TEAM = "fraud-ops"                 # R1
 COMPLIANCE_REVIEW_THRESHOLD_INR = 1_000_000      # R2: 10 lakh INR
+BLOCK_ON_P1 = ("account_takeover", "limit_breach")   # R3: these P1 anomalies are blocked; other anomalies are held
 
 
 # ----------------------------------------------------------------------------- shared enums
@@ -189,6 +190,16 @@ class PolicyDecision(BaseModel):
         if inp.facts.currency == "INR" and inp.facts.amount >= COMPLIANCE_REVIEW_THRESHOLD_INR:
             if not decision.requires_compliance_review:
                 violations.append(f"R2: amount {inp.facts.amount:,.0f} INR >= 10 lakh requires compliance review")
+        # R3: P1 account takeover and limit breach -> block; other anomalies -> hold; normal -> allow.
+        a = inp.assessment
+        if a.anomaly_type == AnomalyType.NORMAL:
+            expected = Action.ALLOW
+        elif a.severity == Severity.P1 and a.anomaly_type.value in BLOCK_ON_P1:
+            expected = Action.BLOCK
+        else:
+            expected = Action.HOLD
+        if decision.action != expected:
+            violations.append(f"R3: {a.severity.value} {a.anomaly_type.value} requires {expected.value}, got {decision.action.value}")
         # TODO(you): further rules (KYC-tier limits, new beneficiary + new device, low-confidence blocks, ...)
         return violations
 
