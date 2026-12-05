@@ -18,7 +18,6 @@ vars:
   business_rules: |
     R1: P1 -> hold or block, team fraud-ops.
     R2: >= 10 lakh (INR) -> compliance review.
-    R3: P1 account takeover and limit breach -> block, others hold.
     TODO(you): more rules, and explain them in your own words.
   output_guidance: |
     TODO(you): how to fill each output field, allowed values and edge-case handling.
