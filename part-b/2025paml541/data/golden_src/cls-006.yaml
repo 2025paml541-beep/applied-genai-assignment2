@@ -1,0 +1,29 @@
+# Same example at the classifier: a routine payment that must NOT be flagged.
+id: cls-006
+prompt_id: anomaly_classifier
+category: normal
+difficulty: easy
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05)"
+input:
+  facts:
+    event_id: evt_ext_005
+    amount: 5000
+    currency: INR
+    rail: UPI
+    source_account_ref: acct_e005
+    beneficiary_ref: ben_e005
+    beneficiary_country: IN
+    beneficiary_first_seen: false
+    device_changed_recently: false
+    local_hour: 9
+    velocity: {txn_count_1h: 1, txn_count_24h: 3, amount_sum_24h: 15000, new_beneficiaries_24h: 0}
+    narration_flags: []
+    missing_fields: []
+  profile: {kyc_tier: full_kyc, account_age_days: 1500, avg_txn_amount_90d: 6000, per_txn_limit: 100000, home_country: IN}   # assumed
+expected:
+  anomaly_type: normal
+  severity: P4
+  confidence: 0.95
+  signals: ["5,000 INR UPI", "salary payment", "known beneficiary"]
+  rationale: "5,000 INR UPI salary payment to a known beneficiary: normal, P4."
+  # confidence 0.95 assumed: set your own
