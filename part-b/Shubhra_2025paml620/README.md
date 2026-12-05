@@ -61,6 +61,7 @@ report/
 models/config.yaml         endpoints, quantisation, hardware, prices per model
 token_count.py             proves >= 4,000 tokens, none below 500
 pipeline.py                runs the 4-prompt workflow end to end on one request
+app.py                     Streamlit UI over the registry, workflow and results
 ```
 
 ## Setup
@@ -103,6 +104,17 @@ python data/build_golden_set.py                         # rebuild and schema-che
 python eval/evaluate.py --model qwen3-1.7b --prompt inventory_health_classifier --prompt-version 1.0.0,1.1.0
 python pipeline.py "A-class stock-outs in PL20 with daily usage" --model qwen3-1.7b
 ```
+
+## Web UI (Streamlit)
+
+```bash
+python -m streamlit run app.py                          # opens http://localhost:8501
+```
+
+Pages: overview, run the 4-prompt workflow on a planner request, try one prompt version on any golden case
+(rendered prompt, output vs expected), results charts, error analysis with every case's raw reply, the registry
+(YAML, changelog, variants) and the report rows and rules. With "Use saved responses" on, the golden-set requests
+and cases are answered from `eval/results/cache` without calling a model.
 
 ## Registry API
 

@@ -165,7 +165,7 @@ print(f"mean input tokens: pages {p:.0f} vs chunks {c:.0f} -> {100 * (1 - c / p)
 ask("What is the best recipe for chocolate cake?", variant="nb_gate", run_id="notebook");"""),
     md("## 7. Guardrails and prompt variants (M4 hooks: FR4, FR5, E7-E9)\n\n`answer()` takes M4's pieces "
        "without code changes: `set_guards(guard_in, guard_out)` for input/output guardrails and "
-       "`prompt_builder=` for each prompt variant (zero-shot, f-string, three-shot, Jinja2, ReAct and the optimised "
+       "`prompt_builder=` for each prompt variant (zero-shot, f-string, three-shot, Jinja2, CREATE and the optimised "
        "prompt). This cell uses M4's modules when they are present and otherwise a minimal stand-in, so the "
        "integration path is always exercised."),
     code("""import importlib, time
