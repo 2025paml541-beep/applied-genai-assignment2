@@ -4,37 +4,37 @@
 
 | Prompt ID | Role | Version(s) | Tokens (latest, Qwen2.5 tokenizer) | Input schema | Output schema |
 |---|---|---|---|---|---|
-| anomaly_classifier | classification | 1.0.0 | 184 | ClassifierInput | AnomalyAssessment |
-| case_summarizer | generation | 1.0.0 | 195 | SummarizerInput | CaseNote |
-| policy_validator | validation | 1.0.0, 1.1.0 | 231 | ValidatorInput | PolicyDecision |
-| txn_extractor | extraction | 1.0.0 | 228 | ApiTransactionEvent | TransactionFacts |
-| **Total** |  |  | **838** |  |  |
+| anomaly_classifier | classification | 1.0.0 | 2452 | ClassifierInput | AnomalyAssessment |
+| case_summarizer | generation | 1.0.0 | 1960 | SummarizerInput | CaseNote |
+| policy_validator | validation | 1.0.0, 1.1.0 | 2348 | ValidatorInput | PolicyDecision |
+| txn_extractor | extraction | 1.0.0 | 2017 | ApiTransactionEvent | TransactionFacts |
+| **Total** |  |  | **8777** |  |  |
 
 ## Results (latest version of each prompt)
 
 | Prompt | Model | Schema valid (1st pass / after repair) | Task metric | p50 / p95 latency (s) | Avg tokens in / out | Est. cost (USD) | Rule violations |
 |---|---|---|---|---|---|---|---|
-| anomaly_classifier | gpt-oss-20b | 0.5 / 1.0 | macro_f1:anomaly_type = 0.8 | 1.003 / 11.975 | 1330 / 381 | 0.00194 | 0 |
-| anomaly_classifier | qwen3.8-27b | 1.0 / 1.0 | macro_f1:anomaly_type = 0.533 | 1.025 / 15.602 | 848 / 209 | 0.00221 | 0 |
-| case_summarizer | gpt-oss-20b | 1.0 / 1.0 | macro_f1:customer_contact_required = 0.25 | 8.809 / 8.879 | 881 / 228 | 0.00061 | 0 |
-| case_summarizer | qwen3.8-27b | 1.0 / 1.0 | macro_f1:customer_contact_required = 0.667 | 18.654 / 24.741 | 942 / 346 | 0.00143 | 0 |
-| policy_validator | gpt-oss-20b | 1.0 / 1.0 | macro_f1:action = 0.556 | 9.835 / 10.08 | 981 / 315 | 0.00153 | 3 |
-| policy_validator | qwen3.8-27b | 1.0 / 1.0 | macro_f1:action = 0.889 | 14.144 / 16.609 | 1580 / 266 | 0.00369 | 1 |
-| txn_extractor | gpt-oss-20b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 11.121 / 12.708 | 1295 / 257 | 0.00129 | 0 |
-| txn_extractor | qwen3.8-27b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 9.101 / 16.481 | 1421 / 207 | 0.00267 | 0 |
+| anomaly_classifier | gpt-oss-20b | 1.0 / 1.0 | macro_f1:anomaly_type = 1.0 | 8.585 / 22.081 | 2768 / 203 | 0.00326 | 0 |
+| anomaly_classifier | qwen3.8-27b | 1.0 / 1.0 | macro_f1:anomaly_type = 1.0 | 12.068 / 26.079 | 2986 / 146 | 0.01783 | 0 |
+| case_summarizer | gpt-oss-20b | 1.0 / 1.0 | macro_f1:customer_contact_required = 1.0 | 19.973 / 20.358 | 2434 / 202 | 0.00146 | 0 |
+| case_summarizer | qwen3.8-27b | 1.0 / 1.0 | macro_f1:customer_contact_required = 1.0 | 22.51 / 23.39 | 2622 / 161 | 0.00823 | 0 |
+| policy_validator | gpt-oss-20b | 1.0 / 1.0 | macro_f1:action = 1.0 | 23.708 / 24.215 | 2867 / 268 | 0.0035 | 0 |
+| policy_validator | qwen3.8-27b | 1.0 / 1.0 | macro_f1:action = 1.0 | 9.687 / 27.253 | 3111 / 219 | 0.02019 | 2 |
+| txn_extractor | gpt-oss-20b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 22.964 / 23.387 | 2835 / 183 | 0.00274 | 0 |
+| txn_extractor | qwen3.8-27b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 25.1 / 28.387 | 3080 / 209 | 0.01649 | 0 |
 
 ## Version comparison
 
 | Prompt | Model | Versions | Schema valid (1st pass) | Task metric | Avg input tokens | Rule violations |
 |---|---|---|---|---|---|---|
-| policy_validator | gpt-oss-20b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.333 → 0.556 | 965 → 981 | 4 → 3 |
-| policy_validator | qwen3.8-27b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.333 → 0.889 | 1051 → 1580 | 4 → 1 |
+| policy_validator | gpt-oss-20b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.4 → 1.0 | 2816 → 2867 | 3 → 0 |
+| policy_validator | qwen3.8-27b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.556 → 1.0 | 3058 → 3111 | 4 → 2 |
 
 ## Migration gates: gpt-oss-20b → qwen3.8-27b
 
 | Prompt | Task metric | first-pass ≥ 0.95 | after repair ≥ 0.98 | metric drop ≤ 0.02 | no new rule violations | Decision |
 |---|---|---|---|---|---|---|
-| anomaly_classifier | 0.8 → 0.533 | pass | pass | **FAIL** | pass | no-go |
-| case_summarizer | 0.25 → 0.667 | pass | pass | pass | pass | **go** |
-| policy_validator | 0.556 → 0.889 | pass | pass | pass | pass | **go** |
+| anomaly_classifier | 1.0 → 1.0 | pass | pass | pass | pass | **go** |
+| case_summarizer | 1.0 → 1.0 | pass | pass | pass | pass | **go** |
+| policy_validator | 1.0 → 1.0 | pass | pass | pass | **FAIL** | no-go |
 | txn_extractor | 1.0 → 1.0 | pass | pass | pass | pass | **go** |
