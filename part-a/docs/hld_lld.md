@@ -49,7 +49,7 @@ flowchart LR
 | Lexical index | Okapi BM25, own inverted index | Exact service names, table cells and diagram labels ("AppServiceSubnet", "REL 11") that dense embeddings blur |
 | Fusion | Reciprocal Rank Fusion (k = 60) | Needs no score calibration between cosine and BM25 |
 | Re-ranker (optional) | ms-marco-MiniLM-L-6-v2 cross-encoder | +0.012 MRR but ~2-3 s per query on CPU (E3), so off by default |
-| LLM | Qwen3-1.7B (Ollama, Q4_K_M, CPU) by default; any OpenAI-compatible endpoint (e.g. Groq `qwen/qwen3-32b`) by env var | Open-weight; 10-26 s per answer on an 18-core CPU; Qwen3-4B (thinking build) leaked reasoning and ran at 8 tok/s |
+| LLM | Qwen3-1.7B (Ollama, Q4_K_M, CPU) by default; any OpenAI-compatible endpoint (e.g. Groq `qwen/qwen3-32b`) by env var | Open-weight; 10-26 s per answer on an 18-core CPU |
 | Memory | Sliding window (3 turns) + persistent answer cache | See section 3.4 and E4 |
 
 ## 2. Data flow
@@ -258,7 +258,7 @@ sequenceDiagram
 | LLM timeout, HTTP 408/409/425/429/5xx, connection error | `LLMClient.chat` | Up to 4 retries, exponential backoff (1, 2, 4, 8 s + jitter, max 30 s); 429 honours `Retry-After`; then `LLMError` |
 | HTTP 4xx (bad model name, bad key) | `LLMClient.chat` | Not retried; `LLMError` with the server message |
 | `LLMError` during answering | `answer()` | Returns "The answering model is unavailable right now; please retry.", `refused=True`, `error="llm:..."`, still logged |
-| Thinking text from Qwen3 | `LLMClient` | `think: false`, `<think>` blocks stripped; thinking-only builds (qwen3:4b) rejected as default after testing |
+| Thinking text from Qwen3 | `LLMClient` | `think: false`, `<think>` blocks stripped |
 | Unknown filter field / empty filter result | `Retriever.mask` / `answer()` | `ValueError` caught -> refusal with `error="retrieval:..."` (fail closed) |
 | No relevant evidence | evidence gate | Refusal without an LLM call when the best cosine < 0.65 (calibrated in `results/e3_evidence_gate.md`) |
 | Model ignores citation format | `resolve_citations` | `grounded=False` recorded; M4's output guardrail can block or rewrite |

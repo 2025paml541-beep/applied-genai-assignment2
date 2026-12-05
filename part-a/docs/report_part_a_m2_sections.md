@@ -109,8 +109,6 @@ validation falls back to a rule; every outcome, including errors, is logged.
   with neither prompt cached, LLM time was 17.2 s for chunks vs 48.6 s for pages). Retrieval P95 < 0.1 s.
 * Ollama reuses the KV cache for an identical prompt prefix, so a repeated question can drop from ~18 s to ~2–3 s;
   latency runs should interleave questions or report this effect.
-* Qwen3-4B (the thinking build on Ollama) ignored `think: false`, wrote its reasoning into the answer and ran at
-  8 tokens/s; it was rejected as the answering model.
 
 ## Demo segment (M2, ~2 minutes)
 

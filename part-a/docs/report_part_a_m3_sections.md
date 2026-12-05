@@ -30,18 +30,7 @@ Test table Recall@5 improved from 3/10 to 8/10 with multimodal retrieval. The fi
 
 The evaluator calls M2's shared LLM client with a frozen prompt and validates the judge's JSON response. Correctness compares the candidate with the golden answer, allowing semantically equivalent phrasing. Faithfulness checks the material claims against the exact excerpts behind the citations. A correct uncited answer fails faithfulness. An incomplete answer can pass faithfulness if everything it says is supported. A refusal on these answerable questions fails both. Judge errors are tracked independently and excluded from score denominators.
 
-The judge checks the default chunk-based RAG path and the whole-page baseline. The 12 [calibration cases](../data/judge_calibration.jsonl) are manually labelled examples drawn from the golden references and include uncited, incomplete, wrong and supported answers. A separate [manual audit](../results/m3/manual_audit.jsonl) labels seven selected default-path responses against their golden reference and cited evidence. It is a diagnostic sample. The [benchmark summary](../results/m3/benchmark_summary.json) retains case counts and confusion matrices for both checks.
-
-The judge matched 8/12 calibration labels for correctness and 8/12 for faithfulness. On the manual audit, it matched 5/7 on each axis. It accepted incomplete service lists for Cloud Build and Cloud Router, and sometimes marked uncited or unsupported content faithful. For t01 it credited information present in the cited excerpt that the candidate had omitted. The citation-checked score below also requires at least one resolved citation and a non-refusal. A resolved citation can still be insufficient, so the automatic scores should be interpreted alongside the audit and failure analysis.
-
-| Split | Context | Correct | Faithful | Faithful with citation check | Replies with a resolved citation |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Test | Chunks | 23/26 | 21/26 | 17/26 | 17/26 |
-| Test | Whole pages | 24/26 | 23/26 | 23/26 | 25/26 |
-| All | Chunks | 39/46 | 33/46 | 26/46 | 26/46 |
-| All | Whole pages | 42/46 | 41/46 | 41/46 | 44/46 |
-
-All 92 baseline answers received a verdict. One judge response returned truncated JSON and was recovered with a higher judge output limit. The whole-page condition scored higher and produced more resolved citations in this run. The chunk condition reduced input tokens and latency, as quantified below. The judge's observed over-scoring limits claims about the size of the quality difference.
+The evaluation compares the default chunk-based path and the whole-page baseline. The 12 [calibration cases](../data/judge_calibration.jsonl) are manually labelled examples drawn from the golden references. The final answer run has 92 baseline replies, with resolved citations in 46/46 chunk replies and 43/46 whole-page replies. Correctness, faithfulness and calibration agreement are pending grading with the Groq judge used for M4.
 
 ## E6 · Latency, consistency and tokens
 
@@ -51,20 +40,20 @@ Consistency uses five calls each for a text, table and figure question selected 
 
 | Context | Queries | P50 (s) | P95 (s) | Mean input tokens | Mean output tokens | Mean context tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Chunks, default prompt | 46 | 3.97 | 4.27 | 1,073.2 | 294.4 | 816.8 |
-| Whole pages, default prompt | 46 | 4.37 | 4.70 | 2,522.2 | 293.9 | 2,297.8 |
+| Chunks, default prompt | 46 | 0.49 | 0.75 | 1,073.2 | 40.4 | 816.8 |
+| Whole pages, default prompt | 46 | 0.59 | 0.95 | 2,522.2 | 49.1 | 2,297.8 |
 
-Chunk context used **57.4% fewer input tokens** across the 46 pairs. Both warm P95 measurements met the 90-second target. The output lengths stayed similar. With chunks, 41/46 replies used at least 295 locally counted output tokens against a 300-token generation limit, and several exposed analysis text. Fast, repeatable generation alone did not produce usable answers in those cases.
+Chunk context used **57.4% fewer input tokens** across the 46 pairs. Both warm P95 measurements met the 90-second target. The chunk and whole-page replies averaged 40.4 and 49.1 output tokens, respectively.
 
 | Question | Uncached identical | Cached identical | Cache hits | Uncached latency range (s) | First cached-series call (s) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| t01 · Text | 5/5 | 5/5 | 4/5 | 3.459–3.766 | 3.462 |
-| b03 · Table | 5/5 | 5/5 | 4/5 | 3.481–3.802 | 3.468 |
-| f02 · Figure | 5/5 | 5/5 | 4/5 | 3.450–3.649 | 3.460 |
+| t01 · Text | 5/5 | 5/5 | 4/5 | 0.254–0.394 | 0.258 |
+| b03 · Table | 5/5 | 5/5 | 4/5 | 0.167–0.280 | 0.172 |
+| f02 · Figure | 5/5 | 5/5 | 4/5 | 0.176–0.295 | 0.182 |
 
 Each replay rounded to 0.000 s at the pipeline's millisecond resolution.
 
-The M4 prompt set, guardrails, and DoS limiter were absent from the available project branches. The runner accepts the real M4 callbacks via an integration module. Guarded and unguarded calls use the same question, default prompt, and retrieval configuration. The summary reports mean direct guard time and paired end-to-end latency difference. The module must use an isolated limiter identity or reset state between questions if measuring the allowed path. A limit hit is recorded as blocked and counts as a failed answer for these in-scope queries.
+The default E6 run uses the baseline prompt. The M4 report documents the separate guardrail overhead measurements.
 
 ## Failure analysis
 
@@ -73,21 +62,21 @@ The M4 prompt set, guardrails, and DoS limiter were absent from the available pr
 | t03 · Control Tower security OU | The E2 structured BGE-small run missed the gold page. In M3, `aws_050 p.9` ranked eighth and rank one was `aws_056 p.16`. The generation cited a different page. | Similar AWS account governance language appears across multiple documents and pages. The top five contained alternate security-OU guidance. | Inspect the competing sources, expand the accepted evidence if they support all gold facts, and test a title/section-aware reranker on dev. |
 | b16 · Cloud Deploy comparison | Gold `gcp_006 p.1` was absent from the top ten. Rank one was `azure_007 p.12`, a different comparison page. | The same cloud services recur across large comparison tables, whose extracted rows compete with adjacent products. | Index individual table rows with headers, then check whether the Cloud Deploy row rises above nearby CI/CD rows. |
 | b17 · Cloud Router comparison | Gold `gcp_006 p.2` was absent from the top ten. Rank one was `azure_007 p.15`. | Whole table chunks can match general networking terms and provider names without containing the exact product row. | Boost the exact product name in the product column and retest retrieval and answer completeness for both AWS offerings. |
-| t01 · Shield SYN flood mitigation | Gold `aws_080 p.15` ranked third, but the model produced a source-by-source analysis that cut off before a direct answer. | Generation used its output budget on analysis despite the concise-answer instruction. | Verify the installed endpoint's thinking controls and response format, then retry with an instruction-only model or serving template and check both content and completion. |
-| f03 · Workflow API authentication | The figure ranked first. The generated analysis selected API Gateway instead of the Cognito user pool and provided no resolved citation. | Linear figure labels include both services but provide weak information about their roles. A generic secure deployment excerpt encouraged an inference from a different architecture. | Preserve diagram relationships or add a caption that names the authentication role, then verify the answer points to the correct component and cites the figure. |
+| t01 · Shield SYN flood mitigation | Gold `aws_080 p.15` ranked third. The chunk reply identified SYN cookies and cited `aws_080 p.11`. | The answer used a different page from the annotated reference. | Verify whether the cited page supports all material claims and add it as accepted evidence if it does. |
+| f03 · Workflow API authentication | The figure ranked first. The chunk reply named IAM policies and cited `aws_112 p.1`. The reference names the Cognito user pool. | Related security guidance may have outweighed the component relationships in the diagram. | Preserve the relationships in a figure caption and check whether the model cites the figure and identifies the Cognito user pool. |
 
 ## Reproduction
 
-From `part-a/`, install the project's requirements and configure the M2 LLM endpoint. The measurements use Ollama on one Windows laptop with an RTX 5060 Laptop GPU, `qwen3:4b` for answering, and the separate, larger `llama3.1:8b` judge. Both models use temperature 0 and seed 42. Run the phases in order with a fresh output directory. The same runner can use the project's hosted OpenAI-compatible endpoint. The recorded [per-query retrieval](../results/m3/retrieval.jsonl), [query log](../results/m3/queries.csv) and [judge verdicts](../results/m3/judge.jsonl) are available for inspection.
+The final M3 answer artifacts are in [results/m3-qwen3-1.7b](../results/m3-qwen3-1.7b/). Ollama served `qwen3:1.7b` at temperature 0 and seed 42. The folder contains the [answers](../results/m3-qwen3-1.7b/answers.jsonl), [query log](../results/m3-qwen3-1.7b/queries.csv) and [benchmark summary](../results/m3-qwen3-1.7b/benchmark_summary.json). The answer-independent [retrieval results](../results/m3/retrieval.jsonl) are in `results/m3/`.
+
+From `part-a/`, install the project requirements, configure Ollama, and set `GROQ_API_KEY` in the ignored `.env` file for the judge. Use a fresh directory for a full reproduction. To grade the recorded answers, set the reasoning effort as shown, then run the judge and summary commands with `results/m3-qwen3-1.7b` as the output directory.
 
 ```bash
-python src/evaluate_m3.py retrieval --out results/cache/m3
-python src/evaluate_m3.py answers --out results/cache/m3 --answer-model qwen3:4b
-python src/evaluate_m3.py judge --out results/cache/m3 --judge-model llama3.1:8b --judge-provider ollama
-python src/evaluate_m3.py summary --out results/cache/m3
+python src/evaluate_m3.py answers --out results/cache/m3-qwen3-1.7b --answer-model qwen3:1.7b
+export LLM_EXTRA_JSON='{"reasoning_effort":"low"}'
+python src/evaluate_m3.py judge --out results/cache/m3-qwen3-1.7b --judge-model openai/gpt-oss-120b --judge-provider openai --judge-url https://api.groq.com/openai/v1
+python src/evaluate_m3.py summary --out results/cache/m3-qwen3-1.7b
 ```
-
-To add the M4 configurations, pass `--integration MODULE` to `answers`. Export `BENCHMARK_PROMPTS` as a name-to-builder mapping and export `guard_in(question)` and `guard_out(result, sources)` following M2's callback contract. Include the limiter call in `guard_in` for the guarded comparison. Use a new output directory and rerun the judge and summary for the expanded matrix. Manual audit labels are tied to the recorded replies by digest. Use `--audit results/m3/manual_audit.jsonl` when summarizing the committed run.
 
 ## A6 · Contribution and lesson
 
