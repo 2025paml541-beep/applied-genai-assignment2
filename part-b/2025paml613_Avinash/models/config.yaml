@@ -1,0 +1,51 @@
+# Models evaluated in Part B: open-weight only (Qwen, DeepSeek and gpt-oss families).
+# The keys match `model_variants` in registry/prompts/*.yaml. Prices are USD per 1M tokens, as listed on
+# https://console.groq.com/docs/models on 2026-12-03; the local model has no per-token price.
+# Rate limits were read from the response headers of this account on 2026-12-03.
+
+models:
+  gpt-oss-20b:
+    family: gpt-oss
+    provider: groq
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    model: openai/gpt-oss-20b
+    parameters: 21B total, 3.6B active (mixture of experts)
+    quantisation: provider-managed (hosted)
+    hardware: Groq LPU (hosted)
+    context_window: 131072
+    licence: Apache-2.0
+    price_per_1m: {input: 0.17, output: 0.36}
+    rate_limit: {requests_per_day: 1000, tokens_per_minute: 8000}
+    timeout_s: 120
+
+  qwen3.8-27b:
+    family: qwen
+    provider: groq
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    model: qwen/qwen3.8-27b
+    parameters: 27B (dense)
+    quantisation: provider-managed (hosted)
+    hardware: Groq LPU (hosted; listed as a production model on 2026-12-05)
+    context_window: 131072
+    licence: Apache-2.0
+    price_per_1m: {input: 0.80, output: 4.00}
+    rate_limit: {requests_per_day: 1000, tokens_per_minute: 8000}
+    timeout_s: 120
+
+  deepseek-r1-7b:
+    family: deepseek
+    provider: ollama
+    base_url_env: OLLAMA_BASE_URL
+    base_url: http://localhost:11434/v1
+    api_key_env: null
+    model: deepseek-r1-7b-16k   # deepseek-r1:7b with num_ctx 16384, built from models/Modelfile.deepseek-r1-7b-16k
+    parameters: 7.6B (DeepSeek-R1-Distill-Qwen-7B, Qwen2 architecture)
+    quantisation: Q4_K_M (GGUF)
+    hardware: AMD Ryzen AI 7 350 (8 cores, CPU inference), 23 GB RAM, Windows 11
+    context_window: 16384       # set in the Modelfile; Ollama's OpenAI endpoint ignores a per-request num_ctx (default 4096)
+    licence: MIT
+    price_per_1m: {input: 0.0, output: 0.0}
+    rate_limit: null
+    timeout_s: 1800

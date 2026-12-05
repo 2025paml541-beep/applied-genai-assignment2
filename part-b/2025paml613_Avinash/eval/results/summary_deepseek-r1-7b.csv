@@ -1,0 +1,6 @@
+model,family,prompt_id,version,cases,valid_first_pass,valid_after_repair,latency_p50_s,latency_p95_s,avg_input_tokens,avg_output_tokens,cost_usd_total,task_metric,route_accuracy,route_macro_f1,risk_accuracy,approvers_accuracy,task_score,plan_accuracy,reply_rubric,violation_precision,violation_recall,violation_f1,verdict_accuracy,rule_violation_errors,field_accuracy,exact_record_rate
+deepseek-r1-7b,deepseek,approval_router,1.0.0,25,0.76,0.8,85.0,179.67,3754.6,646.1,0.0,route accuracy / macro-F1,0.8,0.731,0.64,0.76,0.8,,,,,,,,,
+deepseek-r1-7b,deepseek,plan_generator,1.0.0,8,0.125,0.125,201.03,230.98,5247.1,1220.2,0.0,plan accuracy / reply rubric,,,,,0.125,0.125,0.125,,,,,,,
+deepseek-r1-7b,deepseek,policy_validator,1.0.0,25,0.28,0.44,124.19,182.93,4178.9,1206.4,0.0,violation F1 (micro),,,,,0.182,,,0.211,0.16,0.182,0.2,36,,
+deepseek-r1-7b,deepseek,request_extractor,1.0.0,25,0.04,0.32,107.2,140.65,4004.1,941.9,0.0,field accuracy,,,,,0.278,,,,,,,,0.278,0.0
+deepseek-r1-7b,deepseek,request_extractor,1.1.0,25,0.28,0.52,138.11,177.58,4304.1,944.5,0.0,field accuracy,,,,,0.467,,,,,,,,0.467,0.08

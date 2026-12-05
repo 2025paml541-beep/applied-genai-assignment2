@@ -1,0 +1,6 @@
+prompt_id,version,task_type,instructions,output_contract,few_shots,user_template,total_qwen3,total_deepseek-r1-distill-qwen,total_gpt-oss,total_without_contract
+approval_router,1.0.0,classification,621,267,2347,19,3254,3254,3183,2987
+plan_generator,1.0.0,generation,784,1013,2880,24,4701,4701,4550,3688
+policy_validator,1.0.0,validation,1351,301,1885,22,3559,3559,3462,3258
+request_extractor,1.0.0,extraction,1237,1269,1197,18,3721,3721,3732,2452
+request_extractor,1.1.0,extraction,1537,1269,1197,18,4021,4021,4039,2752
