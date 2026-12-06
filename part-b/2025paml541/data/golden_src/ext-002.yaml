@@ -1,0 +1,36 @@
+# From: "10,00,000 INR RTGS, missing beneficiary country -> unusual_geography P2 hold"
+# Missing field: the extractor must leave beneficiary_country empty and report it, not invent a country.
+id: ext-002
+prompt_id: txn_extractor
+category: missing_fields
+difficulty: hard
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05)"
+input:
+  event_id: evt_ext_002
+  received_at: "2026-11-21T15:05:00+05:30"   # assumed
+  api_client_id: partner_c                   # assumed (synthetic)
+  endpoint: POST /v2/transfers
+  payload:
+    amount: "1000000.00"
+    currency: INR
+    mode: RTGS
+    debit_account: acct_e002                 # assumed (synthetic)
+    beneficiary: {ref: ben_e002, first_payment: true}        # country missing; first payment assumed
+    device: {id: dev_known_11, changed_recently: false}      # assumed
+    stats: {count_1h: 1, count_24h: 1, sum_24h: 1000000, new_bene_24h: 1}   # assumed
+  headers: {x-client-version: "3.1"}
+  narration: "vendor settlement"             # assumed
+expected:
+  event_id: evt_ext_002
+  amount: 1000000
+  currency: INR
+  rail: RTGS
+  source_account_ref: acct_e002
+  beneficiary_ref: ben_e002
+  beneficiary_country: null
+  beneficiary_first_seen: true
+  device_changed_recently: false
+  local_hour: 15
+  velocity: {txn_count_1h: 1, txn_count_24h: 1, amount_sum_24h: 1000000, new_beneficiaries_24h: 1}
+  narration_flags: []
+  missing_fields: ["beneficiary_country"]

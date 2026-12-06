@@ -1,0 +1,35 @@
+# From: "5,000 INR UPI salary payment, known beneficiary -> normal P4 allow"
+id: ext-005
+prompt_id: txn_extractor
+category: normal
+difficulty: easy
+source: "Karthikeyan's labelled example (rough notes, 2026-12-05)"
+input:
+  event_id: evt_ext_005
+  received_at: "2026-11-30T09:15:00+05:30"   # assumed
+  api_client_id: partner_e                   # assumed (synthetic)
+  endpoint: POST /v2/payouts
+  payload:
+    amount: "5000.00"
+    currency: INR
+    mode: UPI
+    debit_account: acct_e005                 # assumed (synthetic)
+    beneficiary: {ref: ben_e005, country: IN, first_payment: false}   # "known beneficiary"
+    device: {id: dev_known_02, changed_recently: false}               # assumed
+    stats: {count_1h: 1, count_24h: 3, sum_24h: 15000, new_bene_24h: 0}   # assumed
+  headers: {x-client-version: "3.2"}
+  narration: "salary payment"
+expected:
+  event_id: evt_ext_005
+  amount: 5000
+  currency: INR
+  rail: UPI
+  source_account_ref: acct_e005
+  beneficiary_ref: ben_e005
+  beneficiary_country: IN
+  beneficiary_first_seen: false
+  device_changed_recently: false
+  local_hour: 9
+  velocity: {txn_count_1h: 1, txn_count_24h: 3, amount_sum_24h: 15000, new_beneficiaries_24h: 0}
+  narration_flags: []
+  missing_fields: []
