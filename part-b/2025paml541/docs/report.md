@@ -125,7 +125,8 @@ Temperature 0, seed 42, one repair attempt; Groq models on hosted LPUs; DeepSeek
 * qwen3.8-27b, policy_validator 1.1.0, `val-001` and `val-005`: correct action but `escalation_team` omitted on
   P1 (2 R1 violations); gpt-oss-20b names fraud-ops in every P1 case.
 * deepseek-r1-8b: 13 of 26 cases invalid after repair; all 13 used the full 2,048-token budget on every call
-  and returned no answer (reasoning consumed the budget). Its extractor outputs were all correct.
+  and returned no answer (reasoning consumed the budget). Its extractor outputs were all correct. This run is
+  reported as the finding; it was not re-run with a larger budget.
 * Before R3 (v1.0.0), both Groq models held P1 account-takeover/limit-breach cases instead of blocking them.
 
 **Migration plan / model selection.** Gates (`tools/report_tables.py`): first-pass validity ≥ 0.95, after

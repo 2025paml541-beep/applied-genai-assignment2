@@ -5,11 +5,7 @@
 Done: prompts (8,777 tokens), rules R1–R4 + C1, golden set (20 cases), data statement, prices, declaration,
 evaluation on all three models, report tables.
 
-1. **Decide on DeepSeek:** keep the current run (13 of 26 cases ran out of the 2,048-token budget; a valid
-   finding about reasoning models) or re-run on your Mac with a larger budget:
-   `python eval/evaluate.py --model deepseek-r1-8b --prompt all --prompt-version all --max-tokens 8192`
-   (slower; the override is recorded in summary.csv), then `python tools/report_tables.py --baseline
-   gpt-oss-20b --candidate qwen3.8-27b` and refresh the tables in `docs/report.md`.
+1. ~~Decide on DeepSeek~~ **Decided (2026-12-06): keep the 2,048-token run as the finding** (no re-run).
 2. **Write the [Write] sections of `docs/report.md`:** anchor (process, pain point, "correct"), versioning
    policy, prompt-engineering choices, why R3, golden-set provenance, your Mac's hardware, error analysis with
    2–3 annotated examples, migration plan or per-prompt model choice, reflection. Keep it ≤ 8 pages.
