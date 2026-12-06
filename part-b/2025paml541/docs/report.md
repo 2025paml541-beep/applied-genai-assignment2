@@ -9,8 +9,9 @@ Sections marked **[Write]** are for your own analysis; everything else is genera
 **Organisation and domain.** [Write] Anonymised payments organisation in India; partner API clients send
 payouts and transfers over IMPS, NEFT, RTGS, UPI and SWIFT.
 
-**Business process and pain point.** [Write] Who reviews flagged transactions today, how long it takes,
-what goes wrong (false positives, inconsistent case notes).
+**Business process and pain point.** Today an analyst reviews every flagged transaction manually: about 30
+transactions a day, at around 30 minutes each, which is roughly 15 analyst-hours a day.
+[Write] What goes wrong today (answer to question 2).
 
 **Why an LLM with structured output; what "correct" means.** [Write]
 
