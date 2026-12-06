@@ -64,8 +64,31 @@ country patterns, hour 0–23, confidence 0–1, text lengths) and business rule
 | R3 | normal → allow; P1 account takeover / limit breach → block; other anomalies → hold | policy hook (v1.1.0 prompt) |
 | R4 | Structuring → compliance review | policy hook |
 
-**Prompt-engineering choices.** [Write] Few-shot selection, instruction order, format enforcement (JSON mode,
-schema in the prompt, one repair attempt), injection defences (narration marked untrusted).
+**Prompt-engineering choices.**
+
+*Instruction order* (role → rules → guidance → examples): each part builds on the one before it.
+
+* Role: sets the job and its limits.
+* Rules: the hard constraints, checked in code.
+* Guidance: explains how to apply the rules to each field.
+* Examples: come last so they show the rules in use, right before the real input. That makes their format the
+  pattern the model copies.
+
+*Few-shot examples* were picked for cases where labels are easy to confuse, such as a velocity spike vs
+structuring, or a hold with no customer contact. Each prompt has 2–3 and at least one is borderline. None copies
+a golden-set case. The v1.0.0 examples partly teach R3, which may shrink the measured gap between v1.0.0 and
+v1.1.0 (they show hold for a P1 velocity spike and a P2 structuring case and allow for a normal case, but no
+block).
+
+*Format enforcement:* the output JSON schema is rendered into every prompt, JSON mode is on for the Groq models,
+and an invalid output gets one repair attempt; first-pass and after-repair validity are reported separately.
+
+*Injection defences*, in four layers:
+
+1. The narration is quoted and labelled untrusted.
+2. The extractor turns it only into flags.
+3. Later steps treat those flags as evidence only.
+4. Rules R1–R4 in the code catch a wrong decision.
 
 **Version diff.** `policy_validator` 1.0.0 → 1.1.0 adds only R3 (`diff` of the two files shows the R3 lines,
 version and changelog). R3 was added because, with v1.0.0, the models held P1 cases instead of blocking them.
