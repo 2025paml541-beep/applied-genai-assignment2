@@ -202,8 +202,7 @@ while the instruct models answered every case within budget.
 
 **Limits of a 20-case golden set.** To grow it, every case an analyst corrects in production would be added to the golden set, and the set would be reviewed quarterly to keep it current.
 
-**What production would need.** [Write] Monitoring, drift detection, prompt governance and approval, cost
-controls.
+**What production would need.** Monitoring of rule violations, approval before a prompt version goes live, and cost limits.
 
 **One thing I would do differently.** [Write]
 
