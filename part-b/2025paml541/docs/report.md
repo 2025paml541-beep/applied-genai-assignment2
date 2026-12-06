@@ -6,8 +6,8 @@ Sections marked **[Write]** are for your own analysis; everything else is genera
 
 ## Anchor (≈ 1 page)
 
-**Organisation and domain.** [Write] Anonymised payments organisation in India; partner API clients send
-payouts and transfers over IMPS, NEFT, RTGS, UPI and SWIFT.
+**Organisation and domain.** A global card-payments network (anonymised). Domain: financial services, money
+movement through APIs: partner API clients send payouts and transfers over IMPS, NEFT, RTGS, UPI and SWIFT.
 
 **Business process and pain point.** Today an analyst reviews every flagged transaction manually: about 30
 transactions a day, at around 30 minutes each, which is roughly 15 analyst-hours a day.
