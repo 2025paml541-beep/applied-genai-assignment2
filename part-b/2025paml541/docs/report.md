@@ -200,7 +200,7 @@ notice, so keep gpt-oss configured as the fallback.
 answering. deepseek-r1-8b spent its whole 2,048-token budget thinking in 13 of 26 cases and returned no JSON,
 while the instruct models answered every case within budget.
 
-**Limits of a 20-case golden set.** [Write] How you would grow it and keep it current.
+**Limits of a 20-case golden set.** To grow it, every case an analyst corrects in production would be added to the golden set, and the set would be reviewed quarterly to keep it current.
 
 **What production would need.** [Write] Monitoring, drift detection, prompt governance and approval, cost
 controls.
