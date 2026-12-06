@@ -13,7 +13,7 @@ payouts and transfers over IMPS, NEFT, RTGS, UPI and SWIFT.
 transactions a day, at around 30 minutes each, which is roughly 15 analyst-hours a day.
 Too many of the flags are false positives, so reviews pile up.
 
-**Why an LLM with structured output; what "correct" means.** [Write]
+**Why an LLM with structured output; what "correct" means.** The pipeline pre-sorts the false positives, so analysts spend their time on the transactions that need review. A result is correct when it gives the right action and the right escalation team.
 
 **Prompt workflow:**
 
