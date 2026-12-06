@@ -14,12 +14,16 @@
 
 | Prompt | Model | Schema valid (1st pass / after repair) | Task metric | p50 / p95 latency (s) | Avg tokens in / out | Est. cost (USD) | Rule violations |
 |---|---|---|---|---|---|---|---|
+| anomaly_classifier | deepseek-r1-8b | 0.0 / 0.833 | macro_f1:anomaly_type = 0.8 | 130.288 / 158.165 | 5715 / 3339 | 0.0 | 0 |
 | anomaly_classifier | gpt-oss-20b | 1.0 / 1.0 | macro_f1:anomaly_type = 1.0 | 8.585 / 22.081 | 2768 / 203 | 0.00326 | 0 |
 | anomaly_classifier | qwen3.8-27b | 1.0 / 1.0 | macro_f1:anomaly_type = 1.0 | 12.068 / 26.079 | 2986 / 146 | 0.01783 | 0 |
+| case_summarizer | deepseek-r1-8b | 0.333 / 0.333 | macro_f1:customer_contact_required = 0.0 | 164.63 / 164.813 | 4162 / 3059 | 0.0 | 0 |
 | case_summarizer | gpt-oss-20b | 1.0 / 1.0 | macro_f1:customer_contact_required = 1.0 | 19.973 / 20.358 | 2434 / 202 | 0.00146 | 0 |
 | case_summarizer | qwen3.8-27b | 1.0 / 1.0 | macro_f1:customer_contact_required = 1.0 | 22.51 / 23.39 | 2622 / 161 | 0.00823 | 0 |
+| policy_validator | deepseek-r1-8b | 0.0 / 0.167 | macro_f1:action = 0.222 | 180.376 / 184.135 | 5934 / 4058 | 0.0 | 0 |
 | policy_validator | gpt-oss-20b | 1.0 / 1.0 | macro_f1:action = 1.0 | 23.708 / 24.215 | 2867 / 268 | 0.0035 | 0 |
 | policy_validator | qwen3.8-27b | 1.0 / 1.0 | macro_f1:action = 1.0 | 9.687 / 27.253 | 3111 / 219 | 0.02019 | 2 |
+| txn_extractor | deepseek-r1-8b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 63.094 / 64.585 | 2865 / 1318 | 0.0 | 0 |
 | txn_extractor | gpt-oss-20b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 22.964 / 23.387 | 2835 / 183 | 0.00274 | 0 |
 | txn_extractor | qwen3.8-27b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 25.1 / 28.387 | 3080 / 209 | 0.01649 | 0 |
 
@@ -27,6 +31,7 @@
 
 | Prompt | Model | Versions | Schema valid (1st pass) | Task metric | Avg input tokens | Rule violations |
 |---|---|---|---|---|---|---|
+| policy_validator | deepseek-r1-8b | 1.0.0 → 1.1.0 | 0.0 → 0.0 | 0.222 → 0.222 | 5844 → 5934 | 0 → 0 |
 | policy_validator | gpt-oss-20b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.4 → 1.0 | 2816 → 2867 | 3 → 0 |
 | policy_validator | qwen3.8-27b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.556 → 1.0 | 3058 → 3111 | 4 → 2 |
 

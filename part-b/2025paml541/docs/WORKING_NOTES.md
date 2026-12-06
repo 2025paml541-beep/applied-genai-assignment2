@@ -1,27 +1,21 @@
 # Working notes (to do before submission; delete this file before submitting)
 
-## Pending
+## Pending (updated 2026-12-06)
 
-1. **Prompt instructions** in all 5 files in `registry/prompts/`: `role`, `business_rules` (your own words),
-   `output_guidance`, 2–3 `few_shots` each. Cover what the baseline run got wrong: severity definitions
-   (P1/P2/P3), structuring vs velocity spike, hold vs manual review for P2, when to contact the customer.
-   Target 500+ tokens per prompt and 4,000+ total (`python token_count.py`; baseline is 838).
-2. **Decisions:**
-   - [ ] `ext-003` / `cls-004` / `val-004`: keep IMPS (real limit 5,00,000 per payment) or switch to NEFT?
-   - [ ] Structuring below 10 lakh: compliance review too (new R4)?
-   - [ ] Escalation team for P2 holds (`val-003`, `val-004` have none)?
-   - [ ] R2 for INR only (current code)?
-   - [ ] normal → allow (inferred from your labels, coded in R3)?
-3. **Check `# assumed` values** in `data/golden_src/*.yaml` (profiles, timings, confidence, flag names).
-4. **Schema** `schemas/payments.py`: rails, KYC tiers, anomaly types; any extra validators.
-5. **`data/DATA_STATEMENT.md`**: one paragraph in your words (synthetic data following the real schema).
-6. **Prices** in `models/config.yaml` (groq.com/pricing); the Qwen entry still has the old model's price.
-7. **Runs:** DeepSeek on your Mac, then re-run Qwen and gpt-oss after the instructions are written:
-   `python eval/evaluate.py --model all --prompt all --prompt-version all`, then push `eval/results/`.
-8. **Report** (≤ 8 pages): error analysis, migration plan or per-prompt model choice, reflection, AI-use
-   declaration (draft in README; check it matches what you did). Tables: `python tools/report_tables.py
-   --baseline gpt-oss-20b --candidate qwen3.8-27b`.
-9. **Mark PR #3 ready** and get it merged.
+Done: prompts (8,777 tokens), rules R1–R4 + C1, golden set (20 cases), data statement, prices, declaration,
+evaluation on all three models, report tables.
+
+1. **Decide on DeepSeek:** keep the current run (13 of 26 cases ran out of the 2,048-token budget; a valid
+   finding about reasoning models) or re-run on your Mac with a larger budget:
+   `python eval/evaluate.py --model deepseek-r1-8b --prompt all --prompt-version all --max-tokens 8192`
+   (slower; the override is recorded in summary.csv), then `python tools/report_tables.py --baseline
+   gpt-oss-20b --candidate qwen3.8-27b` and refresh the tables in `docs/report.md`.
+2. **Write the [Write] sections of `docs/report.md`:** anchor (process, pain point, "correct"), versioning
+   policy, prompt-engineering choices, why R3, golden-set provenance, your Mac's hardware, error analysis with
+   2–3 annotated examples, migration plan or per-prompt model choice, reflection. Keep it ≤ 8 pages.
+3. **Export the report to `report.pdf`** in this folder (e.g. `pandoc docs/report.md -o report.pdf`, or
+   paste into a document editor and save as PDF).
+4. **Before submitting:** delete this file, mark PR #3 ready for review, get it merged.
 
 ## How to write each prompt slot
 

@@ -1,0 +1,151 @@
+# Part B report: versioned prompt registry for payment-anomaly triage
+
+Student: Karthikeyan Bose (2025paml541). Report template: assignment Section 4.6 (≤ 8 pages).
+Sections marked **[Write]** are for your own analysis; everything else is generated from the repo
+(`tools/report_tables.py`, `eval/results/`, `models/config.yaml`) or states facts of the setup.
+
+## Anchor (≈ 1 page)
+
+**Organisation and domain.** [Write] Anonymised payments organisation in India; partner API clients send
+payouts and transfers over IMPS, NEFT, RTGS, UPI and SWIFT.
+
+**Business process and pain point.** [Write] Who reviews flagged transactions today, how long it takes,
+what goes wrong (false positives, inconsistent case notes).
+
+**Why an LLM with structured output; what "correct" means.** [Write]
+
+**Prompt workflow:**
+
+```
+API transaction event ─► txn_extractor ─► TransactionFacts
+                                             │ + customer profile
+                                             ▼
+                                  anomaly_classifier ─► AnomalyAssessment (type, severity, confidence)
+                                             │
+                                             ▼
+                                   policy_validator ─► PolicyDecision (action, team, compliance review; R1–R4)
+                                             │
+                                             ▼
+                                   case_summarizer ─► CaseNote (analyst note, customer contact)
+```
+
+**Data source and handling.** See `data/DATA_STATEMENT.md` (synthetic data following the real schema and rules).
+
+## Apply (≈ 3 pages)
+
+**Registry architecture.** One YAML file per prompt version in `registry/prompts/<id>@<semver>.yaml` with the
+required metadata; `Registry().get(id, version, model)` returns the latest version by default and merges the
+model's variant (call parameters such as `max_tokens`, `reasoning_effort`, and switches such as `json_mode`,
+`strip_think_tags`). Templates are Jinja2 with typed variables; the output JSON schema is rendered from the
+Pydantic model. Versioning policy: [Write] (e.g. new rule = minor, wording fix = patch).
+
+**Prompt inventory**
+
+| Prompt ID | Role | Version(s) | Tokens (latest, Qwen2.5 tokenizer) | Input schema | Output schema |
+|---|---|---|---|---|---|
+| anomaly_classifier | classification | 1.0.0 | 2452 | ClassifierInput | AnomalyAssessment |
+| case_summarizer | generation | 1.0.0 | 1960 | SummarizerInput | CaseNote |
+| policy_validator | validation | 1.0.0, 1.1.0 | 2348 | ValidatorInput | PolicyDecision |
+| txn_extractor | extraction | 1.0.0 | 2017 | ApiTransactionEvent | TransactionFacts |
+| **Total** |  |  | **8777** |  |  |
+
+**Schema design.** `schemas/payments.py`: Pydantic v2 models with enums (rails, anomaly types, severity, action,
+KYC tiers), nested models (velocity, profile, rule checks), field constraints (amount > 0, ISO currency and
+country patterns, hour 0–23, confidence 0–1, text lengths) and business rules:
+
+| Rule | Encodes | Where |
+|---|---|---|
+| Extraction | Domestic rails (IMPS, NEFT, RTGS, UPI) carry INR only | `TransactionFacts` validator (schema error) |
+| Consistency | `normal` cannot be P1/P2 | `AnomalyAssessment` validator |
+| C1 | Amount above the per-transaction limit → P1 limit_breach | classifier hook (rule violation) |
+| R1 | P1 → hold or block, escalated to fraud-ops | policy hook |
+| R2 | ≥ 10 lakh INR → compliance review | policy hook |
+| R3 | normal → allow; P1 account takeover / limit breach → block; other anomalies → hold | policy hook (v1.1.0 prompt) |
+| R4 | Structuring → compliance review | policy hook |
+
+**Prompt-engineering choices.** [Write] Few-shot selection, instruction order, format enforcement (JSON mode,
+schema in the prompt, one repair attempt), injection defences (narration marked untrusted).
+
+**Version diff.** `policy_validator` 1.0.0 → 1.1.0 adds only R3 (`diff` of the two files shows the R3 lines,
+version and changelog). [Write] Why the change was made.
+
+## Analyse (≈ 3 pages)
+
+**Golden set** (`data/golden_set.jsonl`, built from `data/golden_src/` by `tools/build_golden.py`, which checks
+every expected output against the schema and the rules). Difficulty: {'medium': 11, 'hard': 3, 'easy': 6}.
+
+| Prompt | edge | injection | missing_fields | normal | Total |
+|---|---|---|---|---|---|
+| anomaly_classifier | 0 | 1 | 1 | 4 | 6 |
+| case_summarizer | 0 | 0 | 0 | 3 | 3 |
+| policy_validator | 2 | 1 | 0 | 3 | 6 |
+| txn_extractor | 0 | 1 | 1 | 3 | 5 |
+| **Total** | 2 | 3 | 2 | 13 | **20** |
+
+Provenance: [Write] labelled by the author from the risk process; unstated values marked `# assumed`.
+
+**Evaluation set-up**
+
+| Model | Family | Provider | Model id | Quantisation | Price in / out (USD per M tokens) |
+|---|---|---|---|---|---|
+| qwen3.8-27b | Qwen | groq | `qwen/qwen3.8-27b` | provider-managed (not disclosed) | 0.8 / 4.0 |
+| gpt-oss-20b | OpenAI gpt-oss | groq | `openai/gpt-oss-20b` | MXFP4 (as released) | 0.17 / 0.36 |
+| deepseek-r1-8b | DeepSeek | ollama | `deepseek-r1:8b` | Q4_K_M (Ollama default) | 0 / 0 |
+
+Temperature 0, seed 42, one repair attempt; Groq models on hosted LPUs; DeepSeek on the author's Mac
+([Write] CPU/GPU, RAM). Groq runs on the free tier, so latency includes rate-limit waits.
+
+**Results (latest version of each prompt)**
+
+| Prompt | Model | Schema valid (1st pass / after repair) | Task metric | p50 / p95 latency (s) | Avg tokens in / out | Est. cost (USD) | Rule violations |
+|---|---|---|---|---|---|---|---|
+| anomaly_classifier | deepseek-r1-8b | 0.0 / 0.833 | macro_f1:anomaly_type = 0.8 | 130.288 / 158.165 | 5715 / 3339 | 0.0 | 0 |
+| anomaly_classifier | gpt-oss-20b | 1.0 / 1.0 | macro_f1:anomaly_type = 1.0 | 8.585 / 22.081 | 2768 / 203 | 0.00326 | 0 |
+| anomaly_classifier | qwen3.8-27b | 1.0 / 1.0 | macro_f1:anomaly_type = 1.0 | 12.068 / 26.079 | 2986 / 146 | 0.01783 | 0 |
+| case_summarizer | deepseek-r1-8b | 0.333 / 0.333 | macro_f1:customer_contact_required = 0.0 | 164.63 / 164.813 | 4162 / 3059 | 0.0 | 0 |
+| case_summarizer | gpt-oss-20b | 1.0 / 1.0 | macro_f1:customer_contact_required = 1.0 | 19.973 / 20.358 | 2434 / 202 | 0.00146 | 0 |
+| case_summarizer | qwen3.8-27b | 1.0 / 1.0 | macro_f1:customer_contact_required = 1.0 | 22.51 / 23.39 | 2622 / 161 | 0.00823 | 0 |
+| policy_validator | deepseek-r1-8b | 0.0 / 0.167 | macro_f1:action = 0.222 | 180.376 / 184.135 | 5934 / 4058 | 0.0 | 0 |
+| policy_validator | gpt-oss-20b | 1.0 / 1.0 | macro_f1:action = 1.0 | 23.708 / 24.215 | 2867 / 268 | 0.0035 | 0 |
+| policy_validator | qwen3.8-27b | 1.0 / 1.0 | macro_f1:action = 1.0 | 9.687 / 27.253 | 3111 / 219 | 0.02019 | 2 |
+| txn_extractor | deepseek-r1-8b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 63.094 / 64.585 | 2865 / 1318 | 0.0 | 0 |
+| txn_extractor | gpt-oss-20b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 22.964 / 23.387 | 2835 / 183 | 0.00274 | 0 |
+| txn_extractor | qwen3.8-27b | 1.0 / 1.0 | field_micro_f1 = 1.0 | 25.1 / 28.387 | 3080 / 209 | 0.01649 | 0 |
+
+**Version comparison**
+
+| Prompt | Model | Versions | Schema valid (1st pass) | Task metric | Avg input tokens | Rule violations |
+|---|---|---|---|---|---|---|
+| policy_validator | deepseek-r1-8b | 1.0.0 → 1.1.0 | 0.0 → 0.0 | 0.222 → 0.222 | 5844 → 5934 | 0 → 0 |
+| policy_validator | gpt-oss-20b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.4 → 1.0 | 2816 → 2867 | 3 → 0 |
+| policy_validator | qwen3.8-27b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.556 → 1.0 | 3058 → 3111 | 4 → 2 |
+
+**Error analysis.** [Write] with 2–3 annotated examples. Observations from the logs:
+
+* qwen3.8-27b, policy_validator 1.1.0, `val-001` and `val-005`: correct action but `escalation_team` omitted on
+  P1 (2 R1 violations); gpt-oss-20b names fraud-ops in every P1 case.
+* deepseek-r1-8b: 13 of 26 cases invalid after repair; all 13 used the full 2,048-token budget on every call
+  and returned no answer (reasoning consumed the budget). Its extractor outputs were all correct.
+* Before R3 (v1.0.0), both Groq models held P1 account-takeover/limit-breach cases instead of blocking them.
+
+**Migration plan / model selection.** Gates (`tools/report_tables.py`): first-pass validity ≥ 0.95, after
+repair ≥ 0.98, task-metric drop ≤ 0.02, no new rule violations.
+
+| Prompt | Task metric | first-pass ≥ 0.95 | after repair ≥ 0.98 | metric drop ≤ 0.02 | no new rule violations | Decision |
+|---|---|---|---|---|---|---|
+| anomaly_classifier | 1.0 → 1.0 | pass | pass | pass | pass | **go** |
+| case_summarizer | 1.0 → 1.0 | pass | pass | pass | pass | **go** |
+| policy_validator | 1.0 → 1.0 | pass | pass | pass | **FAIL** | no-go |
+| txn_extractor | 1.0 → 1.0 | pass | pass | pass | pass | **go** |
+
+[Write] Recommendation, rollback criteria, shadow/canary strategy, and prompt-variant changes it needs.
+
+## Reflect (≈ 1 page)
+
+[Write] Surprises across model families (reasoning vs instruct models with strict JSON); limits of a 20-case
+golden set and how to grow it; what production needs (monitoring, drift, prompt governance, cost);
+one thing you would do differently.
+
+## Declaration of AI-assistant use
+
+See README.

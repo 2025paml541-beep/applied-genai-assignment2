@@ -55,7 +55,7 @@ def validate_output(model_cls, text):
         return None, "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors())
 
 
-def run_case(prompt, client, case, repair=True):
+def run_case(prompt, client, case, repair=True, max_tokens=None):
     rec = dict(case_id=case["id"], category=case.get("category"), difficulty=case.get("difficulty"),
                input_valid=True, first_pass_valid=False, after_repair_valid=False, repaired=False,
                errors=[], input_tokens=0, output_tokens=0, latency_s=0.0, cost_usd=0.0, think_leak=False)
@@ -71,11 +71,15 @@ def run_case(prompt, client, case, repair=True):
     sw = prompt.switches
     call = dict(temperature=params.get("temperature", 0.0), max_tokens=params.get("max_tokens", 1024),
                 json_mode=bool(sw.get("json_mode")), strip_think=sw.get("strip_think_tags", True))
+    if max_tokens:                          # --max-tokens: overrides the registry budget, recorded in summary.csv
+        call["max_tokens"] = max_tokens
     if "reasoning_effort" in params:
         call["reasoning_effort"] = params["reasoning_effort"]
 
     def ask(msgs):
         r = client.chat(msgs, mock_output=case.get("expected"), **call)
+        if r.finish_reason == "length":
+            rec["truncated_calls"] = rec.get("truncated_calls", 0) + 1
         rec["input_tokens"] += r.input_tokens
         rec["output_tokens"] += r.output_tokens
         rec["latency_s"] += r.latency_s
@@ -87,12 +91,16 @@ def run_case(prompt, client, case, repair=True):
     obj, err = validate_output(prompt.output_model, r.text)
     rec["first_pass_valid"] = obj is not None
     if obj is None:
+        if r.finish_reason == "length":
+            err = f"truncated: max_tokens={call['max_tokens']} used up before the answer was complete ({err})"
         rec["errors"].append("first pass: " + err)
         if repair:
             rec["repaired"] = True
             r2 = ask(messages + [{"role": "assistant", "content": r.text},
                                  {"role": "user", "content": REPAIR_MSG.format(errors=err)}])
             obj, err = validate_output(prompt.output_model, r2.text)
+            if obj is None and r2.finish_reason == "length":
+                err = f"truncated: max_tokens={call['max_tokens']} used up before the answer was complete ({err})"
             if obj is None:
                 rec["errors"].append("after repair: " + err)
             r = r2
@@ -108,14 +116,14 @@ def run_case(prompt, client, case, repair=True):
     return rec, out
 
 
-def evaluate(model_name, prompt_id, version, cases, repair=True):
+def evaluate(model_name, prompt_id, version, cases, repair=True, max_tokens=None):
     reg = Registry()
     prompt = reg.get(prompt_id, version, model=model_name)
     client = ModelClient(model_name)
     spec_eval = prompt.spec.get("eval") or {}
     recs, scores = [], []
     for case in cases:
-        rec, out = run_case(prompt, client, case, repair)
+        rec, out = run_case(prompt, client, case, repair, max_tokens)
         if rec["input_valid"]:
             sc = score_case(spec_eval, case.get("expected"), out)
             rec["scores"] = {k: (list(v) if isinstance(v, tuple) else v) for k, v in sc.items()}
@@ -135,7 +143,7 @@ def evaluate(model_name, prompt_id, version, cases, repair=True):
     summary = dict(
         run_at=dt.datetime.now().isoformat(timespec="seconds"), model=model_name,
         model_id=client.cfg["model_id"], provider=client.cfg["provider"], prompt=prompt_id, version=prompt.version,
-        cases=len(recs), input_rejected=len(recs) - len(called),
+        cases=len(recs), input_rejected=len(recs) - len(called), max_tokens_override=max_tokens or "",
         schema_valid_first_pass=round(sum(r["first_pass_valid"] for r in called) / n, 3),
         schema_valid_after_repair=round(sum(r["after_repair_valid"] for r in called) / n, 3),
         latency_p50_s=percentile(lat, 0.5), latency_p95_s=percentile(lat, 0.95),
@@ -144,6 +152,7 @@ def evaluate(model_name, prompt_id, version, cases, repair=True):
         total_cost_usd=round(sum(r["cost_usd"] for r in called), 5),
         think_leaks=sum(r["think_leak"] for r in called),
         rule_violations=sum(len(r.get("rule_violations") or []) for r in called),
+        truncated_calls=sum(r.get("truncated_calls", 0) for r in called),
         **aggregate(scores),
     )
     return summary
@@ -169,6 +178,7 @@ def main():
     ap.add_argument("--golden", default=str(GOLDEN))
     ap.add_argument("--no-repair", action="store_true")
     ap.add_argument("--limit", type=int, help="first N cases per prompt (quick check)")
+    ap.add_argument("--max-tokens", type=int, help="override the prompts' max_tokens (e.g. 8192 for reasoning models); recorded in summary.csv")
     a = ap.parse_args()
     reg = Registry()
     golden = load_golden(a.golden)
@@ -185,7 +195,7 @@ def main():
                 continue
             for v in versions:
                 print(f"== {m} | {pid}@{v or 'latest'} | {len(cases)} cases")
-                s = evaluate(m, pid, v, cases, repair=not a.no_repair)
+                s = evaluate(m, pid, v, cases, repair=not a.no_repair, max_tokens=a.max_tokens)
                 print("   " + json.dumps({k: s[k] for k in ("schema_valid_first_pass", "schema_valid_after_repair",
                                                             "latency_p50_s", "latency_p95_s")}))
                 rows.append(s)

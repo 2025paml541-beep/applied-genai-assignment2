@@ -44,6 +44,7 @@ class Reply:
     latency_s: float
     cost_usd: float
     had_think: bool
+    finish_reason: str = ""          # "length" = the max_tokens budget ran out before the answer finished
 
 
 class ModelClient:
@@ -70,6 +71,7 @@ class ModelClient:
         if self.name == "mock":
             raw = json.dumps(mock_output) if mock_output is not None else "{}"
             it, ot = sum(len(m["content"]) // 4 for m in messages), len(raw) // 4
+            finish = "stop"
         else:
             kw = dict(model=self.cfg["model_id"], messages=messages, temperature=temperature,
                       max_tokens=max_tokens, seed=CONFIG["defaults"]["seed"])
@@ -79,13 +81,14 @@ class ModelClient:
                 kw["reasoning_effort"] = extra["reasoning_effort"]
             r = self.api.chat.completions.create(**kw)
             raw = r.choices[0].message.content or ""
+            finish = r.choices[0].finish_reason or ""
             it, ot = (r.usage.prompt_tokens, r.usage.completion_tokens) if r.usage else (0, 0)
         dt = time.perf_counter() - t0
         had_think = "<think>" in raw
         text = THINK_RE.sub("", raw).strip() if strip_think else raw
         price = self.cfg.get("price_per_mtok") or {"input": 0, "output": 0}
         cost = it / 1e6 * price["input"] + ot / 1e6 * price["output"]
-        return Reply(text, raw, it, ot, dt, cost, had_think)
+        return Reply(text, raw, it, ot, dt, cost, had_think, finish)
 
 
 def extract_json(text: str):
