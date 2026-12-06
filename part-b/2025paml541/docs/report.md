@@ -117,7 +117,7 @@ Provenance: [Write] labelled by the author from the risk process; unstated value
 | deepseek-r1-8b | DeepSeek | ollama | `deepseek-r1:8b` | Q4_K_M (Ollama default) | 0 / 0 |
 
 Temperature 0, seed 42, one repair attempt; Groq models on hosted LPUs; DeepSeek on the author's Mac
-([Write] CPU/GPU, RAM). Groq runs on the free tier, so latency includes rate-limit waits.
+(Mac mini, Apple M6, 12 cores: 2 Super, 4 Performance, 6 Efficiency; 32 GB RAM; DeepSeek-R1 8B through Ollama at Q4_K_M). Groq runs on the free tier, so latency includes rate-limit waits.
 
 **Results (latest version of each prompt)**
 
