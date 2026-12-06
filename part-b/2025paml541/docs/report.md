@@ -38,7 +38,7 @@ API transaction event ─► txn_extractor ─► TransactionFacts
 required metadata; `Registry().get(id, version, model)` returns the latest version by default and merges the
 model's variant (call parameters such as `max_tokens`, `reasoning_effort`, and switches such as `json_mode`,
 `strip_think_tags`). Templates are Jinja2 with typed variables; the output JSON schema is rendered from the
-Pydantic model. Versioning policy: [Write] (e.g. new rule = minor, wording fix = patch).
+Pydantic model. Versioning policy (semver): a new or changed rule is a minor version, a wording fix is a patch, and a schema change is a major version. Adding R3 to `policy_validator` was therefore 1.0.0 → 1.1.0.
 
 **Prompt inventory**
 
