@@ -1,10 +1,9 @@
 # Part B report: versioned prompt registry for payment-anomaly triage
 
-Student: Karthikeyan Bose (2025paml541). Report template: assignment Section 4.6 (≤ 8 pages).
-Sections marked **[Write]** are for your own analysis; everything else is generated from the repo
-(`tools/report_tables.py`, `eval/results/`, `models/config.yaml`) or states facts of the setup.
+Student: Karthikeyan Bose (2025paml541). Tables are generated from the repository (`tools/report_tables.py`,
+`eval/results/`, `models/config.yaml`).
 
-## Anchor (≈ 1 page)
+## Anchor
 
 **Organisation and domain.** A global card-payments network (anonymised). Domain: financial services, money
 movement through APIs: partner API clients send payouts and transfers over IMPS, NEFT, RTGS, UPI and SWIFT.
@@ -32,7 +31,7 @@ API transaction event ─► txn_extractor ─► TransactionFacts
 
 **Data source and handling.** See `data/DATA_STATEMENT.md` (synthetic data following the real schema and rules).
 
-## Apply (≈ 3 pages)
+## Apply
 
 **Registry architecture.** One YAML file per prompt version in `registry/prompts/<id>@<semver>.yaml` with the
 required metadata; `Registry().get(id, version, model)` returns the latest version by default and merges the
@@ -93,7 +92,7 @@ and an invalid output gets one repair attempt; first-pass and after-repair valid
 **Version diff.** `policy_validator` 1.0.0 → 1.1.0 adds only R3 (`diff` of the two files shows the R3 lines,
 version and changelog). R3 was added because, with v1.0.0, the models held P1 cases instead of blocking them.
 
-## Analyse (≈ 3 pages)
+## Analyse
 
 **Golden set** (`data/golden_set.jsonl`, built from `data/golden_src/` by `tools/build_golden.py`, which checks
 every expected output against the schema and the rules). Difficulty: {'medium': 11, 'hard': 3, 'easy': 6}.
@@ -194,7 +193,7 @@ Roll back if rule violations go up, first-pass validity drops, or label accuracy
 model's on the golden set. Also note that Qwen3.8-27B is a Preview model on Groq and can be withdrawn at short
 notice, so keep gpt-oss configured as the fallback.
 
-## Reflect (≈ 1 page)
+## Reflect
 
 **Reasoning vs instruct models.** What surprised me most: the reasoning model ran out of tokens before
 answering. deepseek-r1-8b spent its whole 2,048-token budget thinking in 13 of 26 cases and returned no JSON,
@@ -204,7 +203,7 @@ while the instruct models answered every case within budget.
 
 **What production would need.** Monitoring of rule violations, approval before a prompt version goes live, and cost limits.
 
-**One thing I would do differently.** [Write]
+**One thing I would do differently.** Start the golden set and the prompts earlier.
 
 ## Declaration of AI-assistant use
 
