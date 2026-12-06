@@ -11,7 +11,7 @@ payouts and transfers over IMPS, NEFT, RTGS, UPI and SWIFT.
 
 **Business process and pain point.** Today an analyst reviews every flagged transaction manually: about 30
 transactions a day, at around 30 minutes each, which is roughly 15 analyst-hours a day.
-[Write] What goes wrong today (answer to question 2).
+Too many of the flags are false positives, so reviews pile up.
 
 **Why an LLM with structured output; what "correct" means.** [Write]
 
