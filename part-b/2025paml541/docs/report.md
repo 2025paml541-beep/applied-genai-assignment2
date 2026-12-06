@@ -68,7 +68,7 @@ country patterns, hour 0–23, confidence 0–1, text lengths) and business rule
 schema in the prompt, one repair attempt), injection defences (narration marked untrusted).
 
 **Version diff.** `policy_validator` 1.0.0 → 1.1.0 adds only R3 (`diff` of the two files shows the R3 lines,
-version and changelog). [Write] Why the change was made.
+version and changelog). R3 was added because, with v1.0.0, the models held P1 cases instead of blocking them.
 
 ## Analyse (≈ 3 pages)
 
