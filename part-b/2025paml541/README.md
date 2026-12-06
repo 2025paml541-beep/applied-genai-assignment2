@@ -81,7 +81,9 @@ An AI coding assistant (Claude) was used in this part, as follows:
 * **Formatting:** turning my rough labelled examples and analyst notes into golden-set YAML files. Values
   I did not state were filled with plausible synthetic values and marked `# assumed` in `data/golden_src/`.
 * **Running:** executing the evaluation on the Groq-hosted models and generating the result tables.
+* **Report:** assembling `docs/report.md` and `report.pdf`: generated tables and setup facts, and turning my
+  answers to the report questions into prose, with factual figures from the evaluation logs added.
 
 The use case, business rules and their thresholds, the labels and analyst notes in the golden set, the
-prompt instructions and few-shot examples, the analysis and the report are my own work.
+prompt instructions and few-shot examples, and the analysis and conclusions in the report are my own work.
 
