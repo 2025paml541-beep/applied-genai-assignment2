@@ -184,7 +184,11 @@ repair ≥ 0.98, task-metric drop ≤ 0.02, no new rule violations.
 | policy_validator | 1.0 → 1.0 | pass | pass | pass | **FAIL** | no-go |
 | txn_extractor | 1.0 → 1.0 | pass | pass | pass | pass | **go** |
 
-[Write] Model per step, based on the final run.
+**Model selection: gpt-oss-20b for all four steps.** In the final run gpt-oss-20b scores 1.0 on every headline
+metric with no rule violations, including naming fraud-ops on every P1 case, where qwen3.8-27b breaks R1
+twice. It is about six times cheaper per run (e.g. extractor 0.00274 vs 0.01649 USD for the same cases), with
+similar latency on Groq. deepseek-r1-8b is not used: with a 2,048-token budget it failed to return an answer in
+half of the cases.
 
 Roll back if rule violations go up, first-pass validity drops, or label accuracy falls below the current
 model's on the golden set. Also note that Qwen3.8-27B is a Preview model on Groq and can be withdrawn at short
