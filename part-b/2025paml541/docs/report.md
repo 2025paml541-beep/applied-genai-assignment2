@@ -106,7 +106,7 @@ every expected output against the schema and the rules). Difficulty: {'medium': 
 | txn_extractor | 0 | 1 | 1 | 3 | 5 |
 | **Total** | 2 | 3 | 2 | 13 | **20** |
 
-Provenance: [Write] labelled by the author from the risk process; unstated values marked `# assumed`.
+Provenance: the labels come from the author's own experience of the risk-review process. Values the author did not state were filled with plausible synthetic values and marked `# assumed`; every case is checked against the schemas and rules R1–R4 and C1 by `tools/build_golden.py`.
 
 **Evaluation set-up**
 
