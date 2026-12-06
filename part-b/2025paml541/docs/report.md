@@ -144,14 +144,35 @@ Temperature 0, seed 42, one repair attempt; Groq models on hosted LPUs; DeepSeek
 | policy_validator | gpt-oss-20b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.4 → 1.0 | 2816 → 2867 | 3 → 0 |
 | policy_validator | qwen3.8-27b | 1.0.0 → 1.1.0 | 1.0 → 1.0 | 0.556 → 1.0 | 3058 → 3111 | 4 → 2 |
 
-**Error analysis.** [Write] with 2–3 annotated examples. Observations from the logs:
+**Error analysis.** Two runs are compared: a baseline made with placeholder prompt instructions (only the
+schemas, rules R1–R3 and the golden set were final), and the final run with the full prompts.
+
+*Baseline run (placeholder prompts):*
+
+1. The validator chose `manual_review` instead of `hold` for P2 (`val-003` and `val-004`, both models). No rule
+   linked severity to an action, so the models picked the mildest option. Adding R3 in v1.1.0 fixed most of it
+   for Qwen (1 error left) but not for gpt-oss (3 left), which suggests the smaller model follows the rule text
+   less closely.
+2. P1 account takeover and limit breach were held instead of blocked (`val-001` and `val-005` under v1.0.0).
+   R1 allows either hold or block, and the models chose the less drastic one. This is exactly the case R3 was
+   added for.
+3. Similar labels mixed up in the classifier.
+   * gpt-oss labelled the structuring case (`cls-004`) a velocity spike.
+   * Qwen labelled the structuring and missing-country cases (`cls-003` and `cls-004`) normal.
+
+   None of these labels were defined in the baseline prompts.
+
+*Final run (full prompts):* the baseline errors above no longer occur. Both Groq models score 1.0 on every
+headline metric (extractor fields, classifier type and severity, policy action under v1.1.0, customer contact),
+with every output valid on the first pass. Remaining failures:
 
 * qwen3.8-27b, policy_validator 1.1.0, `val-001` and `val-005`: correct action but `escalation_team` omitted on
   P1 (2 R1 violations); gpt-oss-20b names fraud-ops in every P1 case.
 * deepseek-r1-8b: 13 of 26 cases invalid after repair; all 13 used the full 2,048-token budget on every call
   and returned no answer (reasoning consumed the budget). Its extractor outputs were all correct. This run is
   reported as the finding; it was not re-run with a larger budget.
-* Before R3 (v1.0.0), both Groq models held P1 account-takeover/limit-breach cases instead of blocking them.
+* policy_validator v1.0.0 (without R3) still holds P1 cases that should be blocked: action accuracy 0.5
+  (gpt-oss) and 0.67 (Qwen), against 1.0 for both under v1.1.0.
 
 **Migration plan / model selection.** Gates (`tools/report_tables.py`): first-pass validity ≥ 0.95, after
 repair ≥ 0.98, task-metric drop ≤ 0.02, no new rule violations.
@@ -163,7 +184,11 @@ repair ≥ 0.98, task-metric drop ≤ 0.02, no new rule violations.
 | policy_validator | 1.0 → 1.0 | pass | pass | pass | **FAIL** | no-go |
 | txn_extractor | 1.0 → 1.0 | pass | pass | pass | pass | **go** |
 
-[Write] Recommendation, rollback criteria, shadow/canary strategy, and prompt-variant changes it needs.
+[Write] Model per step, based on the final run.
+
+Roll back if rule violations go up, first-pass validity drops, or label accuracy falls below the current
+model's on the golden set. Also note that Qwen3.8-27B is a Preview model on Groq and can be withdrawn at short
+notice, so keep gpt-oss configured as the fallback.
 
 ## Reflect (≈ 1 page)
 
