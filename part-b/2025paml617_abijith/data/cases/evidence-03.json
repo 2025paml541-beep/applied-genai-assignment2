@@ -1,0 +1,13 @@
+{
+  "id": "evidence-03",
+  "prompt_id": "rerun_evidence",
+  "category": "ambiguous",
+  "input": {
+    "scope": "batch_rerun",
+    "events": [
+      {"event_id": "KC-01", "message": "Destination transaction opened; commit status is unavailable."},
+      {"event_id": "KC-02", "message": "Run stopped because the required upstream settlement partition did not arrive."}
+    ]
+  },
+  "expected": {"failure_code": "upstream_missing", "checkpoint": null, "source_refs": ["KC-02"]}
+}

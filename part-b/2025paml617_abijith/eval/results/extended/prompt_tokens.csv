@@ -1,0 +1,6 @@
+prompt_id,version,current,tokens
+rerun_approval,1.0.0,true,1266
+rerun_evidence,1.0.0,true,1006
+rerun_handoff,1.0.0,true,1098
+rerun_readiness,1.0.0,false,833
+rerun_readiness,1.1.0,true,904

@@ -1,0 +1,5 @@
+pydantic>=2,<3
+Jinja2>=3,<4
+PyYAML>=6,<7
+requests>=2,<3
+tokenizers>=0.20,<1

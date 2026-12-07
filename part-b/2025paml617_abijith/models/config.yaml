@@ -1,0 +1,26 @@
+qwen3:1.7b:
+  family: qwen
+  endpoint: http://localhost:11434
+  think: false
+  quantisation: Q4_K_M
+qwen3:4b:
+  family: qwen
+  endpoint: http://localhost:11434
+  think: false
+  quantisation: Q4_K_M
+deepseek-r1:8b:
+  family: deepseek
+  endpoint: http://localhost:11434
+  strip_think: true
+  quantisation: Q4_K_M
+  include_by_default: false
+deepseek-r1:14b-lmstudio-q4-k-m:
+  family: deepseek
+  endpoint: http://localhost:11434
+  strip_think: true
+  quantisation: Q4_K_M
+gpt-oss:20b:
+  family: gpt-oss
+  endpoint: http://localhost:11434
+  think: low
+  quantisation: MXFP4

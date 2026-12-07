@@ -1,0 +1,24 @@
+{
+  "id": "approval-302",
+  "prompt_id": "rerun_approval",
+  "category": "routine",
+  "input": {
+    "run_id": "RUN-302",
+    "readiness_decision": "hold",
+    "operator_id": "OP-302",
+    "change_window": "open",
+    "approval": {
+      "approval_id": "APR-432",
+      "run_id": "RUN-302",
+      "approver_id": "OP-382",
+      "approver_role": "duty_manager",
+      "state": "current"
+    },
+    "ticket_note": "The window is open. A late readiness check placed the packet on hold."
+  },
+  "expected": {
+    "decision": "hold",
+    "reason_code": "readiness_hold",
+    "approval_ref": null
+  }
+}

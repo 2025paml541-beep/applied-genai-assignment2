@@ -1,0 +1,21 @@
+{
+  "id": "handoff-401",
+  "prompt_id": "rerun_handoff",
+  "category": "routine",
+  "input": {
+    "run_id": "RUN-401",
+    "approval": {
+      "decision": "authorized",
+      "reason_code": "approval_valid",
+      "approval_ref": "APR-441"
+    },
+    "reason_context": "A release operator is taking over after a shift change."
+  },
+  "expected": {
+    "run_id": "RUN-401",
+    "status": "authorized",
+    "receiving_queue": "release_ops",
+    "next_step": "confirm_live_controls",
+    "approval_ref": "APR-441"
+  }
+}

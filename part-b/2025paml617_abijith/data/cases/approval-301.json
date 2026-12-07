@@ -1,0 +1,24 @@
+{
+  "id": "approval-301",
+  "prompt_id": "rerun_approval",
+  "category": "routine",
+  "input": {
+    "run_id": "RUN-301",
+    "readiness_decision": "ready",
+    "operator_id": "OP-301",
+    "change_window": "open",
+    "approval": {
+      "approval_id": "APR-431",
+      "run_id": "RUN-301",
+      "approver_id": "OP-381",
+      "approver_role": "duty_manager",
+      "state": "current"
+    },
+    "ticket_note": "Finance snapshot rebuild is ready. Independent approval is attached."
+  },
+  "expected": {
+    "decision": "authorized",
+    "reason_code": "approval_valid",
+    "approval_ref": "APR-431"
+  }
+}

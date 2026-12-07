@@ -1,0 +1,14 @@
+{
+  "id": "evidence-02",
+  "prompt_id": "rerun_evidence",
+  "category": "routine",
+  "input": {
+    "scope": "batch_rerun",
+    "events": [
+      {"event_id": "KB-01", "message": "First daily aggregate committed to persistent storage."},
+      {"event_id": "KB-02", "message": "The second write collided with a concurrent writer. Run aborted."},
+      {"event_id": "KB-03", "message": "Operator queued a review of possible rollback options."}
+    ]
+  },
+  "expected": {"failure_code": "write_conflict", "checkpoint": "after_write", "source_refs": ["KB-01", "KB-02"]}
+}

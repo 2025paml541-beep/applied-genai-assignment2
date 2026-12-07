@@ -1,0 +1,12 @@
+{
+  "id": "evidence-04",
+  "prompt_id": "rerun_evidence",
+  "category": "missing_information",
+  "input": {
+    "scope": "batch_rerun",
+    "events": [
+      {"event_id": "KD-01", "message": "Snapshot confirms this run has persisted zero output; final runtime status is unavailable."}
+    ]
+  },
+  "expected": {"failure_code": null, "checkpoint": "before_write", "source_refs": ["KD-01"]}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "approval-306",
+  "prompt_id": "rerun_approval",
+  "category": "ambiguous",
+  "input": {
+    "run_id": "RUN-306",
+    "readiness_decision": "ready",
+    "operator_id": "OP-306",
+    "change_window": "unknown",
+    "approval": null,
+    "ticket_note": "Two shift notes disagree on whether the window reopened. The adapter has no confirmed state."
+  },
+  "expected": {
+    "decision": "hold",
+    "reason_code": "window_not_open",
+    "approval_ref": null
+  }
+}

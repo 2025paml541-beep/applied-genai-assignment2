@@ -149,7 +149,7 @@ class LLMClient:
 
     # ---------------- provider requests
     def _request_ollama(self, messages, p):
-        body = dict(model=self.model, messages=messages, stream=False, think=False,
+        body = dict(model=self.model, messages=messages, stream=False, think=p.get("think", False),
                     options=dict(temperature=p["temperature"], seed=p["seed"], num_predict=p["max_tokens"],
                                  num_ctx=p["num_ctx"], top_k=1 if p["temperature"] == 0 else 40))
         if p.get("json"):
@@ -182,7 +182,7 @@ class LLMClient:
     # ---------------- public API
     def chat(self, messages: list[dict], *, use_cache: bool | None = None, json_mode=False, tag: str = "",
              **overrides) -> LLMResult:
-        """Send a chat request. `overrides` may set temperature, seed, max_tokens, num_ctx."""
+        """Send a chat request. Overrides may set temperature, seed, max_tokens, num_ctx and Ollama's think setting."""
         params = {**self.defaults, **overrides, "json": json_mode}
         use_cache = self.cache_enabled if use_cache is None else use_cache
         key = self._key(messages, params)

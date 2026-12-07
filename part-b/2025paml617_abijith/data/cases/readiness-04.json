@@ -1,0 +1,12 @@
+{
+  "id": "readiness-04",
+  "prompt_id": "rerun_readiness",
+  "category": "precedence",
+  "input": {
+    "evidence": {"failure_code": "write_conflict", "checkpoint": "after_write", "source_refs": ["LK-15"]},
+    "dataset_tier": "standard",
+    "idempotency_verified": false,
+    "reconciliation_passed": false
+  },
+  "expected": {"decision": "escalate", "reason_code": "post_write_safety"}
+}

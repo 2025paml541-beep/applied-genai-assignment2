@@ -1,0 +1,74 @@
+{
+  "started_at_utc": "2026-12-07T07:02:21.560264+00:00",
+  "finished_at_utc": "2026-12-07T07:05:07.147769+00:00",
+  "model": {
+    "name": "gpt-oss:20b",
+    "model": "gpt-oss:20b",
+    "modified_at": "2026-12-07T11:16:42.5611294+05:30",
+    "size": 13793441566,
+    "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "details": {
+      "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+      "format": "gguf",
+      "family": "gpt-oss",
+      "families": [
+        "gpt-oss"
+      ],
+      "parameter_size": "20.9B",
+      "quantization_level": "MXFP4",
+      "context_length": 131072,
+      "embedding_length": 2880,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "endpoint": "http://localhost:11434",
+  "gold_sha256": "1486872d388ca3f4c84e9d84d78ef131f72a7b19ce5f30f0a14f19ce49e9d290",
+  "settings": {
+    "rerun_approval@1.0.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      },
+      "think": "low"
+    },
+    "rerun_evidence@1.0.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      },
+      "think": "low"
+    },
+    "rerun_handoff@1.0.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      },
+      "think": "low"
+    },
+    "rerun_readiness@1.0.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      },
+      "think": "low"
+    },
+    "rerun_readiness@1.1.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      },
+      "think": "low"
+    }
+  },
+  "cases": 30
+}

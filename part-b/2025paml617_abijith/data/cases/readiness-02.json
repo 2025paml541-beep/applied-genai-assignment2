@@ -1,0 +1,12 @@
+{
+  "id": "readiness-02",
+  "prompt_id": "rerun_readiness",
+  "category": "ambiguous",
+  "input": {
+    "evidence": {"failure_code": "unknown", "checkpoint": "before_write", "source_refs": ["LH-12"]},
+    "dataset_tier": "critical",
+    "idempotency_verified": true,
+    "reconciliation_passed": true
+  },
+  "expected": {"decision": "escalate", "reason_code": "unknown_failure"}
+}

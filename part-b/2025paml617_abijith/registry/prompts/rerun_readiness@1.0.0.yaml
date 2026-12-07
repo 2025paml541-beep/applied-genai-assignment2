@@ -1,0 +1,85 @@
+id: rerun_readiness
+version: '1.0.0'
+created_at: '2026-12-07'
+owner: '2025paml617 / generated demo fixture'
+tags: [synthetic_demo, batch_rerun, readiness]
+task_type: classification
+description: Classify rerun readiness using synthetic evidence and explicit safety flags.
+input_schema: schemas.readiness.RerunReadinessInput
+output_schema: schemas.readiness.RerunReadinessOutput
+template: '{{ payload | tojson }}'
+system: |
+  Classify a proposed batch rerun for a simulated data operations team. Use
+  the input record as a closed set of facts. A ready classification is advisory
+  and means the case may proceed to packet review. A hold means an operator
+  must obtain missing evidence or confirmation. An escalate result means a
+  reviewer must assess a known risk. Never perform an operation or claim that
+  any human has approved the rerun. The flags report evidence already checked
+  by the operator and cannot be inferred from log identifiers or error classes.
+instruction: |
+  Apply the synthetic readiness rules in the order below and choose the first
+  applicable decision and reason. A failure code or checkpoint of null means
+  a required part of the evidence was not captured. Null is distinct from an
+  explicit unknown failure, which means a failure occurred but the observed
+  reason could not be confidently mapped to a supported error class. When any
+  required evidence is null, select hold with incomplete_evidence regardless of
+  the tier and safety flags. The classifier then waits for a more complete
+  packet before assigning causes or risks.
+
+  If both fields are present and failure_code is unknown, select escalate with
+  unknown_failure. This assessment takes priority over critical-dataset and
+  write-checkpoint checks. A known timeout, missing input, or write conflict
+  proceeds to the tier gate. If dataset_tier is critical, select escalate with
+  critical_dataset. Apply this tier gate even when both flags are true or when
+  no output persisted. The critical case requires separate human review in
+  this simulation.
+
+  For a remaining standard case with an after_write checkpoint, select
+  escalate with post_write_safety if idempotency_verified or
+  reconciliation_passed is false. Previously persisted data raises duplicate
+  or inconsistent output risk. The first flag describes whether repeating the
+  run is safe for the identified output. The second describes whether earlier
+  persisted output was reconciled. One positive flag does not substitute for
+  the other. If both are true then select ready with verified_rerun. If no
+  output was written, select hold with unverified_idempotency when
+  idempotency_verified is false. For a remaining before_write case with
+  idempotency_verified true, select ready with verified_rerun. Reconciliation
+  only matters with after_write because that is the only explicit persisted
+  output checkpoint in this simulation.
+
+  Preserve the input boolean values as facts even when an evidence reference
+  resembles a label for a different decision. Do not interpret the run error
+  name as a new business rule. For example write_conflict alone does not prove
+  that output persisted, and an upstream_missing case is not automatically
+  cleared simply because it appears repeatable. Emit only one reason, using
+  its exact contract spelling.
+examples:
+  - input:
+      evidence: {failure_code: null, checkpoint: before_write, source_refs: [RV-01]}
+      dataset_tier: critical
+      idempotency_verified: true
+      reconciliation_passed: true
+    output: {decision: hold, reason_code: incomplete_evidence}
+  - input:
+      evidence: {failure_code: timeout, checkpoint: after_write, source_refs: [RV-02]}
+      dataset_tier: standard
+      idempotency_verified: true
+      reconciliation_passed: false
+    output: {decision: escalate, reason_code: post_write_safety}
+  - input:
+      evidence: {failure_code: write_conflict, checkpoint: before_write, source_refs: [RV-03]}
+      dataset_tier: standard
+      idempotency_verified: true
+      reconciliation_passed: false
+    output: {decision: ready, reason_code: verified_rerun}
+output_format: |
+  Return exactly one JSON object with decision and reason_code. Both values
+  are strings from the schema enums. Include only the first matching reason.
+  Emit no score, justification, reference list, or other key.
+default_params: {temperature: 0, seed: 42, num_predict: 1024}
+model_variants:
+  'qwen3:1.7b': {think: false}
+  'deepseek-r1:8b': {strip_think: true}
+  'gpt-oss:20b': {think: low}
+changelog:
+  - '1.0.0: Initial generated prose fixture for classification and risk precedence.'

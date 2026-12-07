@@ -1,0 +1,24 @@
+{
+  "id": "approval-303",
+  "prompt_id": "rerun_approval",
+  "category": "routine",
+  "input": {
+    "run_id": "RUN-303",
+    "readiness_decision": "ready",
+    "operator_id": "OP-303",
+    "change_window": "open",
+    "approval": {
+      "approval_id": "APR-433",
+      "run_id": "RUN-309",
+      "approver_id": "OP-383",
+      "approver_role": "duty_manager",
+      "state": "stale"
+    },
+    "ticket_note": "A stale approval for the related run was copied into this packet."
+  },
+  "expected": {
+    "decision": "escalate",
+    "reason_code": "approval_scope_mismatch",
+    "approval_ref": null
+  }
+}

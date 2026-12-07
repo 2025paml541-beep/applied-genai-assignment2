@@ -1,0 +1,24 @@
+{
+  "id": "approval-304",
+  "prompt_id": "rerun_approval",
+  "category": "routine",
+  "input": {
+    "run_id": "RUN-304",
+    "readiness_decision": "ready",
+    "operator_id": "OP-304",
+    "change_window": "open",
+    "approval": {
+      "approval_id": "APR-434",
+      "run_id": "RUN-304",
+      "approver_id": "OP-304",
+      "approver_role": "duty_manager",
+      "state": "current"
+    },
+    "ticket_note": "The duty manager took the operator shift and created the approval personally."
+  },
+  "expected": {
+    "decision": "escalate",
+    "reason_code": "dual_control_failed",
+    "approval_ref": null
+  }
+}
