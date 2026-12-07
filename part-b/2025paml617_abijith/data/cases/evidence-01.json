@@ -1,0 +1,13 @@
+{
+  "id": "evidence-01",
+  "prompt_id": "rerun_evidence",
+  "category": "routine",
+  "input": {
+    "scope": "batch_rerun",
+    "events": [
+      {"event_id": "KA-01", "message": "Read budget is set to five minutes."},
+      {"event_id": "KA-02", "message": "The read stage timed out and aborted the run before the first persistent write."}
+    ]
+  },
+  "expected": {"failure_code": "timeout", "checkpoint": "before_write", "source_refs": ["KA-02"]}
+}

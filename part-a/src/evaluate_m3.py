@@ -171,8 +171,11 @@ def judge_one(client, question, candidate, excerpts):
     num_ctx = 8192 if context_tokens <= 8192 else 32768
     if context_tokens > num_ctx:
         raise ValueError("Cited excerpts exceed the judge context budget")
-    for limit in (160, 320):
-        result = client.chat(messages, json_mode=True, max_tokens=limit, num_ctx=num_ctx, tag="E5")
+    reasoning = "gpt-oss" in client.model.casefold()
+    limits = (1024, 2048) if reasoning else (160, 320)
+    options = {"think": "low"} if reasoning and client.provider == "ollama" else {}
+    for limit in limits:
+        result = client.chat(messages, json_mode=True, max_tokens=limit, num_ctx=num_ctx, tag="E5", **options)
         try:
             verdict = json.loads(result.text)
         except json.JSONDecodeError:

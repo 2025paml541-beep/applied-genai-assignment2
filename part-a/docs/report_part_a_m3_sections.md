@@ -30,7 +30,18 @@ Test table Recall@5 improved from 3/10 to 8/10 with multimodal retrieval. The fi
 
 The evaluator calls M2's shared LLM client with a frozen prompt and validates the judge's JSON response. Correctness compares the candidate with the golden answer, allowing semantically equivalent phrasing. Faithfulness checks the material claims against the exact excerpts behind the citations. A correct uncited answer fails faithfulness. An incomplete answer can pass faithfulness if everything it says is supported. A refusal on these answerable questions fails both. Judge errors are tracked independently and excluded from score denominators.
 
-The evaluation compares the default chunk-based path and the whole-page baseline. The 12 [calibration cases](../data/judge_calibration.jsonl) are manually labelled examples drawn from the golden references. The final answer run has 92 baseline replies, with resolved citations in 46/46 chunk replies and 43/46 whole-page replies. Correctness, faithfulness and calibration agreement are pending grading with the Groq judge used for M4.
+The evaluation compares the default chunk-based path and the whole-page baseline. The answer run has 92 baseline replies, with resolved citations in 46/46 chunk replies and 43/46 whole-page replies. The judge used local Ollama `gpt-oss:20b` (MXFP4, low reasoning effort, temperature 0, seed 42) with the shared M3 rubric. M4 used a separately calibrated hosted 120B judge for its own answers.
+
+On the 12 manually labelled [calibration cases](../data/judge_calibration.jsonl), the local judge agreed on **12/12 for correctness** and **10/12 for faithfulness**. In cases 04 (`b03`) and 11 (`b17`), it treated incomplete service lists as unfaithful even though the claims made were supported. This can undercount faithfulness for partial answers.
+
+| Split | Context | Correct | Faithful with resolved citation |
+| --- | --- | ---: | ---: |
+| All | Chunks | 36/46 (78.3%) | 35/46 (76.1%) |
+| All | Whole pages | 39/46 (84.8%) | 31/46 (67.4%) |
+| Test | Chunks | 20/26 (76.9%) | 19/26 (73.1%) |
+| Test | Whole pages | 21/26 (80.8%) | 19/26 (73.1%) |
+
+All 92 answers received valid verdicts. The test split differed by one correct answer between the two conditions and tied on citation-checked faithfulness. [Per-answer verdicts and calibration records](../results/m3-qwen3-1.7b/judge.jsonl)
 
 ## E6 · Latency, consistency and tokens
 
@@ -69,14 +80,16 @@ The default E6 run uses the baseline prompt. The M4 report documents the separat
 
 The final M3 answer artifacts are in [results/m3-qwen3-1.7b](../results/m3-qwen3-1.7b/). Ollama served `qwen3:1.7b` at temperature 0 and seed 42. The folder contains the [answers](../results/m3-qwen3-1.7b/answers.jsonl), [query log](../results/m3-qwen3-1.7b/queries.csv) and [benchmark summary](../results/m3-qwen3-1.7b/benchmark_summary.json). The answer-independent [retrieval results](../results/m3/retrieval.jsonl) are in `results/m3/`.
 
-From `part-a/`, install the project requirements, configure Ollama, and set `GROQ_API_KEY` in the ignored `.env` file for the judge. Use a fresh directory for a full reproduction. To grade the recorded answers, set the reasoning effort as shown, then run the judge and summary commands with `results/m3-qwen3-1.7b` as the output directory.
+From `part-a/`, install the project requirements and start Ollama with `qwen3:1.7b` and `gpt-oss:20b` available. Use a fresh output directory for a full reproduction.
 
 ```bash
-python src/evaluate_m3.py answers --out results/cache/m3-qwen3-1.7b --answer-model qwen3:1.7b
-export LLM_EXTRA_JSON='{"reasoning_effort":"low"}'
-python src/evaluate_m3.py judge --out results/cache/m3-qwen3-1.7b --judge-model openai/gpt-oss-120b --judge-provider openai --judge-url https://api.groq.com/openai/v1
-python src/evaluate_m3.py summary --out results/cache/m3-qwen3-1.7b
+python src/evaluate_m3.py retrieval --out results/cache/m3-local-judge
+python src/evaluate_m3.py answers --out results/cache/m3-local-judge --answer-model qwen3:1.7b
+python src/evaluate_m3.py judge --out results/cache/m3-local-judge --judge-model gpt-oss:20b --judge-provider ollama --judge-url http://127.0.0.1:11434
+python src/evaluate_m3.py summary --out results/cache/m3-local-judge --judge-model gpt-oss:20b
 ```
+
+To grade the recorded answers, use `results/m3-qwen3-1.7b` for the judge and summary commands.
 
 ## A6 · Contribution and lesson
 

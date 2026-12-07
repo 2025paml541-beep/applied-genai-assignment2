@@ -1,0 +1,12 @@
+{
+  "id": "readiness-01",
+  "prompt_id": "rerun_readiness",
+  "category": "missing_information",
+  "input": {
+    "evidence": {"failure_code": "write_conflict", "checkpoint": null, "source_refs": ["LG-11"]},
+    "dataset_tier": "critical",
+    "idempotency_verified": true,
+    "reconciliation_passed": false
+  },
+  "expected": {"decision": "hold", "reason_code": "incomplete_evidence"}
+}

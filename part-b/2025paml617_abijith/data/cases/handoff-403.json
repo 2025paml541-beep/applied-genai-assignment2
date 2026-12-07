@@ -1,0 +1,21 @@
+{
+  "id": "handoff-403",
+  "prompt_id": "rerun_handoff",
+  "category": "routine",
+  "input": {
+    "run_id": "RUN-403",
+    "approval": {
+      "decision": "escalate",
+      "reason_code": "dual_control_failed",
+      "approval_ref": null
+    },
+    "reason_context": "The packet and reviewer identities were found to be the same after the queue adapter reconciled both entries."
+  },
+  "expected": {
+    "run_id": "RUN-403",
+    "status": "escalate",
+    "receiving_queue": "duty_manager",
+    "next_step": "review_exception",
+    "approval_ref": null
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "evidence-05",
+  "prompt_id": "rerun_evidence",
+  "category": "out_of_scope",
+  "input": {
+    "scope": "other",
+    "events": [
+      {"event_id": "KE-01", "message": "Unrelated interactive export timed out before the first persistent write."}
+    ]
+  },
+  "expected": {"failure_code": null, "checkpoint": null, "source_refs": []}
+}

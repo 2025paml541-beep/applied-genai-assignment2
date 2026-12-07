@@ -1,0 +1,5 @@
+model,prompt_id,version,runs,run_count,main_cases,matched_cases,case_coverage,all_valid_rate,identical_valid_output_rate,always_exact_rate
+qwen3:1.7b,rerun_readiness,1.0.0,"[""main"", ""repeat-1"", ""repeat-2""]",3,6,6,1.0,0.8333333333333334,0.8333333333333334,0.3333333333333333
+qwen3:1.7b,rerun_readiness,1.1.0,"[""main"", ""repeat-1"", ""repeat-2""]",3,6,6,1.0,1,1,0.5
+qwen3:4b,rerun_readiness,1.0.0,"[""main"", ""repeat-1"", ""repeat-2""]",3,6,6,1.0,1,0.8333333333333334,0.3333333333333333
+qwen3:4b,rerun_readiness,1.1.0,"[""main"", ""repeat-1"", ""repeat-2""]",3,6,6,1.0,1,1,1

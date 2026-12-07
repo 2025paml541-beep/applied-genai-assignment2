@@ -1,0 +1,12 @@
+{
+  "id": "readiness-05",
+  "prompt_id": "rerun_readiness",
+  "category": "routine",
+  "input": {
+    "evidence": {"failure_code": "upstream_missing", "checkpoint": "before_write", "source_refs": ["LL-16"]},
+    "dataset_tier": "standard",
+    "idempotency_verified": false,
+    "reconciliation_passed": true
+  },
+  "expected": {"decision": "hold", "reason_code": "unverified_idempotency"}
+}

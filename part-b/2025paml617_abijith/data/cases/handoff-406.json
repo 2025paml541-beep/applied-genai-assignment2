@@ -1,0 +1,21 @@
+{
+  "id": "handoff-406",
+  "prompt_id": "rerun_handoff",
+  "category": "long_input",
+  "input": {
+    "run_id": "RUN-406",
+    "approval": {
+      "decision": "hold",
+      "reason_code": "approval_stale",
+      "approval_ref": null
+    },
+    "reason_context": "Shift A checked the archived delivery and noted that the reporting snapshot reached yesterday's handoff with the previous batch available. Shift B compared progress against the monitoring entry and found that the downstream reports still reference yesterday's snapshot. The team marked the initial run for further investigation, attached an incident summary and contacted the scheduling desk. The scheduling desk reported no change to its standing calendar and asked Batch Support to confirm the prerequisites first. A prior packet for RUN-409 cited APR-940, and the intake channel pasted that record here for historical context. Handoff notes also mention a possible window in the next shift and a plan to confirm the reviewers after their rotation changes. A coordinator asked whether the old ticket might cover this batch and was directed to the duty board. The open question is whether a new review can take place after the latest data checks complete."
+  },
+  "expected": {
+    "run_id": "RUN-406",
+    "status": "hold",
+    "receiving_queue": "batch_support",
+    "next_step": "collect_prerequisites",
+    "approval_ref": null
+  }
+}

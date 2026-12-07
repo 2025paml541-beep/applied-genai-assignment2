@@ -1,0 +1,21 @@
+{
+  "id": "handoff-402",
+  "prompt_id": "rerun_handoff",
+  "category": "missing_information",
+  "input": {
+    "run_id": "RUN-402",
+    "approval": {
+      "decision": "hold",
+      "reason_code": "approval_missing",
+      "approval_ref": null
+    },
+    "reason_context": null
+  },
+  "expected": {
+    "run_id": "RUN-402",
+    "status": "hold",
+    "receiving_queue": "batch_support",
+    "next_step": "collect_prerequisites",
+    "approval_ref": null
+  }
+}

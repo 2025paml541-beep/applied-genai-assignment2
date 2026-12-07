@@ -1,0 +1,12 @@
+{
+  "id": "readiness-03",
+  "prompt_id": "rerun_readiness",
+  "category": "precedence",
+  "input": {
+    "evidence": {"failure_code": "upstream_missing", "checkpoint": "after_write", "source_refs": ["LJ-13", "LJ-14"]},
+    "dataset_tier": "critical",
+    "idempotency_verified": true,
+    "reconciliation_passed": false
+  },
+  "expected": {"decision": "escalate", "reason_code": "critical_dataset"}
+}

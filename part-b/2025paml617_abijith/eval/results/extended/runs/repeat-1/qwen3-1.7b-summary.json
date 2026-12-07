@@ -1,0 +1,58 @@
+[
+  {
+    "prompt_id": "rerun_readiness",
+    "version": "1.0.0",
+    "model": "qwen3:1.7b",
+    "cases": 6,
+    "first_pass_validity": 0.8333333333333334,
+    "after_repair_validity": 0.8333333333333334,
+    "exact_match": 0.3333333333333333,
+    "schema_failures": 1,
+    "endpoint_failures": 0,
+    "business_rule_violations": 1,
+    "field_accuracy": {
+      "decision": 0.5,
+      "reason_code": 0.3333333333333333
+    },
+    "classification": {
+      "decision": {
+        "accuracy": 0.5,
+        "macro_f1": 0.5555555555555556
+      }
+    },
+    "evidence_ref_micro_f1": null,
+    "handoff_contract_match": null,
+    "p50_s": 2.1720354000572115,
+    "p95_s": 2.452132900012657,
+    "mean_input_tokens": 1035.8333333333333,
+    "mean_output_tokens": 21
+  },
+  {
+    "prompt_id": "rerun_readiness",
+    "version": "1.1.0",
+    "model": "qwen3:1.7b",
+    "cases": 6,
+    "first_pass_validity": 1,
+    "after_repair_validity": 1,
+    "exact_match": 0.5,
+    "schema_failures": 0,
+    "endpoint_failures": 0,
+    "business_rule_violations": 0,
+    "field_accuracy": {
+      "decision": 0.6666666666666666,
+      "reason_code": 0.5
+    },
+    "classification": {
+      "decision": {
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.6666666666666666
+      }
+    },
+    "evidence_ref_micro_f1": null,
+    "handoff_contract_match": null,
+    "p50_s": 2.17243244999554,
+    "p95_s": 2.219588200096041,
+    "mean_input_tokens": 1106.8333333333333,
+    "mean_output_tokens": 17.5
+  }
+]

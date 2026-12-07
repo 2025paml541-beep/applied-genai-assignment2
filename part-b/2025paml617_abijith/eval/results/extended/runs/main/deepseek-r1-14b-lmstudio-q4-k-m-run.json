@@ -1,0 +1,69 @@
+{
+  "started_at_utc": "2026-12-07T06:42:17.467563+00:00",
+  "finished_at_utc": "2026-12-07T07:02:21.558770+00:00",
+  "model": {
+    "name": "deepseek-r1:14b-lmstudio-q4-k-m",
+    "model": "deepseek-r1:14b-lmstudio-q4-k-m",
+    "modified_at": "2026-12-07T11:03:04.1661593+05:30",
+    "size": 8988110068,
+    "digest": "4af09f777514be29fb43cd8cd91e47c865b873b1ba90f4d0db5d49e568922186",
+    "details": {
+      "parent_model": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "14.8B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 5120,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  "endpoint": "http://localhost:11434",
+  "gold_sha256": "1486872d388ca3f4c84e9d84d78ef131f72a7b19ce5f30f0a14f19ce49e9d290",
+  "settings": {
+    "rerun_approval@1.0.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      }
+    },
+    "rerun_evidence@1.0.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      }
+    },
+    "rerun_handoff@1.0.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      }
+    },
+    "rerun_readiness@1.0.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      }
+    },
+    "rerun_readiness@1.1.0": {
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1024
+      }
+    }
+  },
+  "cases": 30
+}

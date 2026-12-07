@@ -13,10 +13,10 @@
       "mean_input_tokens": 1073.195652173913,
       "mean_output_tokens": 40.369565217391305,
       "mean_context_tokens": 816.8260869565217,
-      "judged": 0,
-      "faithfulness_with_citation_check": null,
-      "correct": null,
-      "faithful": null
+      "judged": 46,
+      "faithfulness_with_citation_check": 0.7608695652173914,
+      "correct": 0.782608695652174,
+      "faithful": 0.7608695652173914
     },
     {
       "split": "all",
@@ -31,10 +31,10 @@
       "mean_input_tokens": 2522.1521739130435,
       "mean_output_tokens": 49.108695652173914,
       "mean_context_tokens": 2297.8478260869565,
-      "judged": 0,
-      "faithfulness_with_citation_check": null,
-      "correct": null,
-      "faithful": null
+      "judged": 46,
+      "faithfulness_with_citation_check": 0.6739130434782609,
+      "correct": 0.8478260869565217,
+      "faithful": 0.6739130434782609
     },
     {
       "split": "dev",
@@ -49,10 +49,10 @@
       "mean_input_tokens": 1056.75,
       "mean_output_tokens": 40.3,
       "mean_context_tokens": 794.5,
-      "judged": 0,
-      "faithfulness_with_citation_check": null,
-      "correct": null,
-      "faithful": null
+      "judged": 20,
+      "faithfulness_with_citation_check": 0.8,
+      "correct": 0.8,
+      "faithful": 0.8
     },
     {
       "split": "dev",
@@ -67,10 +67,10 @@
       "mean_input_tokens": 2546.0,
       "mean_output_tokens": 43.5,
       "mean_context_tokens": 2318.35,
-      "judged": 0,
-      "faithfulness_with_citation_check": null,
-      "correct": null,
-      "faithful": null
+      "judged": 20,
+      "faithfulness_with_citation_check": 0.6,
+      "correct": 0.9,
+      "faithful": 0.6
     },
     {
       "split": "test",
@@ -85,10 +85,10 @@
       "mean_input_tokens": 1085.8461538461538,
       "mean_output_tokens": 40.42307692307692,
       "mean_context_tokens": 834.0,
-      "judged": 0,
-      "faithfulness_with_citation_check": null,
-      "correct": null,
-      "faithful": null
+      "judged": 26,
+      "faithfulness_with_citation_check": 0.7307692307692307,
+      "correct": 0.7692307692307693,
+      "faithful": 0.7307692307692307
     },
     {
       "split": "test",
@@ -103,10 +103,10 @@
       "mean_input_tokens": 2503.8076923076924,
       "mean_output_tokens": 53.42307692307692,
       "mean_context_tokens": 2282.076923076923,
-      "judged": 0,
-      "faithfulness_with_citation_check": null,
-      "correct": null,
-      "faithful": null
+      "judged": 26,
+      "faithfulness_with_citation_check": 0.7307692307692307,
+      "correct": 0.8076923076923077,
+      "faithful": 0.7307692307692307
     }
   ],
   "consistency": [
@@ -209,26 +209,26 @@
       "mean_delta_latency_s": 0.11578260869565217
     }
   },
-  "judge_model": null,
+  "judge_model": "gpt-oss:20b",
   "calibration_agreement": {
     "correct": {
-      "n": 0,
-      "agreements": 0,
+      "n": 12,
+      "agreements": 12,
       "confusion": {
-        "False/False": 0,
+        "False/False": 5,
         "False/True": 0,
         "True/False": 0,
-        "True/True": 0
+        "True/True": 7
       }
     },
     "faithful": {
-      "n": 0,
-      "agreements": 0,
+      "n": 12,
+      "agreements": 10,
       "confusion": {
-        "False/False": 0,
+        "False/False": 5,
         "False/True": 0,
-        "True/False": 0,
-        "True/True": 0
+        "True/False": 2,
+        "True/True": 5
       }
     }
   },

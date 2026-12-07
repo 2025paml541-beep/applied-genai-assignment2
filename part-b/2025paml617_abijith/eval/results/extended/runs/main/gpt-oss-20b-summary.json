@@ -1,0 +1,142 @@
+[
+  {
+    "prompt_id": "rerun_approval",
+    "version": "1.0.0",
+    "model": "gpt-oss:20b",
+    "cases": 6,
+    "first_pass_validity": 1,
+    "after_repair_validity": 1,
+    "exact_match": 1,
+    "schema_failures": 0,
+    "endpoint_failures": 0,
+    "business_rule_violations": 0,
+    "field_accuracy": {
+      "approval_ref": 1,
+      "decision": 1,
+      "reason_code": 1
+    },
+    "classification": {
+      "decision": {
+        "accuracy": 1,
+        "macro_f1": 1.0
+      }
+    },
+    "evidence_ref_micro_f1": null,
+    "handoff_contract_match": null,
+    "p50_s": 4.373447399993893,
+    "p95_s": 23.10398399992846,
+    "mean_input_tokens": 1571,
+    "mean_output_tokens": 82.16666666666667
+  },
+  {
+    "prompt_id": "rerun_evidence",
+    "version": "1.0.0",
+    "model": "gpt-oss:20b",
+    "cases": 6,
+    "first_pass_validity": 1,
+    "after_repair_validity": 1,
+    "exact_match": 0.6666666666666666,
+    "schema_failures": 0,
+    "endpoint_failures": 0,
+    "business_rule_violations": 0,
+    "field_accuracy": {
+      "checkpoint": 0.8333333333333334,
+      "failure_code": 1,
+      "source_refs": 0.6666666666666666
+    },
+    "classification": {},
+    "evidence_ref_micro_f1": 0.9230769230769231,
+    "handoff_contract_match": null,
+    "p50_s": 5.386232749966439,
+    "p95_s": 6.634140200098045,
+    "mean_input_tokens": 1323,
+    "mean_output_tokens": 93.16666666666667
+  },
+  {
+    "prompt_id": "rerun_handoff",
+    "version": "1.0.0",
+    "model": "gpt-oss:20b",
+    "cases": 6,
+    "first_pass_validity": 1,
+    "after_repair_validity": 1,
+    "exact_match": 1,
+    "schema_failures": 0,
+    "endpoint_failures": 0,
+    "business_rule_violations": 0,
+    "field_accuracy": {
+      "approval_ref": 1,
+      "next_step": 1,
+      "receiving_queue": 1,
+      "run_id": 1,
+      "status": 1
+    },
+    "classification": {
+      "status": {
+        "accuracy": 1,
+        "macro_f1": 1.0
+      }
+    },
+    "evidence_ref_micro_f1": null,
+    "handoff_contract_match": 1,
+    "p50_s": 4.616602750029415,
+    "p95_s": 5.338217700016685,
+    "mean_input_tokens": 1458.5,
+    "mean_output_tokens": 76
+  },
+  {
+    "prompt_id": "rerun_readiness",
+    "version": "1.0.0",
+    "model": "gpt-oss:20b",
+    "cases": 6,
+    "first_pass_validity": 1,
+    "after_repair_validity": 1,
+    "exact_match": 1,
+    "schema_failures": 0,
+    "endpoint_failures": 0,
+    "business_rule_violations": 0,
+    "field_accuracy": {
+      "decision": 1,
+      "reason_code": 1
+    },
+    "classification": {
+      "decision": {
+        "accuracy": 1,
+        "macro_f1": 1.0
+      }
+    },
+    "evidence_ref_micro_f1": null,
+    "handoff_contract_match": null,
+    "p50_s": 4.686016099934932,
+    "p95_s": 8.414333899971098,
+    "mean_input_tokens": 1082.3333333333333,
+    "mean_output_tokens": 90.16666666666667
+  },
+  {
+    "prompt_id": "rerun_readiness",
+    "version": "1.1.0",
+    "model": "gpt-oss:20b",
+    "cases": 6,
+    "first_pass_validity": 1,
+    "after_repair_validity": 1,
+    "exact_match": 1,
+    "schema_failures": 0,
+    "endpoint_failures": 0,
+    "business_rule_violations": 0,
+    "field_accuracy": {
+      "decision": 1,
+      "reason_code": 1
+    },
+    "classification": {
+      "decision": {
+        "accuracy": 1,
+        "macro_f1": 1.0
+      }
+    },
+    "evidence_ref_micro_f1": null,
+    "handoff_contract_match": null,
+    "p50_s": 4.891658900072798,
+    "p95_s": 5.6063961000181735,
+    "mean_input_tokens": 1158.3333333333333,
+    "mean_output_tokens": 78.16666666666667
+  }
+]
