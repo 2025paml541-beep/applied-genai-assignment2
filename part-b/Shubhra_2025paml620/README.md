@@ -55,6 +55,8 @@ eval/
   analyse.py                     error analysis: one failure category per case, edge cases, version diff
   ANALYSIS.md                    results, error analysis, version comparison, model selection (Task B5)
   results/                       per-case logs per model, summary CSVs, response cache
+docs/
+  report.md                      the Part B report in Markdown (Anchor, Apply, Analyse, Reflect)
 report/
   Part_B_Report_Shubhra_2025PAML620.pdf   the Part B report (6 pages)
   build_report.py                rebuilds the PDF from the result CSVs (pip install reportlab)
