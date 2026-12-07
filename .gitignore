@@ -11,7 +11,7 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
-
+.idea/
 # Secrets (Part B model endpoints etc.)
 .env
 *.env
