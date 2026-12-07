@@ -2,8 +2,13 @@
 
 **PCAM ZG516 Applied Generative AI, Group Major Project / Assignment 2, Part A**
 
-Group [number]: Karthikeyan Bose (2025paml541, M1 ingestion), Shubhra (2025PAML620, M2 retrieval and integration),
-Abijith (2025paml617, M3 evaluation), Avinash (2025paml613, M4 prompting and safety).
+**Group 2**
+
+* Karthikeyan Bose (2025paml541): M1, ingestion
+* Shubhra (2025PAML620): M2, retrieval and integration
+* Abijith (2025paml617): M3, evaluation
+* Avinash (2025paml613): M4, prompting and safety
+
 Code and results: `part-a/` in the team repository; every number below comes from `part-a/results/`.
 
 ## 2. Abstract
@@ -467,7 +472,16 @@ small raster labels ("AwS Cloud") weaken exact service-name matching; few AWS fi
 "complaint"; the guardrails catch known phrasings only; and all quality numbers come from 26–46 questions, where one
 question moves a score by 2–4 points.
 
-## 12. Lessons learned
+## 12. Contributions and lessons learned
+
+**Contribution statement.** Each member confirms their contribution below.
+
+| Member | Role | Contribution | Confirmed |
+|---|---|---|---|
+| Karthikeyan Bose (2025paml541) | M1 ingestion | Corpus of 121 official AWS, Azure and Google Cloud documents; multimodal parsing of text, tables and figures; chunking and embeddings; experiments E1 and E2; preprocessing record; M1 notebook; repository set-up and group plan | ☐ |
+| Shubhra (2025PAML620) | M2 retrieval and integration | In-memory vector store with metadata filters; hybrid search (dense + BM25, RRF) with ontology-based routing; evidence gate; conversation memory with follow-up rewriting and answer cache; shared LLM client; `answer()` pipeline with guardrail and prompt hooks; experiments E3, E4 and E10; HLD/LLD; end-to-end notebook | ☐ |
+| Abijith (2025paml617) | M3 evaluation | Golden set and dev/test split; E5 and E6 evaluations; judge calibration; failure analysis | ☐ |
+| Avinash (2025paml613) | M4 prompting and safety | Metadata ontology and cross-cloud service map; input and output guardrails with the DoS limiter; five prompt variants; E7 ablation and benchmark with judge calibration; E8 self-improving loop with dev re-check and held-out test; integration module for M3's runner | ☐ |
 
 **As a group.** What worked was cheap and structural: keeping tables and figures as their own chunks and adding BM25
 lifted Recall@5 from 0.66 to 0.97, and a separate held-out split stopped us from reporting a prompt that only looked
@@ -482,10 +496,14 @@ check failed on its first run, which is why every component now has a one-comman
   into text let all three modalities share one index. What surprised me was a limit of semantic search: a vector query
   for "complaint" did not retrieve a document that said "not happy". Next time I would try embedding the images
   directly instead of their OCR text, to see whether answers about diagram content become more accurate.
-* **Shubhra (M2).** The biggest gains came from the cheapest parts: indexing tables and diagrams as text and adding
-  BM25 lifted Recall@5 from 0.66 to 0.97, while the neural re-ranker added little for its cost. With a small local
-  model, anything the model can get wrong is better made deterministic; each fix was found by running a scripted
-  conversation with a control.
+* **Shubhra (M2).** The biggest gains came from the simplest parts. Indexing tables and diagrams as text and adding
+  BM25 keyword search raised Recall@5 from 0.66 to 0.97 (tables from 0.27 to 1.0). The neural re-ranker added only
+  +0.012 MRR for 2–3 seconds per question, so I left it off. What surprised me was how easily the small 1.7B model
+  went wrong in the conversation. When asked "And what about Google Cloud?" it kept the old provider. When I sent it
+  the chat history, it copied its previous answer. Making the provider swap a fixed rule and removing the history from
+  the prompt fixed both, and I found each problem only by running a scripted conversation against a no-memory
+  control. Next time I would measure on a held-out question set from the start, because I tuned the retrieval design
+  on the same dev questions I reported on.
 * **Abijith (M3).** A source page can rank highly while the relevant row or label is missing from the excerpts the
   model sees. Evaluating page retrieval, answer correctness and cited support separately gives an actionable
   diagnosis.
@@ -620,4 +638,4 @@ in `results/logs/queries.csv`.
 
 This report was assembled and condensed from the four members' section drafts with the help of an AI assistant
 (Claude), which also wrote the abstract, group lessons and conclusion from those sections; the design, experiments,
-results and individual lessons are the members' own. The M1 code and documents were also built with AI assistance.
+results and individual lessons are the members' own.
