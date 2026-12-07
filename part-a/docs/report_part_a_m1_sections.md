@@ -96,3 +96,16 @@ document and page):
 * Limitations: wrapped cells in HTML-rendered Azure/GCP tables; OCR errors on small raster labels ("AwS");
   few "Figure N" captions; a MuPDF segfault on 4 pages (skipped, per-document processes); rule-based
   `service_category`.
+
+## A6 M1 contribution and lesson
+
+**Contribution.** Karthikeyan Bose (2025paml541), M1 ingestion: corpus of 121 official AWS, Azure and Google Cloud
+documents, multimodal parsing of text, tables and figures, chunking and embeddings, experiments E1 and E2, the
+preprocessing record, the M1 notebook, the repository set-up and the group plan.
+
+**Individual lesson.** Structure-aware chunking worked best: keeping sections, tables and figures as separate
+chunks raised Recall@5 by 23 points (0.657 → 0.886) and cut the context sent to the LLM by 58%, and turning
+diagrams into text let all three modalities share one index. What surprised me was a limit of semantic search: a
+vector query for "complaint" did not retrieve a document that said "not happy", although I had assumed the
+embedding would treat them as related. Next time I would try embedding the images directly instead of their OCR
+text, to see whether answers about diagram content become more accurate.
