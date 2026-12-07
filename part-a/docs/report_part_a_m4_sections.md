@@ -244,7 +244,7 @@ default prompt on the whole retrieved pages. Guards are off so the table isolate
 ([`src/evaluate_m3.py`](../src/evaluate_m3.py), `JUDGE_SYSTEM`) on `openai/gpt-oss-120b`, with a larger output
 budget because a reasoning model spends tokens before its JSON. Before any scoring, the judge was run on M3's 12
 hand-labelled calibration cases ([`data/judge_calibration.jsonl`](../data/judge_calibration.jsonl)): it agreed on
-**12/12 for correctness and 12/12 for faithfulness**, against 8/12 and 8/12 for M3's `llama3.1:8b` judge
+**12/12 for correctness and 12/12 for faithfulness**, against 12/12 and 10/12 for M3's local `gpt-oss:20b` judge
 ([`results/m4/e7_judge_calibration.md`](../results/m4/e7_judge_calibration.md)). It separated "correct but
 uncited" (case 03), "faithful but incomplete" (cases 04, 11) and "correct but citing the wrong page" (case 09), the
 cases M3's judge got wrong. "Faithful + cited" is M3's strict column: faithful, with a resolved citation and no
