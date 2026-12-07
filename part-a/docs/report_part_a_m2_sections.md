@@ -1,6 +1,6 @@
-# Part A report draft: Vector store, memory and retrieval; HLD and LLD (M2)
+# Part A report: Vector store, memory and retrieval; HLD and LLD (M2)
 
-Compact draft of report sections 6 (Task A2) and 7 (Task A3), plus the M2 parts of section 10 and the demo.
+Report sections 6 (Task A2) and 7 (Task A3), plus the M2 parts of section 10 and the demo.
 Numbers come from `part-a/results/` (E3, E4) and the executed notebook `notebooks/part_a_end_to_end.ipynb` (E10);
 full design detail is in `part-a/docs/hld_lld.md`. All numbers are on the 35 dev questions until M3's golden set
 lands; re-run `python src/e3_retrieval.py` to refresh them.
@@ -120,9 +120,19 @@ validation falls back to a rule; every outcome, including errors, is logged.
    document says that?" (rule rewrite, answer from memory at 0 tokens).
 4. Notebook §6: tokens and latency, chunks vs whole pages; the chocolate-cake question refused in < 0.1 s.
 
-## M2 individual lesson (draft: rewrite in your own words)
+## A6 M2 contribution and lesson
 
-The biggest gains came from the cheapest parts: indexing tables and diagrams as text and adding BM25 lifted
-Recall@5 from 0.66 to 0.97, while the neural re-ranker added little for its cost. With a small local model,
-anything the model can get wrong (rewriting a provider swap, ignoring chat history) is better made deterministic;
-each fix was found by running a scripted conversation with a control, not by reading outputs one at a time.
+**Contribution.** Shubhra (2025PAML620), M2 vector store, memory and retrieval: the in-memory vector store with
+metadata filters, hybrid search (dense + BM25 fused with RRF) with ontology-based query routing, the evidence gate,
+conversation memory with follow-up rewriting and the answer cache, the shared LLM client, the `answer()` pipeline
+with the guardrail and prompt hooks used by M4, experiments E3, E4 and E10, the HLD/LLD document, the end-to-end
+notebook, and report sections 6, 7 and the M2 parts of section 10.
+
+**Individual lesson.** The biggest gains came from the simplest parts. Indexing tables and diagrams as text and
+adding BM25 keyword search raised Recall@5 from 0.66 to 0.97 (tables from 0.27 to 1.0). The neural re-ranker added
+only +0.012 MRR for 2–3 seconds per question, so I left it off. What surprised me was how easily the small 1.7B
+model went wrong in the conversation. When asked "And what about Google Cloud?" it kept the old provider. When I
+sent it the chat history, it copied its previous answer. Making the provider swap a fixed rule and removing the
+history from the prompt fixed both, and I found each problem only by running a scripted conversation against a
+no-memory control. Next time I would measure on a held-out question set from the start, because I tuned the
+retrieval design on the same dev questions I reported on.
