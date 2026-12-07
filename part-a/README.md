@@ -212,7 +212,7 @@ top = [chunks[ids[i]] for i in np.argsort(-(vecs @ qv))[:5]]
 * `docs/report_part_a_m1_sections.md`: compact draft of report sections 3 (Anchor) and 4 (Corpus and preprocessing, Task A1).
 * `results/`: E1 corpus inventory and E2 chunking/embedding comparison.
 * `docs/hld_lld.md` (M2): HLD, LLD, class and sequence diagrams, error handling, constraint-to-design mapping (Task A3).
-* `docs/report_part_a_m2_sections.md` (M2): draft of report sections 6 (Task A2) and 7 (Task A3).
+* `docs/report_part_a_m2_sections.md` (M2): report sections 6 (Task A2) and 7 (Task A3).
 * `results/e3_*`, `results/e4_*` (M2): retrieval design comparison and the memory transcript.
 
 ## Member 2 (M2): retrieval, memory, LLM client and integration
@@ -232,7 +232,7 @@ experiments **E3, E4 and E10** (rubric: A2 2.0 + A3 1.5).
 | `src/e3_retrieval.py` | E3: text-only baseline vs multimodal / hybrid / filtered / re-ranked retrieval; evidence-gate calibration |
 | `src/e4_memory.py` | E4: scripted multi-turn conversations with no-memory and history-in-prompt controls |
 | `notebooks/part_a_end_to_end.ipynb` | E10: the integrated notebook (built by `notebooks/build_e2e_notebook.py`, committed with outputs) |
-| `docs/hld_lld.md`, `docs/report_part_a_m2_sections.md` | Task A3 design document; report draft for sections 6 and 7 |
+| `docs/hld_lld.md`, `docs/report_part_a_m2_sections.md` | Task A3 design document; report sections 6 and 7 |
 | `results/e3_retrieval_design.{csv,md}`, `results/e3_per_query.json`, `results/e3_evidence_gate.md` | E3 results |
 | `results/e4_memory_transcript.md`, `results/e4_memory_log.json` | E4 transcript and per-turn log |
 | `results/logs/queries.csv` | The team query log: one row per `answer()` call (M3 builds every benchmark table from it) |
